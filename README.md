@@ -16,6 +16,30 @@ npm run build   # 정적 배포용 dist/
 
 Node.js 20 이상, 추가 패키지 설치 불필요. 연구 표본의 사진·이름은 예시이며 현재 입양 공고가 아닙니다. 자세한 내용은 [웹사이트 실행 안내](web/README.md)를 참고하세요.
 
+## Streamlit Community Cloud 배포
+
+배포 화면에서 다음 값을 사용하세요.
+
+| 항목 | 값 |
+|---|---|
+| Repository | `CircusHan/HomelessAnimalAdoption` |
+| Branch | `main` |
+| Main file path | `streamlit_app.py` |
+| Advanced settings → Python | `3.13` (로컬 검증 버전) |
+
+`master` 브랜치는 없습니다. 실행 파일이 자동 선택되지 않으면 위 경로를 직접 입력하세요.
+
+로컬에서 Streamlit으로 실행하려면:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+Streamlit 안에서도 기존 웹 디자인과 기능을 그대로 사용합니다. 사진·모델·스크립트를 함께 포함하므로 별도 Node 서버나 웹 빌드가 필요하지 않습니다. 기존 정적 웹 실행 방식도 유지됩니다.
+
 ## 실행 방법
 
 ```bash

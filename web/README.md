@@ -18,7 +18,7 @@ npm test       # 원본 Python 모델 일치, CSV 파싱·검증, 누락값 처�
 npm run build  # 정적 배포용 dist/ 생성
 ```
 
-`dist/`를 정적 호스팅의 문서 루트로 배포하면 됩니다. 해시 라우팅을 사용하므로 별도 서버 리라이트가 필요하지 않습니다. 현재 커밋은 웹사이트 소스를 제공하며, 실서비스 배포나 실시간 공고 API 연결을 포함하지 않습니다.
+`dist/`를 정적 호스팅의 문서 루트로 배포하면 됩니다. 해시 라우팅을 사용하므로 별도 서버 리라이트가 필요하지 않습니다. Streamlit Community Cloud에는 루트의 `streamlit_app.py`로 배포할 수 있습니다. 실시간 공고 API 연결은 포함하지 않습니다.
 
 ## 화면과 기능
 
@@ -66,3 +66,17 @@ animal_id,intake_time,animal_type,breed,color,sex,neuter,age_years,under_60d,wei
 프레임워크나 런타임 패키지 없이 HTML/CSS/JavaScript 모듈로 구현했습니다. 정적 빌드, 원본 모델 표본 20건의 특징 및 30/90/180일 예측 일치, CSV 검증 테스트 6건을 확인했습니다. 브라우저에서는 탐색, 빈 결과, 종 필터, 관심 저장, 상세 대화상자, 체크리스트와 지원 계획의 새로고침 후 유지를 확인했습니다. CSV 업로드·다운로드의 전체 브라우저 검증과 모바일 실기기 검증은 추가 확인이 필요합니다.
 
 폰트는 Google Fonts의 Noto Sans KR / DM Sans를 사용하며, 연결이 없으면 시스템 글꼴로 표시됩니다. 사진은 로컬 자산으로 포함되어 있습니다. 출처는 `assets/CREDITS.md`에 기록했습니다.
+
+## Streamlit 실행
+
+저장소 루트의 `streamlit_app.py`를 실행하면 `streamlit_bundle.py`가 기존 웹사이트를 하나의 HTML로 묶어 `st.iframe`에 표시합니다. 이미지, JSON 데이터와 모델 모듈을 함께 포함하여 상대 경로 오류를 방지합니다. 브라우저의 CSV 처리는 그대로 유지하며 별도 Node 서버를 실행하지 않습니다.
+
+Cloud 설정은 저장소 `CircusHan/HomelessAnimalAdoption`, 브랜치 `main`, 실행 파일 `streamlit_app.py`입니다. 검증한 환경은 Python 3.13 / Streamlit 1.68.0입니다.
+
+```bash
+# 저장소 루트에서
+streamlit run streamlit_app.py
+python -m unittest discover -s tests -p 'test_streamlit_bundle.py'
+```
+
+추가 검증: Streamlit AppTest 예외 없음, HTML 번들 테스트 3건 통과. 실제 브라우저에서 메인 화면, 사진 로딩, 종 필터, 상세 대화상자, 워크스페이스 목록과 지원 상태 변경, `?animal=공고ID` 공유 링크를 확인했습니다. Cloud 배포 자체는 해당 배포 화면에서 진행해야 합니다.
