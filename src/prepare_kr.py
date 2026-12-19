@@ -1,0 +1,66 @@
+"""국가동물보호정보시스템 구조동물 자료(CSV)를 보호 에피소드 표로 만든다.
+
+사용법: python src/prepare_kr.py <animals.csv> [출력 경로]
+
+이 자료에는 입양 날짜 항목이 없다. 종료 시점은 수정일(updTm)로 근사한다.
+- 2026-07-01 새벽에 광주·전남 지역 기록이 한꺼번에 갱신되어(행정구역 명칭 변경으로 추정)
+  해당 기록은 수정일이 종료 시점이 아니다. 하루 갱신 건수가 평소의 5배를 넘는 날의 기록을 제외한다.
+- 2023년 기록은 수정일이 날짜까지만 있으므로 기간은 일 단위로 계산한다.
+"""
+import sys
+
+import numpy as np
+import pandas as pd
+
+COLLECTED = pd.Timestamp("2026-12-18")   # 자료를 내려받은 날
+
+
+def build(path: str) -> pd.DataFrame:
+    d = pd.read_csv(path, low_memory=False)
+    d = d[d["upKindNm"].isin(["개", "고양이"])].copy()
+    upd = pd.to_datetime(d["updTm"])
+    per_day = upd.dt.date.map(upd.dt.date.value_counts())
+    bulk = per_day > 5 * upd.dt.date.value_counts().median()
+    print(f"일괄 갱신으로 제외: {int(bulk.sum()):,}건 ({bulk.mean():.1%})")
+    d, upd = d[~bulk], upd[~bulk]
+
+    intake = pd.to_datetime(d["happenDt"].astype(str), format="%Y%m%d")
+    in_care = d["processState"].eq("보호중")
+    end = upd.dt.normalize().where(~in_care, COLLECTED)
+    state = d["processState"].str.extract(r"\((.+)\)")[0].fillna("보호중")
+    birth = pd.to_numeric(d["age"].str.extract(r"(\d{4})")[0], errors="coerce")
+    weight = pd.to_numeric(d["weight"].str.extract(r"([\d.]+)")[0], errors="coerce")
+    out = pd.DataFrame({
+        "animal_id": d["desertionNo"],
+        "intake_time": intake,
+        "end_time": end,
+        "outcome_type": state,
+        "animal_type": d["upKindNm"],
+        "breed": d["kindNm"],
+        "color": d["colorCd"].fillna(""),
+        "sex": d["sexCd"],
+        "neuter": d["neuterYn"],
+        "age_years": (intake.dt.year - birth).clip(lower=0),
+        "under_60d": d["age"].str.contains("60일미만").astype(int),
+        "weight_kg": weight.where(weight.between(0.05, 80)),      # 입력 오류(수백 kg 이상)는 결측 처리
+        "sido": d["orgNm"].str.split().str[0],
+        "care_name": d["careNm"],
+        "special_mark": d["specialMark"].fillna(""),
+    })
+    out["duration_days"] = (out["end_time"] - out["intake_time"]).dt.days.clip(lower=0).astype(float)
+    out["duration_days"] = out["duration_days"].clip(lower=0.5)     # 당일 종료는 0.5일로 둔다
+    out["adopted"] = (out["outcome_type"] == "입양").astype(int)
+    return out.sort_values("intake_time").reset_index(drop=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    dst = sys.argv[2] if len(sys.argv) > 2 else "data/episodes_kr.csv.gz"
+    df = build(sys.argv[1])
+    df.to_csv(dst, index=False)
+    print(f"{len(df):,}개 에피소드 저장: {dst}")
+    print(df["outcome_type"].value_counts().to_string())
+    print("입양 비율:", round(df["adopted"].mean(), 3))
+    print("보호 기간(일) 분위수:", df["duration_days"].quantile([0.25, 0.5, 0.75, 0.95]).round(1).values)
+    print("입양된 동물의 기간 분위수:", df.loc[df.adopted == 1, "duration_days"].quantile([0.1, 0.5, 0.9]).round(1).values)

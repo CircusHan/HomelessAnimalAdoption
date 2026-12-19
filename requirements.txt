@@ -1,0 +1,6 @@
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+# 선택: Cox 구현 대조용 (없어도 실행됨)
+# lifelines>=0.27

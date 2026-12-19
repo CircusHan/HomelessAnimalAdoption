@@ -1,0 +1,21 @@
+animal_id,intake_time,animal_type,intake_type,intake_condition,sex_upon_intake,age_days,breed,color,visit_no
+A896211,2024-01-11 11:30:00,Dog,Stray,Normal,Intact Female,730.5,Labrador Retriever/German Shepherd,Brown,0
+A902642,2024-04-19 15:18:00,Dog,Stray,Normal,Intact Female,60.88,Chihuahua Longhair,White/Tan,0
+A879138,2023-04-21 18:07:00,Cat,Owner Surrender,Normal,Intact Female,30.44,Domestic Shorthair,Brown Tabby,0
+A886577,2023-08-08 09:03:00,Dog,Stray,Normal,Intact Male,1461.0,Shiba Inu/German Shepherd,Black/Tan,0
+A873213,2023-01-22 11:19:00,Cat,Owner Surrender,Normal,Intact Female,182.64,Domestic Shorthair,Brown Tabby/White,0
+A899887,2024-03-12 09:49:00,Dog,Stray,Normal,Intact Male,730.5,Pit Bull,White/Gray,0
+A879378,2023-04-25 11:24:00,Cat,Stray,Normal,Spayed Female,730.5,Domestic Shorthair,Black/White,0
+A882468,2023-06-05 13:50:00,Cat,Stray,Normal,Intact Male,30.44,Domestic Shorthair,Blue/White,0
+A874757,2023-10-23 17:41:00,Dog,Owner Surrender,Normal,Neutered Male,730.5,Pointer Mix,Chocolate/White,2
+A874515,2023-02-13 18:13:00,Cat,Stray,Injured,Intact Male,730.5,Domestic Shorthair,Blue,0
+A889841,2023-09-28 11:44:00,Dog,Owner Surrender,Normal,Intact Male,28.0,Pit Bull,Brown/White,0
+A894789,2023-12-15 14:23:00,Dog,Stray,Normal,Neutered Male,4383.0,Labrador Retriever Mix,White/White,0
+A879690,2023-04-29 11:23:00,Cat,Stray,Sick,Neutered Male,1826.25,Domestic Shorthair,Brown Tabby,0
+A887301,2023-08-18 13:27:00,Cat,Stray,Normal,Intact Female,30.44,Domestic Shorthair,Brown Tabby,0
+A902850,2024-04-22 15:50:00,Dog,Stray,Normal,Intact Female,60.88,Labrador Retriever Mix,Black/White,0
+A893622,2023-11-25 13:58:00,Dog,Stray,Medical,Intact Female,334.84000000000003,Staffordshire,Tricolor,0
+A893337,2023-11-19 18:24:00,Dog,Stray,Normal,Intact Male,365.25,Pit Bull Mix,White/Gray,0
+A882172,2023-07-31 12:30:00,Dog,Owner Surrender,Normal,Neutered Male,730.5,Basset Hound/Labrador Retriever,White/Brown,1
+A883793,2023-06-23 13:55:00,Dog,Owner Surrender,Injured,Intact Male,3652.5,Miniature Schnauzer/Maltese,White,0
+A888483,2023-09-07 12:22:00,Dog,Stray,Injured,Intact Female,730.5,Redbone Hound/Labrador Retriever,Brown/Tan,0

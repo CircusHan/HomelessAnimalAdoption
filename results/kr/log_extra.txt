@@ -1,0 +1,74 @@
+/opt/homebrew/lib/python3.13/site-packages/numpy/_core/_methods.py:222: RuntimeWarning: Degrees of freedom <= 0 for slice
+  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/opt/homebrew/lib/python3.13/site-packages/numpy/_core/_methods.py:180: RuntimeWarning: invalid value encountered in divide
+  arrmean = um.true_divide(arrmean, div, out=arrmean,
+/opt/homebrew/lib/python3.13/site-packages/numpy/_core/_methods.py:214: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/opt/homebrew/lib/python3.13/site-packages/numpy/_core/_methods.py:222: RuntimeWarning: Degrees of freedom <= 0 for slice
+  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/opt/homebrew/lib/python3.13/site-packages/numpy/_core/_methods.py:180: RuntimeWarning: invalid value encountered in divide
+  arrmean = um.true_divide(arrmean, div, out=arrmean,
+/opt/homebrew/lib/python3.13/site-packages/numpy/_core/_methods.py:214: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[kr] [A] 후보 모델 비교
+ window               model censoring  c_index  c_sd  nll30  nll180
+    365        Kaplan-Meier        반영    0.500 0.000  0.529   0.826
+    365  로지스틱 회귀 (30일 내 입양)        버림    0.697 0.007    NaN     NaN
+    365     로그정규 회귀 (검열 버림)        버림    0.667 0.008  0.579   1.212
+    365    로그정규 AFT (검열 반영)        반영    0.704 0.007  0.521   0.804
+    365 Weibull AFT (검열 반영)        반영    0.701 0.007  0.550   0.840
+    365    Cox 비례위험 (검열 반영)        반영    0.704 0.007  0.477   0.763
+     90        Kaplan-Meier        반영    0.500 0.000  0.529     NaN
+     90  로지스틱 회귀 (30일 내 입양)        버림    0.640 0.008    NaN     NaN
+     90     로그정규 회귀 (검열 버림)        버림    0.596 0.007  3.000     NaN
+     90    로그정규 AFT (검열 반영)        반영    0.677 0.006  0.554     NaN
+     90 Weibull AFT (검열 반영)        반영    0.658 0.006  0.578     NaN
+     90    Cox 비례위험 (검열 반영)        반영    0.679 0.006  0.547     NaN
+
+[B] 학습 데이터 크기
+                         train_c  c_index  nll30
+mode   model     n                              
+random Cox       300       0.798    0.619  0.616
+                 1000      0.746    0.671  0.505
+                 3000      0.717    0.691  0.483
+                 10000     0.709    0.698  0.479
+                 30000     0.713    0.701  0.478
+                 50000     0.720    0.702  0.477
+                 100000    0.721    0.702  0.477
+                 187044    0.719    0.702  0.477
+       회귀(검열 버림) 300       0.697    0.557  1.213
+                 1000      0.701    0.625  0.598
+                 3000      0.672    0.649  0.585
+                 10000     0.676    0.670  0.565
+                 30000     0.688    0.677  0.561
+                 50000     0.697    0.678  0.564
+                 100000    0.696    0.679  0.563
+                 187044    0.690    0.680  0.562
+recent Cox       300       0.000    0.500  1.599
+                 1000      0.000    0.500  1.599
+                 3000      0.860    0.626  0.617
+                 10000     0.764    0.698  0.483
+                 30000     0.718    0.703  0.478
+                 50000     0.716    0.702  0.482
+                 100000    0.710    0.704  0.477
+                 187044    0.722    0.702  0.477
+       회귀(검열 버림) 300       0.000    0.500    NaN
+                 1000      0.000    0.500    NaN
+                 3000      0.598    0.547  4.383
+                 10000     0.652    0.557  2.093
+                 30000     0.624    0.587  1.378
+                 50000     0.652    0.603  0.769
+                 100000    0.684    0.673  0.575
+                 187044    0.687    0.680  0.562
+
+[C] 정규화 강도 (학습: 2024-01-02 이전 1년을 그 시점 시야로, 검증: 이후 1년 입소를 T0 시야로)
+    l2  val_c  val_nll30  w_norm
+0.0000 0.7123     0.4065  7.4124
+0.0001 0.7124     0.4065  4.6184
+0.0010 0.7133     0.4065  3.6889
+0.0100 0.7145     0.4086  2.3710
+0.1000 0.7041     0.4207  0.9314
+1.0000 0.6863     0.4396  0.2297
+
+[D] L-BFGS 반복 52회, 손실 10.4550 -> 10.2649, 수렴 True
+저장: results/kr/
