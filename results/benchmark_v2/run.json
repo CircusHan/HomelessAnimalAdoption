@@ -1,0 +1,47 @@
+{
+  "version": "2.0-proxy",
+  "scenario": "temporal",
+  "data_sha256": "3bf6f5c6ccbc5e0f0e1ad7b58050eac395bfbe4492e1b6ed6672e0f02b2d2f26",
+  "counts": {
+    "train": 96237,
+    "validation": 45538,
+    "test": 40815
+  },
+  "final_train": 141775,
+  "features": 62,
+  "horizons": [
+    30,
+    90,
+    180
+  ],
+  "selection": {
+    "logistic_30": 0.1,
+    "hist_boost_30": 15,
+    "logistic_90": 0.1,
+    "hist_boost_90": 15,
+    "logistic_180": 0.1,
+    "hist_boost_180": 15
+  },
+  "python": "3.13.5",
+  "numpy": "2.3.0",
+  "pandas": "2.3.0",
+  "sklearn": "1.7.1",
+  "runtime_seconds": 293.8625519275665,
+  "horizon_curve_violations": {
+    "logistic": 0.017028053411735883,
+    "hist_boost": 0.07717750826901874
+  },
+  "test_early_censored": {
+    "30": 0,
+    "90": 0,
+    "180": 0
+  },
+  "caveats": [
+    "Update-time proxy, not verified event date",
+    "Retrospective features may have been edited after intake",
+    "Marginal censoring weights assume independent censoring and positivity",
+    "Three boosting seeds are algorithm stability checks, not independent data replications",
+    "Bootstrap intervals conditional on fitted models; shelter names are imperfect cluster identifiers",
+    "Horizon classifiers are separate estimators, not a coherent full survival distribution"
+  ]
+}

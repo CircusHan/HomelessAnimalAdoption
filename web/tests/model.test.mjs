@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { features, predict, parseCSV, csvCell, REQUIRED } from '../model.js';
+import { features, predict, parseCSV, csvCell, REQUIRED, riskScore, rankForReview, filterSpecies } from '../model.js';
 const json = path => readFile(new URL(path, import.meta.url),'utf8').then(JSON.parse);
 const [model,animals,reference] = await Promise.all([json('../data/model.json'),json('../data/animals.json'),json('./model-reference.json')]);
 test('all 20 samples match Python feature vectors and 30/90/180-day predictions', () => {
@@ -35,4 +35,20 @@ test('missing age and weight follow Python defaults',()=>{
 test('CSV export neutralizes spreadsheet formula prefixes',()=>{
  for(const value of ['=SUM(1,2)','+1','-1','@a','  =HYPERLINK("test")'])assert.ok(csvCell(value).startsWith('"\''));
  assert.equal(csvCell('보호소 "곁"'),'"보호소 ""곁"""');
+});
+test('review ordering uses relative scores, preserves ties, and does not mutate records',()=>{
+ const rows=[{id:'c',score:2},{id:'b',score:1},{id:'a',score:1}];
+ const ranked=rankForReview(rows);assert.deepEqual(ranked.map(a=>[a.id,a.rank]),[['a',1],['b',1],['c',3]]);
+ assert.equal(rows[0].id,'c');assert.equal(rows[0].rank,undefined);
+ assert.equal(ranked.filter(a=>a.rank<=0).length,0);
+});
+test('workspace species filter accepts dog label and dataset value',()=>{
+ for(const species of ['개','강아지']) {const rows=filterSpecies(animals,species);assert.ok(rows.length>0);assert.ok(rows.every(a=>a.animal_type==='개'));}
+ assert.equal(filterSpecies(animals).length,animals.length);
+ assert.ok(filterSpecies(animals,'고양이').every(a=>a.animal_type==='고양이'));
+ assert.throws(()=>filterSpecies(animals,'unknown'));
+});
+test('relative score has exactly the legacy model ordering without a probability claim',()=>{
+ const rows=animals.map((a,i)=>({id:String(i),score:riskScore(a,model),p:predict(a,model)[0]}));
+ const sorted=rankForReview(rows);assert.ok(sorted.every((a,i)=>i===0||a.p>=sorted[i-1].p));
 });

@@ -2,6 +2,10 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-research/
+tmp/
+data/private_snapshots/
+~$*.docx
 venv/
 node_modules/
 web/dist/

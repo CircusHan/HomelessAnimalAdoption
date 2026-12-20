@@ -1,0 +1,11 @@
+{
+  "n": 8000,
+  "events": 1882,
+  "seed": 42,
+  "penalizer": 0.01,
+  "features": 62,
+  "rejected_BH_05": 3,
+  "implementation": "lifelines rank-time scaled Schoenfeld test",
+  "scope": "Diagnostic penalized refit, not a formal certificate for deployed model. Multiple testing BH; no cluster adjustment. Exploratory.",
+  "implication": "Non-crossing aggregate curves do not establish proportional hazards."
+}

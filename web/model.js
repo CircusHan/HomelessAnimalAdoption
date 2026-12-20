@@ -27,6 +27,23 @@ export function predict(row, model, days = [30,90,180]) {
     return 1 - Math.exp(-risk * (lo ? model.H0[lo - 1] : 0));
   });
 }
+// Legacy cause-specific log hazard. It is not an adoption CIF or a care score.
+export function riskScore(row, model) {
+  return features(row, model).reduce((sum, value, i) => sum + value * model.w[i], 0);
+}
+export function rankForReview(rows) {
+  const ordered = [...rows].sort((a,b) => a.score-b.score || a.id.localeCompare(b.id));
+  let rank = 1;
+  return ordered.map((row,i) => {
+    if (i && row.score !== ordered[i-1].score) rank = i+1;
+    return {...row, rank};
+  });
+}
+export function filterSpecies(rows, species = 'all') {
+  const canonical = species === '강아지' ? '개' : species;
+  if (!['all','개','고양이'].includes(canonical)) throw new Error('지원하지 않는 동물 종류');
+  return rows.filter(row => canonical === 'all' || row.animal_type === canonical);
+}
 export const REQUIRED = ['animal_id','intake_time','animal_type','breed','color','sex','neuter','age_years','under_60d','weight_kg','sido','care_name'];
 export function parseCSV(text) {
   text = text.replace(/^\uFEFF/, '');

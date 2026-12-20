@@ -1,6 +1,8 @@
 """주 모델(Cox 비례위험)과 비교모델, 평가 함수. numpy로 직접 구현한다.
 
-표기: t = 관찰된 기간(일), e = 1이면 입양(사건), 0이면 검열.
+표기: t = 관찰된 기간(일), e = 1이면 해당 원인 사건, 0이면 해당 원인의 위험 집합에서 이탈.
+경쟁 사건을 0으로 코딩한 원인별 Cox는 유효한 위험률 모형일 수 있지만,
+1-S는 실제 입양 누적발생확률(CIF)이 아니다. CIF 통합은 research/competing.py에 있다.
 """
 import numpy as np
 from scipy.optimize import minimize
@@ -54,7 +56,7 @@ class CoxPH:
         return X @ self.w
 
     def survival(self, X, grid):
-        """S(t|x): t일까지 입양되지 않았을 확률. 반환 크기 (n, len(grid))."""
+        """exp(-H_adoption): 원인별 net survival. 경쟁 사건이 있으면 실제 미입양/보호중 확률이 아니다."""
         k = np.searchsorted(self.times, grid, side="right") - 1
         H = np.where(k >= 0, self.H0[np.clip(k, 0, None)], 0.0)
         return np.exp(-np.exp(self.risk(X))[:, None] * H[None, :])

@@ -1,0 +1,7 @@
+{
+  "rows": 250225,
+  "free_text_nonempty": 250189,
+  "phone_pattern_flagged_rows": 131,
+  "email_pattern_flagged_rows": 0,
+  "interpretation": "Screening flags only. No matched text is published. Full privacy review and redaction remain required."
+}

@@ -4,7 +4,7 @@
 예:     python src/predict.py kr
         python src/predict.py kr data/test_samples_kr.csv --filter animal_type=개 sido=경기도
 
-조건(--filter)에 맞는 동물만 남긴 뒤, 오래 남을 위험이 큰 순서로 정렬해 보여 준다.
+조건(--filter)에 맞는 동물의 입양 원인별 상대 점수를 정렬한다. 실제 보호 기간이나 입양 CIF가 아니다.
 """
 import json
 import os
@@ -30,12 +30,10 @@ def load(cfg):
 def predict(cfg, df):
     fz, cox = load(cfg)
     X = fz.transform(df)
-    S = cox.survival(X, np.array([30.0, 90.0]))
-    full = cox.survival(X, np.arange(1, 366, dtype=float))
     out = df[cfg["show"]].copy()
-    out["30일내 입양"], out["90일내 입양"] = (1 - S).round(2).T
-    out["예상 중앙값(일)"] = [str(int(np.argmax(s <= 0.5)) + 1) if (s <= 0.5).any() else "365 초과" for s in full]
-    return out.sort_values("30일내 입양")      # 입양 확률이 낮은(오래 남을) 동물이 위로
+    out["입양 원인별 상대 점수"] = cox.risk(X)
+    out["참고 순서"] = out["입양 원인별 상대 점수"].rank(method="min").astype(int)
+    return out.sort_values("입양 원인별 상대 점수")
 
 
 if __name__ == "__main__":
@@ -53,5 +51,5 @@ if __name__ == "__main__":
         sys.exit("조건에 맞는 동물이 없습니다.")
     pd.set_option("display.width", 250)
     pd.set_option("display.unicode.east_asian_width", True)
-    print("오래 남을 위험이 큰 순서 (확률은 '다른 사유로 먼저 나가지 않는다면' 기준):")
+    print("입양 원인별 상대 점수 순서 (실제 입양 확률·보호 기간 예측이 아닙니다):")
     print(predict(cfg, df).to_string(index=False))

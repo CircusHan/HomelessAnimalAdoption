@@ -1,6 +1,6 @@
 # 유기동물 입양 소요 기간 예측 (생존 분석)
 
-보호소에 들어온 개·고양이가 입양되기까지 걸리는 기간의 분포를 예측해, 오래 남을 위험이 큰 동물을 먼저 찾아낸다.
+유기동물 기록의 입양·자연사·안락사·반환 등 경쟁 사건을 구분하고, 입양 누적발생 예측과 지원 검토 화면을 연구한다. 기존 수정일 기반 자료는 실제 종료일이 검증된 데이터가 아니다.
 주 모델은 Cox 비례위험 모형(numpy 직접 구현)이고, 검열을 무시하는 회귀 등 5개 비교모델을 함께 구현했다.
 
 ## 곁 웹사이트
@@ -74,12 +74,14 @@ python src/prepare.py <Austin_Intakes.csv> <Austin_Outcomes.csv>
 
 국내 자료는 2026-07-01 새벽에 광주·전남 지역 35,552건이 일괄 갱신되어 있어 그 기록을 제외했다(`src/prepare_kr.py`).
 
+보고서와 같은 기간의 **데이터 및 실제 공고 사진 재수집**은 [재수집 안내](docs/DATA_RECOLLECTION.md)를 참고하세요. `research.snapshots`로 사진 주소를 포함한 스냅숏과 CSV를 만들고, `research.photos`로 공고 ID에 연결한 사진 파일과 성공·실패 목록을 저장합니다. 실제 API 조회에는 로컬 인증키가 필요합니다.
+
 ## 파일 구성
 
 | 파일 | 내용 |
 |---|---|
 | `src/prepare_kr.py`, `src/prepare.py` | 원본을 보호 에피소드 표로 변환 |
-| `src/features_kr.py`, `src/features.py` | 접수 시점 정보만으로 0/1 특징 생성 |
+| `src/features_kr.py`, `src/features.py` | 구조화 값으로 0/1 특징 생성(접수 시점 가용성 미검증) |
 | `src/models.py` | Cox 모형, Kaplan-Meier, 검열 무시 회귀, 검열 반영 AFT(로그정규, Weibull), 로지스틱, 평가 지표 |
 | `src/config.py` | 데이터셋별 설정(기준 시점, 학습 기간 등) |
 | `src/run_experiments.py` | 학습 기간별 비교(인위적 검열), 특징 묶음 실험, 모델 저장 |
@@ -89,7 +91,7 @@ python src/prepare.py <Austin_Intakes.csv> <Austin_Outcomes.csv>
 | `tests/check_cox.py` | 수치 미분 대조, 합성 데이터 계수 복원, lifelines 대조(설치 시) |
 | `results/kr/`, `results/austin/` | 실험 결과 표, 그림, 실행 로그, 저장된 모형 |
 
-## 주요 결과 (국내 자료, 기준 시점 2025-01-01, 테스트 40,815건)
+## 기존 단일 원인 실험 결과 (국내 자료, 기준 시점 2025-01-01, 테스트 40,815건)
 
 | | Cox (검열 반영) | 로그정규 회귀 (검열 버림) |
 |---|---|---|
@@ -97,14 +99,29 @@ python src/prepare.py <Austin_Intakes.csv> <Austin_Outcomes.csv>
 | C-index, 학습 기간 90일 | 0.679 | 0.596 |
 | NLL(30일), 학습 기간 1년 | 0.477 | 0.579 |
 
-- 학습 데이터는 약 1만~3만 건에서 포화한다(1만 건 0.698, 18.7만 건 0.702).
-- 검열을 반영한 후보(로그정규 AFT, Weibull AFT, Cox) 중 분포 예측은 Cox가 가장 좋다.
+- 기존 선형 Cox 학습 곡선은 약 1만~3만 건에서 포화하는 양상을 보였다(1만 건 0.698, 18.7만 건 0.702).
+- 기존 단일 원인 비교의 NLL은 Cox가 가장 낮았다. 1년 C-index의 근소한 차이는 유의한 우위로 단정하지 않는다. 이 NLL은 실제 경쟁위험 확률의 보정 평가가 아니다.
 - 기준 시점 6개 반복에서 Cox가 모두 앞선다(C-index 차이 평균: 90일 +0.094, 1년 +0.030).
-- 예측 점수로 3등분하면 90일 시점 미입양 비율이 76% / 53% / 32%로 갈린다.
+- 76% / 53% / 32%는 경쟁 사건을 검열한 90일 KM 생존 추정값이다. 실제 보호 중 비율이나 단순 미입양 비율이 아니다.
 
 ## 한계
 
 - 국내 자료의 종료 시점은 수정일 근사이며 개별 수정의 오차는 검증하지 못했다.
-- 자연사·안락사를 검열로 처리해 독립 검열 가정이 깨진다. 확률은 절대 수치보다 순위로 읽어야 한다.
+- 원인별 Cox의 1-S는 경쟁 사건을 반영한 입양 CIF가 아니다. 웹/CLI는 절대 확률을 제거하고 상대 순서만 표시한다. 순서의 현장 효과도 아직 검증하지 않았다.
 - C-index 0.70은 높지 않다. 사진 같은 정보가 특징에 없다.
 - 특징 글(special_mark)의 단어는 종료 뒤 수정 흔적이 있어 주 모델에서 제외했다.
+
+## 2026-12-20 연구 개정
+
+코멘트 검증과 반영 내역은 [검토 기록](docs/REVIEW_RESPONSE.md), 새로운 실험은 [벤치마크 프로토콜](docs/BENCHMARK_PROTOCOL.md), 데이터 조건은 [데이터 카드](docs/DATASET_CARD.md), 학회 제출까지의 조건은 [연구 로드맵](docs/RESEARCH_ROADMAP.md)을 참고하세요. 새 실험 결과는 기존 results/kr와 분리해 results/benchmark_v2*/에 보관합니다.
+
+```bash
+python -m venv .venv-research
+.venv-research/bin/pip install -r requirements-research.txt
+.venv-research/bin/python -m unittest discover -s tests/research -v
+.venv-research/bin/python -m research.benchmark
+.venv-research/bin/python -m research.benchmark --scenario late --out results/benchmark_v2_late
+.venv-research/bin/python -m research.benchmark --scenario unseen_shelter --out results/benchmark_v2_unseen
+.venv-research/bin/python -m research.audit
+.venv-research/bin/python -m research.summarize
+```
