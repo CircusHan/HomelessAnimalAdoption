@@ -8,13 +8,14 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from web.notebook_design import inject_design, render_hero, render_summary, render_sidebar, section_heading, polish_chart
+from web.notebook_design import inject_design, render_hero, render_summary, render_sidebar, section_heading, polish_chart, reading_guide, FOREST, PALETTE
 from web.notebook_models import render_model_sections, append_model_notebook_cells
+from web.notebook_findings import render_project_context, render_conclusions, project_context_markdown, conclusion_markdown
 
 REPORT_PATH = Path(__file__).parent / 'data' / 'science_notebook.json'
 REPO = 'https://github.com/CircusHan/HomelessAnimalAdoption'
 PUBLIC_URL = 'https://homeless.streamlit.app/?page=notebook'
-GREEN, GOLD = '#244d3f', '#bf8750'
+GREEN, GOLD = FOREST, PALETTE[1]
 FIELDS = {
     'age_years': '연령 (년)', 'weight_kg': '체중 (kg)',
     'duration_days': '수정일 기반 기간 (일)', 'animal_type': '축종',
@@ -50,6 +51,7 @@ SECTIONS = [
     ('training', '08', '모델 학습 과정'), ('model-comparison', '09', '같은 조건에서 모델 성능 비교'),
     ('predictive-features', '10', '실제 예측에 중요한 피처'),
     ('validation', '11', '분할·사진·해석의 한계'), ('reproduce', '12', '코드와 재현'),
+    ('conclusions', '13', '핵심 발견과 다음 개선'),
 ]
 
 
@@ -78,11 +80,13 @@ def build_notebook(report: dict) -> bytes:
              'Run All로 아래 표와 그래프를 재현할 수 있습니다. 원자료 정제 재실행에는 로컬 비공개 자료가 필요합니다.\n\n'
              f'[웹 노트북]({PUBLIC_URL}) · [전체 집계 코드]({REPO}/blob/main/research/notebook_export.py)\n\n'
              '**최종 입양 상태 비율은 미래 입양 확률이 아니며, 수정일 기반 기간은 검증된 실제 입양 소요시간이 아닙니다.**')
+    markdown(project_context_markdown(report))
     code('import json\nimport pandas as pd\nimport matplotlib.pyplot as plt\n'
          'from IPython.display import display\n\n'
          'report = json.loads(' + repr(json.dumps(report, ensure_ascii=False, allow_nan=False)) + ')\n'
          "display(pd.Series(report['meta'], name='value').to_frame())")
     markdown('## 1. 원본 구조와 분포\n공개 집계는 전체 고정본과 시간 분석 적격 집합을 구분합니다.')
+    markdown('**읽는 법:** 범주 막대는 기록 수, 월별 선은 시간에 따른 기록량을 나타냅니다. 빈도가 높은 범주가 더 잘 입양된다는 뜻은 아닙니다. 수치 분포는 값의 구간별 건수입니다. 평균은 극단값에 민감하므로 중앙값·사분위수와 함께 확인합니다. 2025년은 9월까지의 부분 연도입니다.')
     code("display(pd.DataFrame(report['dictionary']))\n"
          "display(pd.DataFrame(report['descriptive']))\n"
          "categorical = pd.DataFrame(report['categorical'])\ndisplay(categorical)\n"
@@ -90,20 +94,38 @@ def build_notebook(report: dict) -> bytes:
          "    sample = categorical[(categorical['cohort'] == categorical.iloc[0]['cohort']) & "
          "(categorical['feature'] == categorical.iloc[0]['feature'])]\n"
          "    sample.set_index('value')['count'].plot.bar(title='Category counts')\n    plt.show()")
+    code("monthly = pd.DataFrame(report['monthly'])\n"
+         "monthly.pivot(index='month', columns='animal_type', values='count').plot(title='Monthly intake records', figsize=(10, 4))\n"
+         "plt.ylabel('Records')\nplt.tight_layout()\nplt.show()\n"
+         "distribution = pd.DataFrame(report['distributions'])\n"
+         "display(distribution)\n"
+         "print('Example: raw age distribution; change cohort and feature to explore other inputs.')")
     markdown('## 2. 품질 진단과 정제\n건수는 규칙별로 중복될 수 있습니다. 정제 예시는 실제 개별 기록이 아닌 합성 예시입니다.')
+    markdown('**읽는 법:** 품질 진단의 막대는 규칙에 걸린 건수입니다. 한 기록이 여러 규칙에 걸릴 수 있으므로 합계를 전체 오류 수로 사용하지 않습니다. 경고는 추가 점검 신호이며 자동으로 오류가 확정된다는 뜻은 아닙니다. 현실 데이터에서는 빈칸뿐 아니라 잘못 입력된 값·사후 수정·결과 정보의 누수도 다뤄야 합니다.')
     code("display(pd.DataFrame(report['quality']))\n"
          "display(pd.DataFrame(report['cleaning_steps']))\n"
          "display(pd.DataFrame(report['examples']))")
     markdown('## 3. 정제 전후 비교\n결측으로 바꾸는 것은 정보의 복원이 아닙니다. 같은 원자료 행에서의 값 정제와 시간 분석 적격성 제외를 구분하세요.')
+    markdown('**읽는 법:** 원문 빈칸 → 수치 해석 후 → 범위 검사 후의 세 단계를 같은 전체 기록에서 비교합니다. 모든 단계의 0건도 숫자로 표시합니다. 정제 후 결측 증가는 쓸 수 없는 값을 발견한 결과일 수 있습니다. 관측기간에 결측이 없어도 실제 사건일이 정확하다는 뜻은 아닙니다.')
     code("display(pd.DataFrame(report['missingness']))\n"
          "display(pd.DataFrame(report['descriptive']))\n"
          "display(pd.DataFrame(report['region_exclusions']))")
+    code("missing = pd.DataFrame(report['missingness']).set_index('field')\n"
+         "stages = missing[['before_missing', 'parsed_before_missing', 'after_missing']].rename(columns={\n"
+         "    'before_missing':'Blank source', 'parsed_before_missing':'After parsing', 'after_missing':'After range checks'})\n"
+         "ax = stages.plot.barh(figsize=(9, 4.5), color=['#a7b2c4', '#64748b', '#245dc1'], title='Missing values through three checks')\n"
+         "for bars in ax.containers:\n    ax.bar_label(bars, padding=3, fmt='%g')\n"
+         "ax.set_xlim(0, max(1, stages.to_numpy().max()) * 1.22)\n"
+         "ax.set_xlabel('Missing records (same population at every stage)')\n"
+         "plt.tight_layout()\nplt.show()")
     markdown('## 4. 그룹 통계와 수치형 관계\n95% Wilson 구간은 이항 비율의 단순 불확실성 요약입니다. '
              '보호기관 군집·관측기간 차이·교란·다중비교를 보정하지 않았습니다.')
+    markdown('**읽는 법:** 입양 상태 비율은 입양 상태 건수 ÷ 해당 그룹 전체 기록입니다. 점이 오른쪽일수록 비율이 높고 가로 구간이 길수록 추정이 덜 정밀합니다. Spearman 상관은 −1~+1로 순위가 함께 움직이는 방향과 정도를 나타내며 대각선 1은 자기 자신입니다. 둘 다 원인이나 개별 미래 입양 확률을 뜻하지 않습니다.')
     code("display(pd.DataFrame(report['associations']))\n"
          "display(pd.DataFrame(report['correlations']))")
     markdown('## 5. 피처 연관도 탐색\nCramér V는 단변량 연관 강도입니다. 모델의 예측 중요도나 인과효과가 아닙니다. '
              '아래 모델 실험은 예측 중요도를 별도로 제공합니다. 입소 시점 피처의 유효성 검증은 남은 과제입니다.')
+    markdown('**읽는 법:** Cramér V는 0~1의 범주형 연관 강도입니다. 막대가 길면 상대적으로 연관이 크지만 증가·감소 방향이나 인과효과를 알려주지는 않습니다. 가장 높은 순위라고 강한 예측력이 입증된 것은 아닙니다.')
     code("ranking = pd.DataFrame(report['feature_ranking']).sort_values('effect_size', ascending=False)\n"
          "display(ranking)\n"
          "if not ranking.empty:\n"
@@ -117,6 +139,7 @@ def build_notebook(report: dict) -> bytes:
              '이 공개 노트북에서 원자료를 대신 생성하거나 가공하지 않습니다. 전체 코드는 저장소를 참고하세요.')
     for item in report.get('code', []):
         markdown(f"### {item['title']}\n```python\n{item['source']}\n```")
+    markdown('## 핵심 발견과 다음 개선\n\n' + conclusion_markdown(report))
     notebook = {'nbformat': 4, 'nbformat_minor': 4, 'metadata': {
         'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
         'language_info': {'name': 'python', 'version': '3.13'},
@@ -150,6 +173,42 @@ def _section(anchor, number, title, subtitle):
 
 def _chart(chart, **kwargs):
     st.altair_chart(polish_chart(chart), theme=None, **kwargs)
+
+
+MISSING_STAGES = {'before_missing': '1 · 원문 빈칸', 'parsed_before_missing': '2 · 수치 해석 후', 'after_missing': '3 · 범위 검사 후'}
+
+
+def missingness_comparison_data(rows):
+    """Keep every field/stage, including true zeros, on the same population."""
+    frame = pd.DataFrame(rows).melt(id_vars=['field', 'label', 'total'], value_vars=list(MISSING_STAGES),
+                                    var_name='stage_key', value_name='count')
+    frame['stage'] = frame.stage_key.map(MISSING_STAGES)
+    frame['field_label'] = frame.field.map({'age_years': '연령', 'weight_kg': '체중', 'duration_days': '관측기간'})
+    return frame
+
+
+def missingness_summary(rows):
+    names = {'age_years': '연령', 'weight_kg': '체중', 'duration_days': '관측기간'}
+    return ' / '.join(f"{names[r['field']]} {r['before_missing']:,} → {r['parsed_before_missing']:,} → {r['after_missing']:,}건" for r in rows)
+
+
+def build_missingness_chart(rows):
+    frame = missingness_comparison_data(rows)
+    order = list(MISSING_STAGES.values())
+    base = alt.Chart(frame).encode(
+        y=alt.Y('field_label:N', title=None, sort=['연령', '체중', '관측기간']),
+        yOffset=alt.YOffset('stage:N', sort=order),
+        x=alt.X('count:Q', title='결측 건수', scale=alt.Scale(domain=[0, max(1, frame['count'].max()) * 1.22])),
+        color=alt.Color('stage:N', title='검사 단계', sort=order,
+                        scale=alt.Scale(domain=order, range=['#a7b2c4', '#64748b', FOREST]),
+                        legend=alt.Legend(orient='top', direction='vertical')),
+        tooltip=[alt.Tooltip('field_label:N', title='항목'), alt.Tooltip('stage:N', title='검사 단계'),
+                 alt.Tooltip('count:Q', title='결측 건수', format=','), alt.Tooltip('total:Q', title='같은 전체 기록 수', format=',')],
+    )
+    bars = base.mark_bar(cornerRadiusEnd=2)
+    zeros = base.transform_filter(alt.datum.count == 0).mark_point(filled=True, size=35)
+    numbers = base.mark_text(align='left', dx=6, fontSize=11).encode(text=alt.Text('count:Q', format=','))
+    return (bars + zeros + numbers).properties(height=290)
 
 
 def _bar(frame, category, value='count', horizontal=False):
@@ -186,6 +245,7 @@ def render_notebook():
     render_summary(report)
 
     _section(*SECTIONS[0], '무엇을 받았고, 무엇을 알 수 있을까요?')
+    render_project_context(report)
     left, right = st.columns([1.15, 1])
     with left:
         st.markdown('**이번 분석에서 확인할 질문**\n\n'
@@ -217,6 +277,10 @@ def render_notebook():
             tooltip=['month:N', 'animal_type:N', 'count:Q'],
         ).properties(height=260), width='stretch')
         st.caption('2025년은 9월까지만 포함됩니다. 부분 연도와 전체 연도의 총량을 직접 비교하지 않습니다.')
+        peaks = monthly.loc[monthly.groupby('animal_type')['count'].idxmax()]
+        reading_guide('가로축은 접수 월, 세로축은 기록 수입니다. 같은 색의 선을 따라가면 월별 변화를, 같은 달의 두 색을 비교하면 축종별 기록량 차이를 볼 수 있습니다.',
+                      '이 고정본에서 축종별 기록이 가장 많은 달은 ' + ' / '.join(f"{r.animal_type}: {r.month} ({r['count']:,}건)" for _, r in peaks.iterrows()) + '입니다.',
+                      '기록량 차이만으로 실제 유기 발생률이나 특정 원인을 단정하지 않습니다. 수집 범위와 부분 연도도 영향을 줍니다.')
     categories = pd.DataFrame(report['categorical'])
     col1, col2 = st.columns(2)
     cohort = col1.selectbox('분포의 분석 대상', categories['cohort'].drop_duplicates().tolist(), format_func=lambda x: COHORTS.get(x, x), key='category_cohort')
@@ -225,6 +289,10 @@ def render_notebook():
                              format_func=lambda x: FIELDS.get(x, x), key='category_feature')
     counts = available[available.feature == feature].copy()
     _bar(counts.head(35), 'value', horizontal=feature not in {'intake_month', 'intake_year'})
+    dominant = counts.loc[counts['count'].idxmax()]
+    reading_guide('막대가 길수록 해당 범주의 기록이 많습니다. 분석 대상과 피처를 바꾸면 같은 방식으로 다른 분포를 확인할 수 있습니다.',
+                  f"선택한 집계에서 가장 많은 범주는 ‘{dominant['value']}’로 {dominant['count']:,}건입니다. 전체 범주 집계 {counts['count'].sum():,}건 중 {dominant['count']/counts['count'].sum():.1%}입니다.",
+                  '많이 관측된 범주가 더 잘 입양된다는 뜻은 아닙니다. 입양 상태와의 관계는 6장에서 따로 비교합니다.')
     if len(counts) > 35:
         st.caption('그래프는 최대 35개 범주를 표시합니다. 전체 집계는 아래 표에서 확인할 수 있습니다.')
     with st.expander('범주별 집계표'):
@@ -236,6 +304,11 @@ def render_notebook():
     nf = n2.selectbox('수치형 피처', subset.feature.drop_duplicates().tolist(), format_func=lambda x: FIELDS.get(x, x), key='numeric_feature')
     _bar(subset[subset.feature == nf], 'bin')
     st.caption('구간별 건수입니다. 결측·범위 밖 값은 별도 구간 또는 품질 진단에 표시합니다.')
+    distribution = subset[subset.feature == nf]
+    peak = distribution.loc[distribution['count'].idxmax()]
+    reading_guide('가로축은 값의 구간, 세로축은 그 구간에 속한 기록 수입니다. 막대가 몰린 곳과 멀리 떨어진 극단 구간을 함께 살펴보세요.',
+                  f"선택한 {FIELDS.get(nf, nf)}의 가장 많은 구간은 ‘{peak['bin']}’ ({peak['count']:,}건)입니다.",
+                  '막대 높이는 빈도이며 값의 크기 자체가 아닙니다. 연령은 출생 연도로 계산한 근사값이고, 수정일 기반 기간은 실제 입양 소요시간이 아닙니다.')
     with st.expander('전체 기술통계 · 평균·표준편차·중앙값·사분위수'):
         _table(report['descriptive'])
 
@@ -243,6 +316,10 @@ def render_notebook():
     quality = pd.DataFrame(report['quality']).sort_values('count', ascending=False)
     quality = quality[quality.flag != 'text_available']
     _bar(quality.head(15), 'label', horizontal=True)
+    largest = quality.iloc[0]
+    reading_guide('각 막대는 서로 다른 점검 규칙에 걸린 기록 수입니다. 길이가 긴 항목부터 처리 근거와 영향 범위를 확인합니다.',
+                  f"가장 많이 표시된 문제는 ‘{largest['label']}’ {largest['count']:,}건입니다. 자동 점검 결과는 확인이 필요한 신호이며 모든 기록이 틀렸다고 확정하는 판정은 아닙니다.",
+                  '한 기록에 여러 문제가 함께 있을 수 있으므로 막대의 건수를 더해 전체 오류 기록 수로 쓰면 안 됩니다.')
     _table(quality[['label', 'count', 'description']])
     st.caption(f"고유 공고 ID {meta.get('unique_episode_ids', total):,}개 · "
                f"마스터 중복 ID {meta.get('duplicate_episode_ids', 0):,}건. "
@@ -260,24 +337,27 @@ def render_notebook():
     _section(*SECTIONS[4], '값 정제에 따른 변화와, 시간 분석 제외에 따른 모집단 변화를 따로 확인합니다.')
     missing = pd.DataFrame(report['missingness'])
     if not missing.empty:
-        mm = missing.melt(id_vars=['label'], value_vars=['before_missing', 'after_missing'],
-                          var_name='시점', value_name='결측 건수')
-        mm['시점'] = mm['시점'].map({'before_missing': '정제 전', 'after_missing': '정제 후'})
-        chart = alt.Chart(mm).mark_bar().encode(
-            x=alt.X('label:N', title=None), y=alt.Y('결측 건수:Q'), xOffset='시점:N',
-            color=alt.Color('시점:N', scale=alt.Scale(domain=['정제 전', '정제 후'], range=[GOLD, GREEN])),
-            tooltip=['label:N', '시점:N', '결측 건수:Q'],
-        ).properties(height=290)
-        _chart(chart, width='stretch')
+        _chart(build_missingness_chart(report['missingness']), width='stretch')
         _table(missing)
-    st.caption('결측 비교는 같은 전체 마스터 행이 분모입니다. 원자료의 빈칸과 정제 후 해석 불가능한 결측을 비교합니다. '
-               '오류를 결측으로 바꾸면 결측률은 높아져도 해석의 정확성은 개선됩니다.')
+    reading_guide(
+        '세 막대는 같은 기록을 원문 빈칸 → 숫자 해석 → 범위 검사 순서로 점검한 결측 건수입니다. 길이 0인 막대도 점과 숫자 0으로 표시합니다.',
+        missingness_summary(report['missingness']) + '. 정제 전 값이 없었던 것이 아니라, 있던 값 중 사용하기 어려운 값을 찾아냈습니다.',
+        f'새로 생긴 결측은 오류를 감추지 않고 표시한 결과입니다. 관측기간의 결측 0건도 수정일이 실제 입양일이라는 뜻은 아닙니다. 각 단계의 분모는 같은 전체 {total:,}건입니다.')
     stats = pd.DataFrame(report['descriptive'])
     sf = st.selectbox('정제 전후 기술통계 비교', stats.feature.drop_duplicates().tolist(), format_func=lambda x: FIELDS.get(x, x))
     _table(stats[stats.feature == sf])
+    before_stat = stats[(stats.feature == sf) & (stats.cohort == 'raw')].iloc[0]
+    after_stat = stats[(stats.feature == sf) & (stats.cohort == 'clean_all')].iloc[0]
+    reading_guide('평균은 값을 모두 더해 나눈 값이고, 중앙값은 순서대로 놓았을 때 가운데 값입니다. 평균은 몇 개의 극단값에 크게 흔들릴 수 있습니다. 사분위수는 아래쪽 25%·위쪽 75% 위치입니다.',
+                  f"{FIELDS.get(sf, sf)}의 정제 전후 평균은 {before_stat['mean']:,.2f} → {after_stat['mean']:,.2f}, 중앙값은 {before_stat['median']:,.2f} → {after_stat['median']:,.2f}입니다.",
+                  '여기서는 같은 전체 행의 값 정제를 비교합니다. 시간 분석 적격 집합의 차이는 행 제외에 따른 구성 변화까지 포함합니다.')
     st.subheader('제외가 지역 구성에 미치는 영향')
     _table(report['region_exclusions'])
     st.caption('지역 표기는 수집 시점의 원자료 명칭입니다. 제외율이 높은 지역은 정제 자료에서 대표성이 크게 달라질 수 있습니다.')
+    most_excluded = max(report['region_exclusions'], key=lambda r: r['excluded_fraction'])
+    reading_guide('제외 비율은 해당 지역 전체 기록 중 시간 분석에서 제외한 비중입니다. 건수뿐 아니라 지역 내 비율을 봐야 영향을 비교할 수 있습니다.',
+                  f"원자료 지역명 ‘{most_excluded['sido']}’에서는 {most_excluded['total']:,}건 중 {most_excluded['excluded']:,}건({most_excluded['excluded_fraction']:.1%})이 제외됐습니다.",
+                  '지역의 동물 상태가 나쁘다는 뜻이 아닙니다. 기록 방식과 날짜 품질 때문에 분석에 남는 지역 구성이 달라진 것입니다.')
 
     _section(*SECTIONS[5], '비율에는 분모와 불확실성을, 상관에는 계산에 사용한 관측 수를 함께 표시합니다.')
     associations = pd.DataFrame(report['associations'])
@@ -293,6 +373,10 @@ def render_notebook():
                      alt.Tooltip('adopted:Q', title='입양 상태 건수', format=','), alt.Tooltip('rate:Q', title='비율', format='.1%'),
                      alt.Tooltip('ci_low:Q', title='95% 하한', format='.1%'), alt.Tooltip('ci_high:Q', title='95% 상한', format='.1%')])
         _chart((whisker + points).properties(height=max(220, min(680, len(groups) * 30))), width='stretch')
+        largest_rate = groups.loc[groups.rate.idxmax()]
+        reading_guide('점은 그룹의 최종 입양 상태 비율이고 가로선은 95% Wilson 구간입니다. 점이 오른쪽일수록 비율이 높고, 선이 길수록 표본 비율의 추정이 덜 정밀합니다.',
+                      f"현재 표시한 그룹 중 ‘{largest_rate['value']}’의 입양 상태 비율이 가장 높습니다: {largest_rate['adopted']:,} / {largest_rate['n']:,}건 = {largest_rate['rate']:.1%}.",
+                      '그룹별 관측기간·지역·연령 등 다른 조건을 맞춘 비교가 아닙니다. 이 비율이 개별 동물의 미래 입양 확률이라는 뜻도 아닙니다.')
     _table(groups)
     st.caption('전체 정제 마스터의 최종 입양 상태 / 해당 그룹 전체 기록. 보호중·경쟁 종료 상태도 분모에 포함합니다. '
                '선은 95% Wilson 구간이며 기관 군집·관측기간·교란변수·다중비교를 보정하지 않았습니다. 지역·피처 간 차이는 인과효과가 아닙니다.')
@@ -310,12 +394,21 @@ def render_notebook():
             tooltip=['feature_x:N', 'feature_y:N', alt.Tooltip('r:Q', format='.3f'), 'n:Q'],
         ).properties(height=280)
         _chart(chart, width='stretch')
+        pairs = correlations[correlations.feature_x != correlations.feature_y]
+        strongest_pair = pairs.loc[pairs.r.abs().idxmax()]
+        reading_guide('상관계수는 −1에서 +1 사이입니다. 양수는 두 값의 순위가 함께 커지는 경향, 음수는 반대 방향, 0 근처는 뚜렷한 단조 관계가 약함을 뜻합니다. 대각선의 1은 자기 자신과의 비교입니다.',
+                      f"서로 다른 피처 중 가장 큰 절댓값은 {FIELDS.get(strongest_pair['feature_x'], strongest_pair['feature_x'])}–{FIELDS.get(strongest_pair['feature_y'], strongest_pair['feature_y'])}의 {strongest_pair['r']:.3f}입니다 (두 값이 모두 있는 {strongest_pair['n']:,}건).",
+                      '예를 들어 연령과 체중의 관계에는 축종·성장 단계 등이 함께 작용할 수 있습니다. 상관만으로 인과나 모델의 중요도를 판단하지 않습니다.')
         with st.expander('상관계수와 유효 관측 수'):
             _table(correlations)
 
     _section(*SECTIONS[6], '최종 입양 상태와의 연관 강도를 이용해 다음에 검증할 피처를 찾습니다.')
     ranking = pd.DataFrame(report['feature_ranking']).sort_values('effect_size', ascending=False)
     _bar(ranking, 'label', 'effect_size', horizontal=True)
+    strongest = ranking.iloc[0]
+    reading_guide('Cramér V는 범주와 입양 상태가 함께 달라지는 정도를 0~1로 요약합니다. 길이가 길수록 단변량 연관이 크지만, 증가·감소 방향을 알려주지는 않습니다.',
+                  f"이 표에서는 ‘{strongest['label']}’이 {strongest['effect_size']:.3f}로 가장 큽니다. 순위는 후속 검증 대상을 찾는 출발점입니다.",
+                  '가장 크다는 것이 강한 예측력이나 원인임을 뜻하지 않습니다. 뒤의 순열 중요도는 다른 피처도 함께 사용하는 학습 모델에서 별도로 측정합니다.')
     _table(ranking)
     st.warning('Cramér V는 단변량 연관 강도입니다. 모델의 예측 중요도·인과효과·입양 촉진 효과가 아닙니다. '
                '중성화·연령·체중도 입소 당시 정보인지 검증되지 않았고, 다른 피처나 지역 차이의 영향을 받을 수 있습니다.')
@@ -355,6 +448,8 @@ def render_notebook():
     st.markdown(f'[모델 학습·평가·중요도 소스]({REPO}/blob/main/research/notebook_model_export.py) · '
                 f'[학습 환경]({REPO}/blob/main/requirements-notebook-models.txt)')
     st.caption('Jupyter 파일은 공개 집계를 내장해 원자료 없이 표·그래프를 재현합니다. 원자료부터 정제·모델 학습을 다시 실행하려면 저장소의 분석 코드와 로컬 비공개 수집본이 필요합니다.')
+    _section(*SECTIONS[12], '무엇을 발견했고, 무엇을 검증했으며, 다음에는 무엇부터 개선해야 할까요?')
+    render_conclusions(report)
     st.text_input('공유 링크', PUBLIC_URL)
     st.markdown(f'[국가동물보호정보시스템 공공데이터](https://www.data.go.kr/data/15098931/openapi.do) · '
                 f'[프로젝트 저장소]({REPO}) · [곁 홈페이지](?)')
