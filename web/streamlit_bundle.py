@@ -35,6 +35,9 @@ def build_html(app_url: str = "", animal_id: str = "") -> str:
     summary_path = WEB_ROOT / "data/lifecycle_summary.json"
     if summary_path.exists():
         payload["lifecycleSummary"] = json.loads(summary_path.read_text(encoding="utf-8"))
+    v2_path = WEB_ROOT / "data/v2_summary.json"
+    if v2_path.exists():
+        payload["v2Summary"] = json.loads(v2_path.read_text(encoding="utf-8"))
     serialized = json.dumps(payload, ensure_ascii=True).replace("<", "\\u003c")
     bootstrap = f"<script>globalThis.__GYEOT_EMBED__={serialized};</script>"
     template = template.replace('href="assets/favicon.svg"', f'href="{_data_uri(WEB_ROOT / "assets/favicon.svg", "image/svg+xml")}"')

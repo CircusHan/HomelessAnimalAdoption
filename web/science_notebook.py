@@ -264,6 +264,8 @@ def render_notebook():
     render_sidebar(SECTIONS, build_notebook(report))
     total, eligible, excluded = meta['source_rows'], meta['eligible_rows'], meta['excluded_rows']
     render_hero(report)
+    st.info('이 노트북은 최종 모형을 정하기 전의 탐색 분석입니다. 최종 모형(이산시간 경쟁위험 부스팅)과 검증 수치는 '
+            '[결과 전망 페이지](?page=prognosis)와 최종 보고서를 따르며, 분할과 평가 건수가 달라 아래 수치와 직접 비교할 수 없습니다.')
     render_summary(report)
 
     _section(*SECTIONS[0], '무엇을 받았고, 무엇을 알 수 있을까요?')

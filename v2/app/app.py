@@ -64,6 +64,8 @@ div[data-testid="stMetricValue"]{font-size:1.7rem}</style>''', unsafe_allow_html
 st.title('곁 — 입소 시점 결과 전망과 지원 우선순위')
 st.caption('공공 공고 항목만으로 입양·반환·자연사·안락사·기증의 누적발생확률을 함께 예측한다. 예측은 사람의 판단을 돕는 참고값이며, '
            '목록의 동물은 실제 공고가 아닌 합성 데이터이다.')
+if st.query_params.get('page') == 'prognosis':                                   # embedded in the Gyeot site
+    st.markdown('<a href="?" target="_self">← 곁 홈</a> · <a href="?page=notebook" target="_self">데이터 사이언스 노트북</a>', unsafe_allow_html=True)
 VIEWS = ['① 입소 등록과 결과 전망', '② 보호소별 우선 지원 목록']
 view_name = st.radio('화면', VIEWS, index=1 if st.query_params.get('view') == 'list' else 0, horizontal=True, label_visibility='collapsed')
 
