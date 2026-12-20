@@ -1,0 +1,471 @@
+{
+  "schema_version": "science-review-v1",
+  "meta": {
+    "generated_at": "2026-12-20T21:06:22.316824+09:00",
+    "data_sha256": "247a7eb3ea915efb1e0c76faa949733f6ab6558418f89c5a7863e36f78435880",
+    "manifest_sha256": "27f5bf6ce5743f33659212a0257c7bbfe7544294b984cd9e908ad574d8b5c4c5",
+    "models_sha256": "8ed3a8769d12a6fa90ecda49057b9bb725f92b6cfe73d0d1e89fa415f4c6f475",
+    "source_rows": 285777,
+    "posthoc": true,
+    "experiment": "notebook90-independent-v1",
+    "horizon": 90
+  },
+  "provenance": {
+    "audit_source_sha256": "6672c697d6b902d144b87621f7e7f55c986466f0f9fd9d0f2877994ec0b6ce34",
+    "checks": [
+      {
+        "check": "Master/manifest hashes match frozen model run and data audit",
+        "passed": true
+      },
+      {
+        "check": "Published model JSON matches original run artifact",
+        "passed": true
+      },
+      {
+        "check": "Archived training source matches recorded hashes",
+        "passed": true
+      },
+      {
+        "check": "Full split accounting and row/agency/eligibility alignment",
+        "passed": true
+      },
+      {
+        "check": "All test predictions independently restored and scores matched",
+        "passed": true
+      },
+      {
+        "check": "All saved probabilities finite and within [0, 1]",
+        "passed": true
+      },
+      {
+        "check": "Original data/model artifacts unchanged during review",
+        "passed": true
+      }
+    ],
+    "artifact_sha256": {
+      "data/private_snapshots/lifecycle-2026-12-20/episodes.csv.gz": "247a7eb3ea915efb1e0c76faa949733f6ab6558418f89c5a7863e36f78435880",
+      "data/private_snapshots/lifecycle-2026-12-20/split_manifest.csv.gz": "27f5bf6ce5743f33659212a0257c7bbfe7544294b984cd9e908ad574d8b5c4c5",
+      "results/lifecycle_20261220/data_audit.json": "c03e44ab4a2eeee6b61f214a8cbea8c0728efcda80dcc11c6f22fd5dae663443",
+      "web/data/science_models.json": "8ed3a8769d12a6fa90ecda49057b9bb725f92b6cfe73d0d1e89fa415f4c6f475",
+      "results/notebook_models_20261220/reproduced/features.json": "a1d3b7b4d28614afd2ace7d8f84d9895efac9b91291731a1d17cf004b8579484",
+      "results/notebook_models_20261220/reproduced/models/baselines.joblib": "1fade47e20eb7066c98e1a819d9a28e9df702e6d0e9691228985109439be059b",
+      "results/notebook_models_20261220/reproduced/models/tabular_seed0.pt": "d03b7f4df93f2330686fdd00e88061826842ee6cb61af1afd42647ea89ff6089",
+      "results/notebook_models_20261220/reproduced/models/tabular_seed1.pt": "7ecea0f5e91107d6a1def5e303c52c5c58b9d6872e164df848bd065c462d83af",
+      "results/notebook_models_20261220/reproduced/models/tabular_seed2.pt": "ed162aeb119c8c0f675d1ae42d4038b1af3120b04de98958be4b76d3937da42e",
+      "results/notebook_models_20261220/reproduced/test_seen_predictions.npz": "f9cfaa0a7ed1913ec10b51e7a49b32cdc62c1409472640440e72ba55ed2d7bb2",
+      "results/notebook_models_20261220/reproduced/test_heldout_predictions.npz": "e69de9392d0fcb2929a14f1d1c8c81b5611e21666766d67aa8ff3ef91591b7b5"
+    },
+    "checkpoint_verification": [
+      {
+        "split": "test_seen",
+        "model": "AJ",
+        "checked_rows": 16694,
+        "max_prediction_difference": 0.0,
+        "brier_difference": 0.0,
+        "passed": true
+      },
+      {
+        "split": "test_seen",
+        "model": "logistic",
+        "checked_rows": 16694,
+        "max_prediction_difference": 0.0,
+        "brier_difference": 0.0,
+        "passed": true
+      },
+      {
+        "split": "test_seen",
+        "model": "hist_boost",
+        "checked_rows": 16694,
+        "max_prediction_difference": 0.0,
+        "brier_difference": 0.0,
+        "passed": true
+      },
+      {
+        "split": "test_seen",
+        "model": "nn_tabular_raw",
+        "checked_rows": 16694,
+        "max_prediction_difference": 0.0,
+        "brier_difference": 0.0,
+        "passed": true
+      },
+      {
+        "split": "test_heldout",
+        "model": "AJ",
+        "checked_rows": 4810,
+        "max_prediction_difference": 0.0,
+        "brier_difference": 0.0,
+        "passed": true
+      },
+      {
+        "split": "test_heldout",
+        "model": "logistic",
+        "checked_rows": 4810,
+        "max_prediction_difference": 0.0,
+        "brier_difference": 0.0,
+        "passed": true
+      },
+      {
+        "split": "test_heldout",
+        "model": "hist_boost",
+        "checked_rows": 4810,
+        "max_prediction_difference": 0.0,
+        "brier_difference": 0.0,
+        "passed": true
+      },
+      {
+        "split": "test_heldout",
+        "model": "nn_tabular_raw",
+        "checked_rows": 4810,
+        "max_prediction_difference": 0.0,
+        "brier_difference": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "split_accounting": [
+    {
+      "split": "train",
+      "n": 76830,
+      "agencies": 233,
+      "intake_start": "2023-01-01",
+      "intake_end": "2023-12-31",
+      "use": "후보 전처리·모델 학습"
+    },
+    {
+      "split": "validation",
+      "n": 36681,
+      "agencies": 217,
+      "intake_start": "2024-01-01",
+      "intake_end": "2024-06-30",
+      "use": "설정 선택; 이후 train과 합쳐 최종 재학습"
+    },
+    {
+      "split": "calibration",
+      "n": 35924,
+      "agencies": 222,
+      "intake_start": "2024-07-01",
+      "intake_end": "2024-12-31",
+      "use": "원래 분할에 예약; 이번 보정 전 비교에는 미사용"
+    },
+    {
+      "split": "test_seen",
+      "n": 16694,
+      "agencies": 200,
+      "intake_start": "2025-07-01",
+      "intake_end": "2025-09-30",
+      "use": "주 성능표: 최종 학습에 있었던 기관"
+    },
+    {
+      "split": "test_heldout",
+      "n": 4810,
+      "agencies": 67,
+      "intake_start": "2025-07-01",
+      "intake_end": "2025-09-30",
+      "use": "주 성능표: 해시로 지정해 학습에서 제외한 기관"
+    },
+    {
+      "split": "test_unseen_other",
+      "n": 555,
+      "agencies": 20,
+      "intake_start": "2025-07-01",
+      "intake_end": "2025-09-30",
+      "use": "주 성능표 미포함: 해시 제외군 밖의 신규 기관"
+    },
+    {
+      "split": "test_calibration_only",
+      "n": 307,
+      "agencies": 3,
+      "intake_start": "2025-07-01",
+      "intake_end": "2025-09-30",
+      "use": "주 성능표 미포함: 최종 학습에는 없고 보정 분할에만 있던 기관"
+    },
+    {
+      "split": "unused",
+      "n": 78424,
+      "agencies": 314,
+      "intake_start": "2023-01-01",
+      "intake_end": "2025-06-30",
+      "use": "기관 격리를 위한 과거 보류 자료 및 2025년 상반기 공백"
+    },
+    {
+      "split": "excluded",
+      "n": 35552,
+      "agencies": 60,
+      "intake_start": "2023-01-01",
+      "intake_end": "2025-09-30",
+      "use": "시간 대리값 품질 규칙에 따라 제외; 원본은 보존"
+    }
+  ],
+  "evaluation_coverage": {
+    "primary_test_n": 21504,
+    "eligible_test_window_n": 22366,
+    "omitted_test_n": 862,
+    "coverage": 0.9614593579540374
+  },
+  "unused_breakdown": [
+    {
+      "reason": "2025년 상반기: 원래 분할에서 평가 전 공백으로 보류",
+      "n": 40815
+    },
+    {
+      "reason": "2023–2024년 해시 지정 제외 기관: 기관 격리를 위해 보류",
+      "n": 37609
+    }
+  ],
+  "horizon_diagnostics": [
+    {
+      "cohort": "train",
+      "cutoff": "2024-01-01",
+      "n": 76830,
+      "horizon": 90,
+      "adoption_by_90": 16826,
+      "competing_by_90": 43656,
+      "no_event_by_90": 9931,
+      "censored_before_90": 6417,
+      "known_90": 70413,
+      "g90_before": 0.7702125476909808,
+      "min_positive_weight": 1.0,
+      "max_weight": 1.2983429093668997,
+      "weight_sum": 76829.99999999999,
+      "effective_n": 69813.30229098251,
+      "weights_all_one": false,
+      "weighted_positive_fraction": 0.23315310456534818
+    },
+    {
+      "cohort": "validation",
+      "cutoff": "2025-01-01",
+      "n": 36681,
+      "horizon": 90,
+      "adoption_by_90": 8189,
+      "competing_by_90": 21547,
+      "no_event_by_90": 6945,
+      "censored_before_90": 0,
+      "known_90": 36681,
+      "g90_before": 1.0,
+      "min_positive_weight": 1.0,
+      "max_weight": 1.0,
+      "weight_sum": 36681.0,
+      "effective_n": 36681.0,
+      "weights_all_one": true,
+      "weighted_positive_fraction": 0.22324909353616312
+    },
+    {
+      "cohort": "calibration",
+      "cutoff": "2025-07-01",
+      "n": 35924,
+      "horizon": 90,
+      "adoption_by_90": 8104,
+      "competing_by_90": 21228,
+      "no_event_by_90": 6592,
+      "censored_before_90": 0,
+      "known_90": 35924,
+      "g90_before": 1.0,
+      "min_positive_weight": 1.0,
+      "max_weight": 1.0,
+      "weight_sum": 35924.0,
+      "effective_n": 35924.0,
+      "weights_all_one": true,
+      "weighted_positive_fraction": 0.2255873510744906
+    },
+    {
+      "cohort": "test_seen",
+      "cutoff": "2026-12-20",
+      "n": 16694,
+      "horizon": 90,
+      "adoption_by_90": 3933,
+      "competing_by_90": 9490,
+      "no_event_by_90": 3271,
+      "censored_before_90": 0,
+      "known_90": 16694,
+      "g90_before": 1.0,
+      "min_positive_weight": 1.0,
+      "max_weight": 1.0,
+      "weight_sum": 16694.0,
+      "effective_n": 16694.0,
+      "weights_all_one": true,
+      "weighted_positive_fraction": 0.2355936264526177
+    },
+    {
+      "cohort": "test_heldout",
+      "cutoff": "2026-12-20",
+      "n": 4810,
+      "horizon": 90,
+      "adoption_by_90": 1199,
+      "competing_by_90": 2816,
+      "no_event_by_90": 795,
+      "censored_before_90": 0,
+      "known_90": 4810,
+      "g90_before": 1.0,
+      "min_positive_weight": 1.0,
+      "max_weight": 1.0,
+      "weight_sum": 4810.0,
+      "effective_n": 4810.0,
+      "weights_all_one": true,
+      "weighted_positive_fraction": 0.2492723492723493
+    },
+    {
+      "cohort": "test_unseen_other",
+      "cutoff": "2026-12-20",
+      "n": 555,
+      "horizon": 90,
+      "adoption_by_90": 180,
+      "competing_by_90": 248,
+      "no_event_by_90": 127,
+      "censored_before_90": 0,
+      "known_90": 555,
+      "g90_before": 1.0,
+      "min_positive_weight": 1.0,
+      "max_weight": 1.0,
+      "weight_sum": 555.0,
+      "effective_n": 555.0,
+      "weights_all_one": true,
+      "weighted_positive_fraction": 0.32432432432432434
+    },
+    {
+      "cohort": "test_calibration_only",
+      "cutoff": "2026-12-20",
+      "n": 307,
+      "horizon": 90,
+      "adoption_by_90": 67,
+      "competing_by_90": 207,
+      "no_event_by_90": 33,
+      "censored_before_90": 0,
+      "known_90": 307,
+      "g90_before": 1.0,
+      "min_positive_weight": 1.0,
+      "max_weight": 1.0,
+      "weight_sum": 307.0,
+      "effective_n": 307.0,
+      "weights_all_one": true,
+      "weighted_positive_fraction": 0.2182410423452769
+    },
+    {
+      "cohort": "final_fit",
+      "cutoff": "2025-01-01",
+      "n": 113511,
+      "horizon": 90,
+      "adoption_by_90": 25970,
+      "competing_by_90": 67453,
+      "no_event_by_90": 20088,
+      "censored_before_90": 0,
+      "known_90": 113511,
+      "g90_before": 1.0,
+      "min_positive_weight": 1.0,
+      "max_weight": 1.0,
+      "weight_sum": 113511.0,
+      "effective_n": 113511.0,
+      "weights_all_one": true,
+      "weighted_positive_fraction": 0.22878839936217635
+    }
+  ],
+  "cleaning_sensitivity": [
+    {
+      "factor": 3,
+      "threshold": 466.5,
+      "flagged_days": 29,
+      "flagged_rows": 50028
+    },
+    {
+      "factor": 4,
+      "threshold": 622.0,
+      "flagged_days": 1,
+      "flagged_rows": 35552
+    },
+    {
+      "factor": 5,
+      "threshold": 777.5,
+      "flagged_days": 1,
+      "flagged_rows": 35552
+    },
+    {
+      "factor": 6,
+      "threshold": 933.0,
+      "flagged_days": 1,
+      "flagged_rows": 35552
+    },
+    {
+      "factor": 10,
+      "threshold": 1555.0,
+      "flagged_days": 1,
+      "flagged_rows": 35552
+    }
+  ],
+  "cleaning_scope": "Full frozen snapshot, before temporal/agency splits; retrospective outcome-time quality filter, not training-fitted preprocessing or intake-time rule",
+  "availability": {
+    "rows": 285777,
+    "physical_event_date_verified": 0,
+    "intake_feature_version_verified": 0,
+    "same_day_proxy": 5738
+  },
+  "pairwise_comparisons": [
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "reference": "hist_boost",
+      "delta": -0.00035394357969348604,
+      "lo": -0.0016499005293449396,
+      "hi": 0.0010619113457636157,
+      "clusters": 200,
+      "repeats": 2000,
+      "seed": 20261220,
+      "largest_cluster_fraction": 0.048340721217203786,
+      "posthoc": true,
+      "estimand": "row-weighted mean Brier(model) - Brier(reference)",
+      "uncertainty": "95% percentile agency bootstrap; fixed fits and weights; no multiplicity adjustment"
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "reference": "logistic",
+      "delta": -0.005309247215043715,
+      "lo": -0.007160638600235761,
+      "hi": -0.0035517741358256907,
+      "clusters": 200,
+      "repeats": 2000,
+      "seed": 20261220,
+      "largest_cluster_fraction": 0.048340721217203786,
+      "posthoc": true,
+      "estimand": "row-weighted mean Brier(model) - Brier(reference)",
+      "uncertainty": "95% percentile agency bootstrap; fixed fits and weights; no multiplicity adjustment"
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "reference": "hist_boost",
+      "delta": 0.0024865021397209473,
+      "lo": -0.00147968454207931,
+      "hi": 0.007117620606381564,
+      "clusters": 67,
+      "repeats": 2000,
+      "seed": 20261220,
+      "largest_cluster_fraction": 0.06548856548856549,
+      "posthoc": true,
+      "estimand": "row-weighted mean Brier(model) - Brier(reference)",
+      "uncertainty": "95% percentile agency bootstrap; fixed fits and weights; no multiplicity adjustment"
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "reference": "logistic",
+      "delta": -0.004031997030684535,
+      "lo": -0.008849630954537096,
+      "hi": 0.0009612147569072692,
+      "clusters": 67,
+      "repeats": 2000,
+      "seed": 20261220,
+      "largest_cluster_fraction": 0.06548856548856549,
+      "posthoc": true,
+      "estimand": "row-weighted mean Brier(model) - Brier(reference)",
+      "uncertainty": "95% percentile agency bootstrap; fixed fits and weights; no multiplicity adjustment"
+    }
+  ],
+  "limitations": [
+    "추가 감사와 모델 간 구간은 기존 결과를 본 뒤 계산한 탐색적 사후 진단입니다. 새 시험 자료가 아닙니다.",
+    "군집 bootstrap은 기존 적합 모델·검열 가중치를 고정합니다. 재학습·날짜 측정오류·시험 재사용 불확실성은 포함하지 않습니다.",
+    "주 성능표의 기관 두 집합은 같은 자료가 아닙니다. 점수 차이를 기관 이동만의 인과적 영향으로 해석할 수 없습니다.",
+    "문턱값 민감도 표는 제외 건수만 비교합니다. 해당 규칙별 모델 재학습 성능이 검증됐다는 뜻은 아닙니다.",
+    "0건의 시점 검증은 확인된 최초 사건일·입소 입력 버전이 없다는 뜻입니다. 모든 피처에 실제 누수가 발생했다는 증명은 아닙니다.",
+    "불변 해시와 체크포인트 재현은 계산·출처 일관성을 확인합니다. 타깃의 현실 타당성을 증명하지 않습니다."
+  ],
+  "reproduce": "python -m research.notebook_review_audit"
+}

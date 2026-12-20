@@ -1,6 +1,7 @@
 """Aggregate-only notebook UI; the web process never opens private source rows."""
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -11,6 +12,7 @@ import streamlit as st
 from web.notebook_design import inject_design, render_hero, render_summary, render_sidebar, section_heading, polish_chart, reading_guide, FOREST, PALETTE
 from web.notebook_models import render_model_sections, append_model_notebook_cells
 from web.notebook_findings import render_project_context, render_conclusions, project_context_markdown, conclusion_markdown
+from web.notebook_review import render_review, review_markdown
 
 REPORT_PATH = Path(__file__).parent / 'data' / 'science_notebook.json'
 REPO = 'https://github.com/CircusHan/HomelessAnimalAdoption'
@@ -50,7 +52,7 @@ SECTIONS = [
     ('features', '07', '피처 연관도 탐색'),
     ('training', '08', '모델 학습 과정'), ('model-comparison', '09', '같은 조건에서 모델 성능 비교'),
     ('predictive-features', '10', '실제 예측에 중요한 피처'),
-    ('validation', '11', '분할·사진·해석의 한계'), ('reproduce', '12', '코드와 재현'),
+    ('validation', '11', '설계 검토와 검증 근거'), ('reproduce', '12', '코드와 재현'),
     ('conclusions', '13', '핵심 발견과 다음 개선'),
 ]
 
@@ -61,6 +63,20 @@ def load_report() -> dict:
     if models['meta']['data_sha256'] != report['meta']['master_sha256']:
         raise ValueError('EDA and model artifacts use different source snapshots')
     report['models'] = models
+    review = json.loads(REPORT_PATH.with_name('science_review.json').read_text(encoding='utf-8'))
+    model_hash = hashlib.sha256(REPORT_PATH.with_name('science_models.json').read_bytes()).hexdigest()
+    if (review['meta']['data_sha256'] != models['meta']['data_sha256']
+            or review['meta']['manifest_sha256'] != models['meta']['manifest_sha256']
+            or review['meta']['models_sha256'] != model_hash):
+        raise ValueError('Methodological review and model evidence use different snapshots')
+    report['review'] = review
+    sensitivity = json.loads(REPORT_PATH.with_name('science_sensitivity.json').read_text(encoding='utf-8'))
+    if (sensitivity['meta']['data_sha256'] != models['meta']['data_sha256']
+            or sensitivity['meta']['manifest_sha256'] != models['meta']['manifest_sha256']
+            or any(sensitivity['meta']['source_sha256'].get(path) != digest
+                   for path, digest in models['run']['source_sha256'].items())):
+        raise ValueError('Sensitivity diagnostic and original experiment use different sources')
+    report['sensitivity'] = sensitivity
     return report
 
 
@@ -131,7 +147,13 @@ def build_notebook(report: dict) -> bytes:
          "if not ranking.empty:\n"
          "    ranking.set_index('feature')['effect_size'].sort_values().plot.barh(title='Cramer V association')\n    plt.show()")
     append_model_notebook_cells(report['models'], markdown, code)
-    markdown('## 7. 검증 분할과 한계')
+    markdown('## 7. 설계 검토와 검증 근거')
+    markdown(review_markdown(report))
+    code("review = report['review']\n"
+         "display(pd.DataFrame(review['split_accounting']))\n"
+         "display(pd.DataFrame(review['horizon_diagnostics']))\n"
+         "display(pd.DataFrame(review['pairwise_comparisons']))\n"
+         "display(pd.DataFrame(report['sensitivity']['performance']))")
     code("display(pd.DataFrame(report['splits']))\n"
          "display(pd.json_normalize(report['photos']))\n"
          "for limitation in report['limitations']:\n    print('-', limitation)")
@@ -418,7 +440,7 @@ def render_notebook():
     render_model_sections(report['models'], _section)
 
     _section(*SECTIONS[10], '분석의 신뢰도를 좌우하는 시점·기관·누락 조건도 결과와 함께 공개합니다.')
-    _table(report['splits'])
+    render_review(report)
     st.caption('시간 구간과 기관 그룹을 분리한 고정 분할입니다. 이미 살펴본 과거 기간의 재사용이며 독립 전향 검증은 아닙니다.')
     with st.expander('사진 확보 상태 · 고정본 기준'):
         st.write('사진 manifest를 고정한 당시의 집계입니다. 실시간 다운로드 진행률이 아니며, 미처리 기록을 사진 없음으로 간주하지 않습니다.')

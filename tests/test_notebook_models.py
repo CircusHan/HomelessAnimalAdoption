@@ -101,6 +101,57 @@ class PublicModelReportTests(unittest.TestCase):
         self.assertGreater(neural['chosen']['epochs'], 0)
         self.assertLessEqual(neural['chosen']['epochs'], self.report['protocol']['max_epochs'])
 
+    def test_model_choice_explanation_uses_validation_not_test_ranking(self):
+        from copy import deepcopy
+        from web.notebook_models import _validation_assessment
+
+        text = _validation_assessment(self.report)
+        selected = self.report['selection']
+        for model in ['logistic', 'hist_boost']:
+            value = min(row['validation_brier'] for row in selected[model]['candidates'])
+            self.assertIn(f'{value:.6f}', text)
+        self.assertIn('**히스토그램 부스팅** 후보의 값이 가장 낮아', text)
+        changed = deepcopy(self.report)
+        for row in changed['performance']:
+            row['brier'] = 0 if row['model'] == 'nn_tabular_raw' else 1
+        self.assertEqual(_validation_assessment(changed), text)
+        for row in changed['selection']['logistic']['candidates']:
+            row['validation_brier'] = .01
+        self.assertIn('**로지스틱** 후보의 값이 가장 낮아', _validation_assessment(changed))
+        self.assertIn('최종 3-seed 앙상블의 검증값은 기록하지 않았으므로', text)
+
+    def test_censoring_explanation_distinguishes_complete_and_incomplete_cohorts(self):
+        import pandas as pd
+        from web.notebook_models import _censoring_context
+
+        frame = pd.DataFrame(self.report['performance'])
+        frame = frame[frame['split'] == 'test_seen'].copy()
+        text = _censoring_context(frame)
+        self.assertIn('16,694건 모두', text)
+        self.assertIn('가중치는 모두 1', text)
+        self.assertIn('추가 이득을 입증하지는 않습니다', text)
+        frame['known'] = frame['n'] - 1
+        frame['effective_n'] = frame['n'] - 2
+        changed = _censoring_context(frame)
+        self.assertIn('16,693건', changed)
+        self.assertNotIn('가중치는 모두 1', changed)
+
+    def test_download_preserves_review_qualifiers_and_budget_limits(self):
+        from web.notebook_models import (
+            append_model_notebook_cells, _validation_assessment, _comparison_scope,
+            TRAIN_CAUTION, TRIAL_SCOPE,
+        )
+
+        markdown = []
+        append_model_notebook_cells(self.report, markdown.append, lambda source: None)
+        text = '\n'.join(markdown)
+        for expected in [_validation_assessment(self.report), _comparison_scope(self.report),
+                         TRAIN_CAUTION, TRIAL_SCOPE]:
+            self.assertIn(expected, text)
+        self.assertIn('각각 2·2·2개', text)
+        self.assertIn('가중치가 모두 1인 현재 시험에서는 전체 산술평균과 같습니다', text)
+        self.assertNotIn('단순 전체 산술평균이 아닙니다', text)
+
     def test_training_history_records_validation_and_every_refit_seed(self):
         history = self.report['history']
         selected = self.report['selection']['neural']['chosen']

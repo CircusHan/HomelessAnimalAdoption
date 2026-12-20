@@ -21,6 +21,54 @@ PI_READING = ('한 피처 그룹의 값만 기록 사이에서 뒤섞어 그 정
 METRIC_CAUTION = ('여기서는 90일 결과를 끝까지 관측하지 못한 기록을 고려하는 IPCW 가중치를 사용합니다. '
                   '관측 중단을 보정하는 가정 아래 계산한 값이며, 단순 전체 정답률로 바꾸어 읽을 수 없습니다. '
                   '점추정 순위만으로 통계적 우위나 배포 적합성을 확정하지 않습니다.')
+TRIAL_SCOPE = ('이번 실행에서는 검증 자료만으로 설정을 선택하고 시험 결과로 재튜닝하지 않았습니다. '
+               '다만 평가 기간은 이전에 살펴본 과거 자료이므로 처음 보는 독립 시험이나 전향 검증은 아닙니다.')
+TRAIN_CAUTION = ('NLL은 90일 Brier·AUC와 다른 학습 지표입니다. 학습 NLL은 가중치가 계속 바뀌는 미니배치의 '
+                 'dropout 활성 상태 오차를 모은 값이고, 검증 NLL은 epoch 종료 시점의 한 모델을 dropout 없이 평가한 값입니다. '
+                 '같은 조건의 두 추정량이 아니므로 선의 높이 차이만으로 과적합을 확정하지 않습니다.')
+
+
+def _validation_assessment(models):
+    """Explain family comparison from validation evidence, never test ranking."""
+    selected = models['selection']
+    candidates = [
+        (model, min(row['validation_brier'] for row in selected[model]['candidates']))
+        for model in ['logistic', 'hist_boost']
+    ]
+    candidates.append(('nn_tabular_raw', selected['neural']['chosen']['validation_brier_90']))
+    ranked = sorted(candidates, key=lambda row: row[1])
+    values = ' · '.join(f"{models['model_labels'][model]} {value:.6f}" for model, value in ranked)
+    return (f"**검증 결과로 정당화할 수 있는 선택:** 선택된 후보들의 90일 검증 Brier는 {values}입니다. "
+            f"이 제한된 비교에서는 **{models['model_labels'][ranked[0][0]]}** 후보의 값이 가장 낮아 90일 예측의 우선 검토 대상입니다. "
+            '신경망은 시간과 경쟁 종료 원인을 함께 표현하는 비교 모델이며, 더 복잡하다는 이유로 채택하지 않습니다. '
+            '여기서 신경망 검증값은 seed 0 후보의 값입니다. 최종 3-seed 앙상블의 검증값은 기록하지 않았으므로 '
+            '최종 구성끼리의 검증 우열이나 최종 채택 모델을 확정한 결과로 읽지 않습니다.')
+
+
+def _comparison_scope(models):
+    selected = models['selection']
+    counts = [len(selected[name]['candidates']) for name in ['logistic', 'hist_boost', 'neural']]
+    return (f"**비교가 답하는 범위:** 로지스틱·부스팅·신경망의 설정 후보는 각각 {counts[0]}·{counts[1]}·{counts[2]}개입니다. "
+            '한 번의 시간순 검증에서 선택한 제한된 실험이며 각 모델 계열의 최적 성능을 탐색한 것은 아닙니다.\n\n'
+            '| 확인할 수 있는 것 | 이 비교만으로 분리할 수 없는 것 |\n|---|---|\n'
+            '| 같은 입력·90일 목표·시험 집합에서 정해진 파이프라인의 성능 | 충분한 탐색 후 모델 계열 전체의 우열 |\n'
+            '| 이진 목표 모델과 시간·종료 원인을 학습하는 모델의 결과 차이 | 신경망 구조와 경쟁위험 목적함수 각각의 효과 |\n'
+            '| 단일 기준 모델과 3-seed 신경망 확률 앙상블의 결과 | 앙상블 효과와 구조 효과, 동일 계산비용에서의 우열 |\n\n'
+            '구조의 추가 가치를 분리하려면 같은 신경망의 이진 목표 대조, 동일 seed·예산 비교가 필요합니다. '
+            '그 대조 실험은 현재 결과에 포함하지 않았습니다.')
+
+
+def _censoring_context(frame):
+    n = int(frame.iloc[0]['n'])
+    complete = frame['known'].eq(frame['n']).all()
+    equal_weights = (frame['effective_n'] - frame['n']).abs().lt(1e-7).all()
+    if complete and equal_weights:
+        return (f'**이번 시험에서 검열 보정은 무엇을 바꿨나요?** {n:,}건 모두 90일 목표를 관측할 수 있습니다. '
+                '이 집합에서 추정한 IPCW 가중치는 모두 1이어서 Brier·AUC·AP·log loss와 평균은 일반적인 비가중 계산과 같습니다. '
+                '학습 단계의 검열 처리와 구분해야 하며, 이 시험만으로 검열 모델링의 추가 이득을 입증하지는 않습니다.')
+    return (f"**이번 시험의 관측 범위:** {n:,}건 중 {int(frame.iloc[0]['known']):,}건의 90일 목표를 관측할 수 있습니다. "
+            'IPCW는 관측 가능한 기록에 가중치를 주며, 관측 중단의 독립성과 충분한 관측 확률을 가정합니다. '
+            '가중 유효 표본 수와 원래 기록 수를 함께 확인하세요.')
 
 
 def _guide(reading, finding, caution=None):
@@ -109,10 +157,12 @@ def _training(models):
             st.caption(title)
             st.markdown(f'**{count:,}건**')
             st.caption(description)
-    st.caption(f"시험 자료로 전처리·모델을 학습하거나 설정을 선택하지 않았습니다. 확률 보정을 적용하지 않아 calibration {counts['calibration']:,}건은 사용하지 않았습니다. 기존 CPU·텍스트·사진 실험과 합치지 않습니다.")
+    st.caption(f"확률 보정을 적용하지 않아 calibration {counts['calibration']:,}건은 사용하지 않았습니다. 기존 CPU·텍스트·사진 실험과 합치지 않습니다. " + TRIAL_SCOPE)
     st.subheader('왜 이 모델과 학습 구조를 선택했나요?')
     st.write('복잡한 모델이 반드시 필요한지는 미리 정하지 않았습니다. 집단 기준선 → 단순한 개별 예측 → 조건의 조합 → 시간과 종료 원인을 함께 배우는 방법을 비교합니다. 단순 모델도 질문에 답하고 검증을 통과하면 적절한 선택입니다.')
     st.table(pd.DataFrame(_rationale(models)))
+    st.markdown(_validation_assessment(models))
+    st.markdown(_comparison_scope(models))
     _guide(
         '90일은 모델들이 같은 질문에 답하도록 미리 고정한 비교 시점입니다. 가장 좋은 기간이라고 탐색해 고른 값은 아닙니다. '
         '로지스틱·부스팅은 “90일 안에 입양 기록이 있는가”를 배우고, 신경망은 입양·자연사·안락사·반환·기증·방사와 시간을 함께 학습한 뒤 같은 90일 입양 확률을 냅니다.',
@@ -143,7 +193,7 @@ def _training(models):
     st.caption('기준 모델은 각 1회 최종 적합, 신경망은 3회 적합 후 확률 앙상블입니다. 계열별 계산 예산은 다릅니다.')
     st.write(f"신경망에서는 검증 NLL이 가장 낮았던 학습 시점을 보관하고, 너비 후보는 90일 검증 Brier로 비교했습니다. "
              f"그 결과 너비 {chosen['width']}, {chosen['epochs']}회가 선택됐습니다. 마지막 3회 학습은 초기 무작위값(seed)을 바꾼 것으로, "
-             '세 예측확률을 먼저 평균한 뒤 성능을 계산합니다. 시험 결과를 보고 설정을 다시 고르지 않았습니다.')
+             '세 예측확률을 먼저 평균한 뒤 성능을 계산합니다. ' + TRIAL_SCOPE)
     st.subheader('실제 학습 곡선과 설정 선택')
     history = pd.DataFrame(models['history'])
     history['run_key'] = history.apply(lambda r: f"{r['phase']} / width {r['width']} / seed {r['seed']}", axis=1)
@@ -162,8 +212,7 @@ def _training(models):
     else:
         st.caption('검증에서 정한 횟수만큼 재학습합니다. 시험 자료로 조기 종료하지 않으므로 검증·시험 곡선은 없습니다.')
     _chart(line.properties(height=290))
-    _guide(TRAIN_READING, _training_finding(trace),
-           'NLL은 아래 90일 Brier·AUC와 다른 학습 지표입니다. 학습 NLL은 미니배치·dropout을 켠 상태, 검증 NLL은 평가 상태에서 계산하므로 두 선의 높이 차이만으로 과적합을 확정하지 않습니다.')
+    _guide(TRAIN_READING, _training_finding(trace), TRAIN_CAUTION)
     with st.expander('후보별 검증 성능과 전체 학습 기록'):
         baseline = _names(pd.DataFrame(models['selection_baselines']), labels)
         baseline['parameter_name'] = baseline['model'].map({'logistic': 'C', 'hist_boost': '최대 잎 수'})
@@ -185,6 +234,7 @@ def _comparison(models):
     frame['reduction_pct'] = (baseline - frame['brier']) / baseline * 100 if baseline else 0
     n = int(frame.iloc[0]['n'])
     st.write(f'같은 {n:,}건, 같은 90일 목표와 검열 보정 가중치로 계산했습니다. 기존 기관에서는 시간 변화에 대한 성능을, 학습에서 제외한 기관에서는 기관 변화에 대한 성능을 확인합니다.')
+    st.markdown(_censoring_context(frame))
     order = [labels[name] for name in MODEL_ORDER]
     for column, metric, title, domain in zip(st.columns(2), ['brier', 'auc'], ['확률 오차 · Brier ↓', '구분 성능 · ROC AUC ↑'], [[0, .25], [0, 1]]):
         with column:
@@ -278,7 +328,7 @@ def _importance(models):
             top = positive.iloc[0]
             st.write(f"이 모델·시험 집합에서 가장 큰 평균 오차 증가는 **{top['label']}**입니다 (ΔBrier {top['delta_mean']:+.5f}). 다른 모델과 기관 집합에서도 같은 경향인지 확인하세요.")
     _frame(frame[['label', 'delta_mean', 'delta_std', 'delta_min', 'delta_max', 'auc_drop_mean', 'repeats']], {'label': '피처 그룹', 'delta_mean': '평균 ΔBrier ↑', 'delta_std': '셔플 SD', 'delta_min': '최소 ΔBrier', 'delta_max': '최대 ΔBrier', 'auc_drop_mean': '평균 AUC 감소 ↑', 'repeats': '반복 수'}, column_config={k: st.column_config.NumberColumn(format='%.5f') for k in ['delta_mean', 'delta_std', 'delta_min', 'delta_max', 'auc_drop_mean']})
-    st.warning('예측 중요도는 이 학습 모델이 사용한 정보에 대한 의존도입니다. 인과효과나 입양 촉진 효과가 아닙니다. 상관된 피처는 정보를 대신할 수 있고, 섞은 조합은 실제로 드물 수 있습니다. 시험 중요도를 보고 피처를 고르거나 모델을 재튜닝하지 않았습니다.')
+    st.warning('예측 중요도는 이 학습 모델이 사용한 정보에 대한 의존도입니다. 인과효과나 입양 촉진 효과가 아닙니다. 상관된 피처는 정보를 대신할 수 있고, 섞은 조합은 실제로 드물 수 있습니다. ' + TRIAL_SCOPE)
     with st.expander('모델 재로딩 검증·실행 기록·실제 계산 코드'):
         verification = _names(pd.DataFrame(models['verification']), labels)
         verification['split'] = verification['split'].map(SPLITS)
@@ -313,10 +363,13 @@ def append_model_notebook_cells(models: dict, markdown, code):
     markdown('## 왜 이 모델과 학습 구조인가요?\n\n복잡한 모델이 필요하다고 미리 가정하지 않았습니다. 집단 기준선, 단순한 개별 예측, 조건의 조합, 시간·종료 원인의 공동 학습을 비교합니다. 단순 모델도 질문에 답하고 검증을 통과하면 적절합니다. **합성 데이터는 이번 4모델 실험에 사용하지 않았습니다.**')
     markdown('| ' + ' | '.join(columns) + ' |\n|' + '|'.join(['---'] * len(columns)) + '|\n' +
              '\n'.join('| ' + ' | '.join(str(row[key]) for key in columns) + ' |' for row in rationale))
+    markdown(_validation_assessment(models))
+    markdown(_comparison_scope(models))
     markdown('90일은 같은 질문으로 비교하려고 미리 고정한 시점이며 최적 기간이라고 탐색한 값은 아닙니다. 로지스틱·부스팅은 90일 입양 여부를, 신경망은 6개 종료 원인과 시간을 배운 뒤 같은 90일 입양 확률을 냅니다. 정형 입력만 사용해도 입소 당시 값인지 검증되지는 않았고, 사건 시간도 수정일에 의존합니다.\n\n후보 전처리는 학습 자료만, 최종 전처리는 학습+검증만으로 정했습니다. 시간순 검증과 기관 분리로 기존 기관의 시간 변화·새 기관의 변화를 따로 평가합니다. 시험 결과로 설정을 다시 고르지 않았습니다.')
+    markdown(TRIAL_SCOPE)
     markdown('## 모델 학습 과정\n\n동일 lifecycle 고정본의 독립 90일 정형 실험입니다. 학습에서 전처리·후보를 적합하고 검증으로 설정을 선택한 뒤 학습+검증으로 재학습했습니다. 시험에서는 고정 모델 성능과 중요도만 계산했습니다. 아래 셀은 실행 완료 집계로 표·그래프를 재현합니다. 원자료 학습 재실행에는 비공개 고정본과 연구 환경이 필요합니다.')
     markdown('**학습 곡선 읽는 법**  \n' + TRAIN_READING +
-             f"\n\n검증 NLL 최소 시점의 모델을 보관한 뒤 너비는 90일 검증 Brier로 비교해 **너비 {chosen['width']}, {chosen['epochs']}회**를 선택했습니다. 학습·검증 NLL은 dropout·평가 조건이 달라 선의 높이 차이만으로 과적합을 확정하지 않습니다. 최종 3개 seed는 무작위 시작점이 다른 학습이며, 확률을 먼저 평균한 뒤 평가합니다.")
+             f"\n\n검증 NLL 최소 시점의 모델을 보관한 뒤 너비는 90일 검증 Brier로 비교해 **너비 {chosen['width']}, {chosen['epochs']}회**를 선택했습니다. " + TRAIN_CAUTION + ' 최종 3개 seed는 무작위 시작점이 다른 학습이며, 확률을 먼저 평균한 뒤 평가합니다.')
     history = pd.DataFrame(models['history'])
     for (phase, width, seed), trace in history.groupby(['phase', 'width', 'seed'], sort=False):
         markdown(f"**이번 결과 · {phase} / 너비 {width} / seed {seed}**  \n" + _training_finding(trace))
@@ -343,6 +396,7 @@ def append_model_notebook_cells(models: dict, markdown, code):
     for split, split_label in SPLITS.items():
         frame = _names(pd.DataFrame(models['performance']), labels)
         frame = frame[frame['split'] == split].copy()
+        markdown(_censoring_context(frame))
         best_ap = frame.loc[frame['average_precision'].idxmax()]
         best_log = frame.loc[frame['logloss'].idxmin()]
         markdown(f'### 이번 결과 · {split_label}\n\n' + _metric_finding(frame, 'brier') + '\n\n' + _metric_finding(frame, 'auc') +
@@ -357,7 +411,7 @@ def append_model_notebook_cells(models: dict, markdown, code):
         if not seeds.empty:
             seeds = seeds[seeds['split'] == split]
             ensemble = frame.loc[frame['model'] == 'nn_tabular_raw'].iloc[0]
-            markdown(f"**seed·평균 확률 표 읽는 법**  \n개별 신경망의 Brier는 {seeds['brier'].min():.5f}–{seeds['brier'].max():.5f}, 확률 앙상블은 {ensemble['brier']:.5f}입니다. 이 범위는 신뢰구간이 아니며, 다른 모델은 최종 1회 학습해 계산 예산이 다릅니다.\n\n관측 가능 기록에 IPCW 가중치를 적용한 신경망 평균 예측은 {ensemble['predicted']:.1%}, 가중 관측 비율은 {ensemble['observed']:.1%}입니다. 단순 전체 산술평균이 아닙니다. 평균이 비슷해도 구간별 오차가 상쇄될 수 있습니다.")
+            markdown(f"**seed·평균 확률 표 읽는 법**  \n개별 신경망의 Brier는 {seeds['brier'].min():.5f}–{seeds['brier'].max():.5f}, 확률 앙상블은 {ensemble['brier']:.5f}입니다. 이 범위는 신뢰구간이 아니며, 다른 모델은 최종 1회 학습해 계산 예산이 다릅니다.\n\n관측 가능 기록에 IPCW 가중치를 적용한 신경망 평균 예측은 {ensemble['predicted']:.1%}, 가중 관측 비율은 {ensemble['observed']:.1%}입니다. 가중치가 모두 1인 현재 시험에서는 전체 산술평균과 같습니다. 평균이 비슷해도 구간별 오차가 상쇄될 수 있습니다.")
     code("performance = pd.DataFrame(models['performance'])\n"
          "aj = performance[performance['model'] == 'AJ'].set_index('split')['brier']\n"
          "performance['AJ-relative Brier reduction (%)'] = (performance['split'].map(aj)-performance['brier']) / performance['split'].map(aj) * 100\n"

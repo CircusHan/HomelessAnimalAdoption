@@ -1,0 +1,639 @@
+{
+  "schema_version": "science-sensitivity-v1",
+  "meta": {
+    "experiment": "notebook90-censoring-sensitivity-v1",
+    "data_sha256": "247a7eb3ea915efb1e0c76faa949733f6ab6558418f89c5a7863e36f78435880",
+    "manifest_sha256": "27f5bf6ce5743f33659212a0257c7bbfe7544294b984cd9e908ad574d8b5c4c5",
+    "generated_at": "2026-12-20T21:01:35.117697+09:00",
+    "horizon": 90,
+    "elapsed_seconds": 18.70622145800735,
+    "source_sha256": {
+      "research/notebook_censoring_sensitivity.py": "beeb15af97f92741157c15e28628270ffcdc30910c05af4cdf861abcb50058af",
+      "research/notebook_model_export.py": "af6bd2b891de476261554db1cf4d15f33c62d7f709d949681953d5a68f22b859",
+      "research/cpu_survival.py": "e0560befddb0d02a262f2cac8ae7fd2a63ea67907d517c11faa5f486d02372db",
+      "research/competing.py": "6cdae3048fb80d1304385c97d9ed6e0b93cfb6a8d0e490649e7780a1f39f6663"
+    },
+    "python": "3.13.5",
+    "numpy": "2.3.0",
+    "torch": "2.12.1",
+    "sklearn": "1.7.1",
+    "threads": 2
+  },
+  "protocol": {
+    "evaluation_split": "validation",
+    "test_evaluated": false,
+    "parameter_search_performed": false,
+    "settings_origin": "Frozen settings selected in the original notebook experiment; reused here without retuning.",
+    "mature_admission_max": "2023-10-03",
+    "preprocessing": "A separate preprocessor is fitted only on each training cohort; identical validation rows.",
+    "neural_comparison": "One seed (0), fixed 28 epochs, no validation early stopping; not the original three-seed ensemble.",
+    "prediction_use": "Diagnostic only; no replacement of original models, feature selection or test-based model choice.",
+    "reproduce": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv-research/bin/python -m research.notebook_censoring_sensitivity"
+  },
+  "settings": {
+    "logistic": {
+      "C": 0.1,
+      "max_iter": 1000
+    },
+    "hist_boost": {
+      "max_iter": 150,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 50,
+      "learning_rate": 0.06,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 0
+    },
+    "nn_tabular_raw": {
+      "width": 64,
+      "seed": 0,
+      "epochs": 28
+    }
+  },
+  "training_cohorts": [
+    {
+      "cohort": "all_2023",
+      "n": 76830,
+      "first_admission": "2023-01-01",
+      "last_admission": "2023-12-31",
+      "observation_cutoff": "2024-01-01",
+      "unknown_90": 6417,
+      "g90_before": 0.7702125476909808,
+      "positive_weight_min": 1.0,
+      "weight_max": 1.2983429093668997,
+      "month_counts": {
+        "1": 5054,
+        "2": 4979,
+        "3": 5590,
+        "4": 6122,
+        "5": 7743,
+        "6": 7575,
+        "7": 8227,
+        "8": 6756,
+        "9": 6507,
+        "10": 7255,
+        "11": 6109,
+        "12": 4913
+      },
+      "feature_count": 144
+    },
+    {
+      "cohort": "mature_90",
+      "n": 58894,
+      "first_admission": "2023-01-01",
+      "last_admission": "2023-10-03",
+      "observation_cutoff": "2024-01-01",
+      "unknown_90": 0,
+      "g90_before": 1.0,
+      "positive_weight_min": 1.0,
+      "weight_max": 1.0,
+      "month_counts": {
+        "1": 5054,
+        "2": 4979,
+        "3": 5590,
+        "4": 6122,
+        "5": 7743,
+        "6": 7575,
+        "7": 8227,
+        "8": 6756,
+        "9": 6507,
+        "10": 341
+      },
+      "feature_count": 144
+    }
+  ],
+  "validation": {
+    "n": 36681,
+    "first_admission": "2024-01-01",
+    "last_admission": "2024-06-30",
+    "observation_cutoff": "2025-01-01",
+    "unknown_90": 0,
+    "g90_before": 1.0,
+    "positive_weight_min": 1.0,
+    "weight_max": 1.0,
+    "month_counts": {
+      "1": 5767,
+      "2": 5179,
+      "3": 5547,
+      "4": 6283,
+      "5": 7286,
+      "6": 6619
+    }
+  },
+  "performance": [
+    {
+      "cohort": "all_2023",
+      "model": "logistic",
+      "train_n": 76830,
+      "evaluation_split": "validation",
+      "n": 36681,
+      "known": 36681,
+      "effective_n": 36681.0,
+      "brier": 0.160174799350281,
+      "logloss": 0.492958386021779,
+      "auc": 0.6886689893495564,
+      "average_precision": 0.3793908630260452,
+      "predicted": 0.23808859678203037,
+      "observed": 0.22324909353616312,
+      "elapsed_seconds": 0.43253508300404064
+    },
+    {
+      "cohort": "all_2023",
+      "model": "hist_boost",
+      "train_n": 76830,
+      "evaluation_split": "validation",
+      "n": 36681,
+      "known": 36681,
+      "effective_n": 36681.0,
+      "brier": 0.15520197983884668,
+      "logloss": 0.47927267126501666,
+      "auc": 0.7163969621112696,
+      "average_precision": 0.41839691042277555,
+      "predicted": 0.23668831987344155,
+      "observed": 0.22324909353616312,
+      "elapsed_seconds": 6.097885124996537
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "train_n": 76830,
+      "evaluation_split": "validation",
+      "n": 36681,
+      "known": 36681,
+      "effective_n": 36681.0,
+      "brier": 0.15694337603904712,
+      "logloss": 0.4838613285494606,
+      "auc": 0.7087357824834859,
+      "average_precision": 0.40706456962184895,
+      "predicted": 0.24354066445819475,
+      "observed": 0.22324909353616312,
+      "elapsed_seconds": 3.146742082986748
+    },
+    {
+      "cohort": "mature_90",
+      "model": "logistic",
+      "train_n": 58894,
+      "evaluation_split": "validation",
+      "n": 36681,
+      "known": 36681,
+      "effective_n": 36681.0,
+      "brier": 0.1605812777286836,
+      "logloss": 0.493868428759522,
+      "auc": 0.6880382102616504,
+      "average_precision": 0.3763529402828323,
+      "predicted": 0.24417802943466765,
+      "observed": 0.22324909353616312,
+      "elapsed_seconds": 0.38374874999863096
+    },
+    {
+      "cohort": "mature_90",
+      "model": "hist_boost",
+      "train_n": 58894,
+      "evaluation_split": "validation",
+      "n": 36681,
+      "known": 36681,
+      "effective_n": 36681.0,
+      "brier": 0.1559981529793431,
+      "logloss": 0.48136344650165475,
+      "auc": 0.7133478322147342,
+      "average_precision": 0.41294920330268386,
+      "predicted": 0.24263851303647566,
+      "observed": 0.22324909353616312,
+      "elapsed_seconds": 4.504148540989263
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "train_n": 58894,
+      "evaluation_split": "validation",
+      "n": 36681,
+      "known": 36681,
+      "effective_n": 36681.0,
+      "brier": 0.15881722074078747,
+      "logloss": 0.4887938949764085,
+      "auc": 0.7012553281319038,
+      "average_precision": 0.3985556684088559,
+      "predicted": 0.2503656634811394,
+      "observed": 0.22324909353616312,
+      "elapsed_seconds": 2.359723874978954
+    }
+  ],
+  "differences": [
+    {
+      "model": "logistic",
+      "delta_brier_mature_minus_all": 0.0004064783784026027,
+      "delta_auc_mature_minus_all": -0.000630779087906097
+    },
+    {
+      "model": "hist_boost",
+      "delta_brier_mature_minus_all": 0.0007961731404964312,
+      "delta_auc_mature_minus_all": -0.0030491298965353852
+    },
+    {
+      "model": "nn_tabular_raw",
+      "delta_brier_mature_minus_all": 0.001873844701740346,
+      "delta_auc_mature_minus_all": -0.0074804543515820665
+    }
+  ],
+  "history": [
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 1,
+      "train_nll": 5.136564264417889,
+      "elapsed_seconds": 0.09954450000077486
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 2,
+      "train_nll": 4.820960790062422,
+      "elapsed_seconds": 0.1875392920046579
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 3,
+      "train_nll": 4.772492708688786,
+      "elapsed_seconds": 0.2754417500109412
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 4,
+      "train_nll": 4.71540982545423,
+      "elapsed_seconds": 0.3626588330080267
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 5,
+      "train_nll": 4.674501423535985,
+      "elapsed_seconds": 0.4502822920039762
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 6,
+      "train_nll": 4.637685062840909,
+      "elapsed_seconds": 0.5436283750168514
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 7,
+      "train_nll": 4.600908241286868,
+      "elapsed_seconds": 0.635549083002843
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 8,
+      "train_nll": 4.575528591572579,
+      "elapsed_seconds": 0.7239306250121444
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 9,
+      "train_nll": 4.556026150766611,
+      "elapsed_seconds": 0.8124340000213124
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 10,
+      "train_nll": 4.540921240809931,
+      "elapsed_seconds": 0.8992186670075171
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 11,
+      "train_nll": 4.533020408709317,
+      "elapsed_seconds": 0.9854590420145541
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 12,
+      "train_nll": 4.519344919652317,
+      "elapsed_seconds": 1.075220958009595
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 13,
+      "train_nll": 4.511870080562335,
+      "elapsed_seconds": 1.166956000000937
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 14,
+      "train_nll": 4.501995998612453,
+      "elapsed_seconds": 1.2663287080067676
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 15,
+      "train_nll": 4.4973701014178005,
+      "elapsed_seconds": 1.3630270830180962
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 16,
+      "train_nll": 4.4906136478745315,
+      "elapsed_seconds": 1.464460458024405
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 17,
+      "train_nll": 4.485411135144614,
+      "elapsed_seconds": 1.5617416250170209
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 18,
+      "train_nll": 4.477070177381864,
+      "elapsed_seconds": 1.6620199170138221
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 19,
+      "train_nll": 4.472115472535145,
+      "elapsed_seconds": 1.7577943750075065
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 20,
+      "train_nll": 4.468503797350646,
+      "elapsed_seconds": 1.8582349170173984
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 21,
+      "train_nll": 4.46415508416238,
+      "elapsed_seconds": 1.9613541250000708
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 22,
+      "train_nll": 4.46036739762711,
+      "elapsed_seconds": 2.0623740830051247
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 23,
+      "train_nll": 4.455779075113634,
+      "elapsed_seconds": 2.158166250010254
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 24,
+      "train_nll": 4.450515383623951,
+      "elapsed_seconds": 2.25844116701046
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 25,
+      "train_nll": 4.445702929225546,
+      "elapsed_seconds": 2.3551022080064286
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 26,
+      "train_nll": 4.44264038295217,
+      "elapsed_seconds": 2.4550272500200663
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 27,
+      "train_nll": 4.44010751769674,
+      "elapsed_seconds": 2.5543687080207746
+    },
+    {
+      "cohort": "all_2023",
+      "model": "nn_tabular_raw",
+      "epoch": 28,
+      "train_nll": 4.437015034664302,
+      "elapsed_seconds": 2.6507431250065565
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 1,
+      "train_nll": 5.617046275284431,
+      "elapsed_seconds": 0.08299999998416752
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 2,
+      "train_nll": 5.235013087398918,
+      "elapsed_seconds": 0.17178845798480324
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 3,
+      "train_nll": 5.178040413547705,
+      "elapsed_seconds": 0.2606089999899268
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 4,
+      "train_nll": 5.133963699595375,
+      "elapsed_seconds": 0.36145616599242203
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 5,
+      "train_nll": 5.079528530445488,
+      "elapsed_seconds": 0.4672326250001788
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 6,
+      "train_nll": 5.04114704183574,
+      "elapsed_seconds": 0.5588481659942772
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 7,
+      "train_nll": 5.003382229912677,
+      "elapsed_seconds": 0.6449968329980038
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 8,
+      "train_nll": 4.976207349686346,
+      "elapsed_seconds": 0.7305548749864101
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 9,
+      "train_nll": 4.954667412299966,
+      "elapsed_seconds": 0.8252209999773186
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 10,
+      "train_nll": 4.936765603915205,
+      "elapsed_seconds": 0.9104748749814462
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 11,
+      "train_nll": 4.917836351314012,
+      "elapsed_seconds": 0.9970056659949478
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 12,
+      "train_nll": 4.9025460239112055,
+      "elapsed_seconds": 1.0813839579932392
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 13,
+      "train_nll": 4.89144080276339,
+      "elapsed_seconds": 1.165742915996816
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 14,
+      "train_nll": 4.880415674210825,
+      "elapsed_seconds": 1.2443959999945946
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 15,
+      "train_nll": 4.868853484778249,
+      "elapsed_seconds": 1.3241087079804856
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 16,
+      "train_nll": 4.861847899184954,
+      "elapsed_seconds": 1.4028491249773651
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 17,
+      "train_nll": 4.854575917527045,
+      "elapsed_seconds": 1.4814538329956122
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 18,
+      "train_nll": 4.846257884332303,
+      "elapsed_seconds": 1.5600833329954185
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 19,
+      "train_nll": 4.83793738757337,
+      "elapsed_seconds": 1.6387742909719236
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 20,
+      "train_nll": 4.8330263469354175,
+      "elapsed_seconds": 1.7174178329878487
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 21,
+      "train_nll": 4.828022989720065,
+      "elapsed_seconds": 1.7981120829936117
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 22,
+      "train_nll": 4.822593813181839,
+      "elapsed_seconds": 1.8740954999811947
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 23,
+      "train_nll": 4.816760037278677,
+      "elapsed_seconds": 1.9482775829965249
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 24,
+      "train_nll": 4.812213376596083,
+      "elapsed_seconds": 2.022972832986852
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 25,
+      "train_nll": 4.806689117478406,
+      "elapsed_seconds": 2.099313415994402
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 26,
+      "train_nll": 4.803133310759804,
+      "elapsed_seconds": 2.174733207997633
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 27,
+      "train_nll": 4.799870428441639,
+      "elapsed_seconds": 2.24942608299898
+    },
+    {
+      "cohort": "mature_90",
+      "model": "nn_tabular_raw",
+      "epoch": 28,
+      "train_nll": 4.794955865439808,
+      "elapsed_seconds": 2.32342858298216
+    }
+  ],
+  "limitations": [
+    "Admission-date restriction changes sample size and seasonal composition as well as censoring; this is not an isolated estimate of the effect of IPCW.",
+    "The same validation data previously selected the settings; this is an exploratory sensitivity check, not fresh validation or a new model competition.",
+    "A single neural seed does not measure initialization uncertainty and is not comparable to the original three-seed ensemble.",
+    "The restricted cohort has complete follow-up for the 90-day binary target, but may still be censored before the neural model's 180-day horizon.",
+    "This diagnostic cannot verify the final-update-time proxy or intake-time feature availability."
+  ]
+}

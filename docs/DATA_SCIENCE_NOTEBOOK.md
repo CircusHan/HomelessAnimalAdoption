@@ -16,7 +16,7 @@
 8. 실제 전처리·모델 학습 흐름, 후보 설정 선택, 에포크별 학습·검증 곡선
 9. 동일 90일 목표의 AJ·로지스틱 회귀·부스팅·신경망 성능 비교
 10. 모델·기관 그룹별 순열 중요도와 저장 모델 재현 검증
-11. 고정 분할, 사진 확보 고정본, 해석의 한계
+11. 교수·조교 관점의 설계 검토: 전체 분할 회계, 검열 진단, 직접 모델 비교 구간, 검증 전용 민감도 실험, 수학 검증
 12. 실행 가능한 Jupyter 노트북과 공개 집계 JSON 다운로드
 13. 핵심 발견, 설계·구현 검증, 데이터 한계와 개선 우선순위, 합성 데이터 검증 계획
 
@@ -76,3 +76,24 @@ python -m unittest discover -s tests/research -p test_notebook_model_export.py -
 프로젝트는 현실 기록의 노이즈를 처리하는 설계, 모델 선택 이유와 가정, 학습·검증 통제, 계산 재현 근거를 중심으로 설명합니다. 단순 모델도 타당한 선택이며 복잡한 모델의 일괄적 우위를 주장하지 않습니다. 합성 데이터는 이번 4모델 실험에 사용하지 않았고, 사용 시 필요한 생성 과정·결합 분포 유사성·수량별 학습 곡선 검증을 후속 계획으로 명시합니다.
 
 노트북 전용 스타일은 흰색 배경·차콜 텍스트·슬레이트/블루 강조색을 사용합니다. 기존 전역 설정이나 홈페이지 디자인은 변경하지 않습니다.
+
+## 방법론 리뷰와 추가 검증
+
+`web/data/science_review.json`은 기존 모델·원자료를 수정하지 않은 사후 감사 집계입니다. 전체 285,777행의 분할 합계, 실제 접수일 범위와 관측 마감일, 주 평가 포함률(21,504/22,366), 제외된 시험 862건과 미사용 자료를 설명합니다. 보정 집합은 **2024년 하반기 35,924건**이며, **2025년 상반기 공백 40,815건**과 구분합니다.
+
+후보 학습에서만 90일 이전 검열 6,417건이 발생하고 검증·최종 재학습·주 시험은 가중치가 모두 1입니다. 따라서 주 성능표가 검열 보정의 효용을 입증하지는 않습니다. 신경망−부스팅 직접 비교의 사후 기관 bootstrap 구간은 두 시험 집합 모두 0을 포함합니다. 구간은 고정 모델과 기관 표본에 조건부이며 재학습·측정 오류·다중비교를 포괄하지 않습니다.
+
+`web/data/science_sensitivity.json`은 원래 설정을 고정하고 학습 자료만 76,830건에서 90일 추적 가능한 58,894건으로 제한한 검증 전용 보조 실험입니다. 전처리와 모델을 다시 학습했으며 시험 집합은 평가하지 않았습니다. 부스팅이 두 조건 모두 가장 낮은 검증 Brier였지만, 표본 수·계절 구성 변화가 동반되어 검열 보정만의 효과로 해석할 수 없습니다. 같은 검증 자료를 다시 쓴 사후 진단입니다.
+
+웹과 Jupyter 모두 같은 리뷰·민감도 집계를 표시하며, 출처 해시가 맞지 않으면 표시를 중단합니다. 원자료가 있는 환경에서의 재현 명령:
+
+```sh
+python -m research.notebook_review_audit
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m research.notebook_censoring_sensitivity
+python -m unittest discover -s tests -p 'test_*notebook*.py' -v
+python -m unittest discover -s tests/research -p 'test_notebook*.py' -v
+python -m unittest discover -s tests/research -p test_competing.py -v
+python -m unittest discover -s tests/research -p test_cpu_survival.py -v
+```
+
+상세 지적·조치·미해결 사항은 [방법론 리뷰 기록](NOTEBOOK_METHOD_REVIEW.md)에 남깁니다.
