@@ -1,0 +1,447 @@
+{
+  "schema_version": "lifecycle-v1",
+  "created_at": "2026-12-20T19:39:44.486548+09:00",
+  "source": {
+    "csv": "data/private_snapshots/notices-2026-12-20/notices.csv",
+    "sha256": "2d25312ee6154d03747096e0f431136abe8dede2039257e0fd5e288429929f27",
+    "summary": "data/private_snapshots/notices-2026-12-20/summary.json",
+    "summary_sha256": "d38c9cdc9d69eaf4b892738e0b8642eba22322910284b45501597f7b0068a033",
+    "observed_start": "2026-12-20T10:06:50.578626+00:00",
+    "observed_end": "2026-12-20T10:20:05.871271+00:00",
+    "query": {
+      "bgnde": "20230101",
+      "endde": "20250930"
+    },
+    "provider_count_difference": 25,
+    "completeness_method": "verified_exhaustion"
+  },
+  "population": {
+    "source_rows": 285777,
+    "master_rows": 285777,
+    "primary_eligible": 250225,
+    "primary_excluded": 35552,
+    "unique_episode_ids": 285777,
+    "species": {
+      "개": 208639,
+      "고양이": 77138
+    }
+  },
+  "quality_flags": {
+    "age_invalid_future": 2486,
+    "birth_year_missing": 38,
+    "age_out_of_range": 0,
+    "weight_ambiguous": 543,
+    "weight_format_invalid": 129,
+    "weight_out_of_range": 582,
+    "bulk_update": 35552,
+    "same_day_proxy": 5738,
+    "text_outcome_flag": 6324,
+    "text_privacy_redacted": 3089,
+    "text_available": 284622,
+    "care_code_fallback": 0
+  },
+  "exclusion_reasons": {
+    "": 250225,
+    "bulk_update_time": 35552
+  },
+  "region_exclusions": [
+    {
+      "sido": "강원특별자치도",
+      "total": 13692,
+      "excluded": 4,
+      "excluded_fraction": 0.00029214139643587495
+    },
+    {
+      "sido": "경기도",
+      "total": 56543,
+      "excluded": 5,
+      "excluded_fraction": 8.842827582547795e-05
+    },
+    {
+      "sido": "경상남도",
+      "total": 26365,
+      "excluded": 2,
+      "excluded_fraction": 7.585814526834819e-05
+    },
+    {
+      "sido": "경상북도",
+      "total": 23170,
+      "excluded": 1,
+      "excluded_fraction": 4.3159257660768235e-05
+    },
+    {
+      "sido": "대구광역시",
+      "total": 12076,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "대전광역시",
+      "total": 4287,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "부산광역시",
+      "total": 13657,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "서울특별시",
+      "total": 12125,
+      "excluded": 1,
+      "excluded_fraction": 8.247422680412371e-05
+    },
+    {
+      "sido": "세종특별자치시",
+      "total": 1393,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "울산광역시",
+      "total": 7732,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "인천광역시",
+      "total": 14571,
+      "excluded": 4749,
+      "excluded_fraction": 0.3259213506279596
+    },
+    {
+      "sido": "전남광주통합특별시",
+      "total": 31408,
+      "excluded": 30780,
+      "excluded_fraction": 0.9800050942435048
+    },
+    {
+      "sido": "전북특별자치도",
+      "total": 23993,
+      "excluded": 2,
+      "excluded_fraction": 8.335764598007752e-05
+    },
+    {
+      "sido": "제주특별자치도",
+      "total": 10449,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "충청남도",
+      "total": 22444,
+      "excluded": 7,
+      "excluded_fraction": 0.00031188736410621995
+    },
+    {
+      "sido": "충청북도",
+      "total": 11872,
+      "excluded": 1,
+      "excluded_fraction": 8.423180592991914e-05
+    }
+  ],
+  "outcomes_by_eligibility": {
+    "False": {
+      "기증": 1240,
+      "반환": 3433,
+      "방사": 424,
+      "보호중": 188,
+      "안락사": 8233,
+      "입양": 8406,
+      "자연사": 13628
+    },
+    "True": {
+      "기증": 12807,
+      "반환": 30432,
+      "방사": 4274,
+      "보호중": 3070,
+      "안락사": 58210,
+      "입양": 70060,
+      "자연사": 71372
+    }
+  },
+  "agency_audit": {
+    "unique_current_ids": 385,
+    "code_to_multiple_names": 0,
+    "name_to_multiple_codes": 24,
+    "historical_registry_continuity_verified": false
+  },
+  "cleaning": {
+    "bulk_factor": 5.0,
+    "bulk_day_threshold": 777.5,
+    "bulk_days": {
+      "2026-07-01": 35552
+    },
+    "bulk_rule_scope": "Retrospective quality screen on full frozen snapshot, not learned input",
+    "collection_day_kst": "2026-12-20",
+    "observed_at": "2026-12-20T10:20:05.871271+00:00"
+  },
+  "split": {
+    "policy": "lifecycle-v1 code hash modulo 5; same code never crosses heldout assignment",
+    "agency_identity_caveat": "Current registry code; historical code continuity unverified",
+    "test_reuse_caveat": "Historical cohorts previously examined; not fresh prospective validation",
+    "counts": {
+      "unused": 78424,
+      "train": 76830,
+      "validation": 36681,
+      "calibration": 35924,
+      "excluded": 35552,
+      "test_seen": 16694,
+      "test_heldout": 4810,
+      "test_unseen_other": 555,
+      "test_calibration_only": 307
+    },
+    "agencies": {
+      "calibration": 222,
+      "excluded": 60,
+      "test_calibration_only": 3,
+      "test_heldout": 67,
+      "test_seen": 200,
+      "test_unseen_other": 20,
+      "train": 233,
+      "unused": 314,
+      "validation": 217
+    },
+    "seen_absent_from_final_fit": 0,
+    "unseen_overlapping_development": 0,
+    "windows": {
+      "train": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "validation": [
+        "2024-01-01",
+        "2024-07-01"
+      ],
+      "calibration": [
+        "2024-07-01",
+        "2025-01-01"
+      ]
+    },
+    "test_window": [
+      "2025-07-01",
+      "2025-10-01"
+    ],
+    "cutoffs": {
+      "train": "2024-01-01",
+      "validation": "2025-01-01",
+      "final_fit": "2025-01-01",
+      "calibration": "2025-07-01",
+      "test": "2026-12-20"
+    }
+  },
+  "prior_source_comparison": {
+    "compared": true,
+    "source": "data/private_snapshots/report-2026-12-20/animals.csv",
+    "sha256": "b93087e2df11f1a16b66ecb927c5de2639389888e616ac240acfdccd3ae9decf",
+    "matched_ids": 285777,
+    "prior_only_ids": 0,
+    "notice_only_ids": 0,
+    "changed_fields": {
+      "age": 0,
+      "careNm": 0,
+      "colorCd": 0,
+      "happenDt": 0,
+      "kindNm": 0,
+      "neuterYn": 0,
+      "orgNm": 0,
+      "popfile1": 0,
+      "popfile2": 0,
+      "popfile3": 0,
+      "popfile4": 0,
+      "popfile5": 0,
+      "popfile6": 0,
+      "popfile7": 0,
+      "popfile8": 0,
+      "processState": 0,
+      "sexCd": 0,
+      "upKindNm": 0,
+      "updTm": 0,
+      "weight": 0
+    },
+    "value_selection": "All model candidate values come from completed latest notice snapshot; no silent coalescing"
+  },
+  "photos_at_freeze": {
+    "checked": true,
+    "used_for_nonimage_training": false,
+    "manifest_records": 24360,
+    "statuses": {
+      "downloaded": 24256,
+      "failed": 88,
+      "missing": 16
+    },
+    "unfinished_tail_bytes_ignored": 0,
+    "snapshot_sha256": "64341aaad01b684c023a0b85054c980b24a60ba4a7c23cc3557e7adfeb2b82bb",
+    "photos_per_animal": 1,
+    "execution_state": "running",
+    "coverage_by_split": [
+      {
+        "split": "calibration",
+        "total": 35924,
+        "downloaded": 3224,
+        "fraction": 0.08974501725865716
+      },
+      {
+        "split": "excluded",
+        "total": 35552,
+        "downloaded": 1,
+        "fraction": 2.8127812781278127e-05
+      },
+      {
+        "split": "test_calibration_only",
+        "total": 307,
+        "downloaded": 0,
+        "fraction": 0.0
+      },
+      {
+        "split": "test_heldout",
+        "total": 4810,
+        "downloaded": 601,
+        "fraction": 0.12494802494802495
+      },
+      {
+        "split": "test_seen",
+        "total": 16694,
+        "downloaded": 1600,
+        "fraction": 0.0958428177788427
+      },
+      {
+        "split": "test_unseen_other",
+        "total": 555,
+        "downloaded": 106,
+        "fraction": 0.19099099099099098
+      },
+      {
+        "split": "train",
+        "total": 76830,
+        "downloaded": 6557,
+        "fraction": 0.08534426656254067
+      },
+      {
+        "split": "unused",
+        "total": 78424,
+        "downloaded": 9174,
+        "fraction": 0.11697949607263083
+      },
+      {
+        "split": "validation",
+        "total": 36681,
+        "downloaded": 2993,
+        "fraction": 0.08159537635288024
+      }
+    ],
+    "coverage_by_intake_year": [
+      {
+        "intake_year": 2023,
+        "total": 110038,
+        "downloaded": 9515,
+        "fraction": 0.08647012850106327
+      },
+      {
+        "intake_year": 2024,
+        "total": 103679,
+        "downloaded": 8616,
+        "fraction": 0.08310265338207351
+      },
+      {
+        "intake_year": 2025,
+        "total": 72060,
+        "downloaded": 6125,
+        "fraction": 0.08499861226755481
+      }
+    ],
+    "downloaded_unique_content_hashes": 24132,
+    "exact_image_hashes_crossing_model_splits": 0,
+    "coverage_note": "Point-in-time manifest only. Missing manifest row means unprocessed, not absence of a photo.",
+    "input_time_note": "Download success/missingness is not certified as available at historical prediction time"
+  },
+  "input_provenance": {
+    "selected_source": "latest completed full notice CSV",
+    "structured_fields": [
+      "upKindNm",
+      "kindNm",
+      "colorCd",
+      "sexCd",
+      "neuterYn",
+      "age",
+      "weight",
+      "orgNm",
+      "careNm",
+      "specialMark"
+    ],
+    "physical_event_date_verified": false,
+    "first_event_verified": false,
+    "intake_feature_version_verified": false,
+    "text_policy": "Private rule-redacted narrative; outcome keyword flag preserved, not a certified baseline-time feature",
+    "privacy_policy": "No contact columns copied; rule redaction does not certify free text anonymous; no free text in public artifacts",
+    "agency_split_field": "careRegNo",
+    "multimodal_join_key": "desertionNo == animal_id; one episode, not verified lifetime animal identity"
+  },
+  "files": {
+    "episodes.csv.gz": {
+      "sha256": "247a7eb3ea915efb1e0c76faa949733f6ab6558418f89c5a7863e36f78435880",
+      "bytes": 16215873
+    },
+    "split_manifest.csv.gz": {
+      "sha256": "27f5bf6ce5743f33659212a0257c7bbfe7544294b984cd9e908ad574d8b5c4c5",
+      "bytes": 1236450
+    }
+  },
+  "limitations": [
+    "Final state and final update time define a retrospective proxy target, not verified actual exit dates",
+    "Final state is not verified first exit; reopening and correction history unavailable",
+    "Historical features and text may follow the outcome; chronological row splitting does not repair this",
+    "Excluding mass-update records changes regional composition",
+    "Current registry-code grouping does not establish lifetime animal identity or historical agency continuity",
+    "Prior test cohorts were examined; new collection is not an independent prospective evaluation"
+  ],
+  "upstream_collection_audits": {
+    "duplicate_audit.json": {
+      "sha256": "5298ead4076710a8f1bfb161eb466dee25eb619366a401aaa89726c11138a685",
+      "api_total": 290162,
+      "raw_rows_observed": 290137,
+      "unique_ids": 290134,
+      "duplicate_ids_count": 3,
+      "duplicate_rows": 3,
+      "duplicate_rows_removed": 3,
+      "conflicts_found": false,
+      "policy": "Deduplicate only equal full records; conflicting IDs block complete publication."
+    },
+    "link_audit.json": {
+      "sha256": "5dcc83cbb36a315435e78cd48d60f68bf0897203f502e8582c2388f8976d8bba",
+      "matched_records": 285777,
+      "source_records": 285777,
+      "missing_records": 0,
+      "extra_report_records": 0,
+      "source_sha256": "b93087e2df11f1a16b66ecb927c5de2639389888e616ac240acfdccd3ae9decf",
+      "note": "Join uses desertionNo; original source values and every API field are retained."
+    },
+    "validation.json": {
+      "sha256": "bb28ddaa01b88e12992d366ca9ec77d5f373805e72c083564cd6f377d44d49d0",
+      "checked_at": "2026-12-20T10:22:22.578798+00:00",
+      "raw_pages": 291,
+      "raw_rows": 290137,
+      "unique_all_records": 290134,
+      "report_records": 285777,
+      "api_field_count": 51,
+      "source_values_preserved": true,
+      "source_file_unchanged": true,
+      "all_source_ids_matched": true,
+      "csv_ids_equal_raw_report_ids": true,
+      "important_nonempty_counts_verified": true,
+      "photo_link_records": 285777
+    }
+  },
+  "independent_readback_validation": {
+    "master_and_split_rows": 285777,
+    "unique_ids": true,
+    "row_order_matches": true,
+    "source_sha256_unchanged": true,
+    "output_sha256_matches": true,
+    "invalid_age_weight_remain_missing": true,
+    "eligible_duration_positive": true,
+    "agency_exposure_partition_valid": true
+  }
+}

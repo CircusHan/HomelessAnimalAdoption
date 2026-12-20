@@ -3,12 +3,22 @@ import streamlit as st
 
 from web.streamlit_bundle import build_html
 
+notebook = st.query_params.get("page", "") == "notebook"
+
 st.set_page_config(
-    page_title="곁 — 모든 기다림에, 가족을",
+    page_title="데이터 사이언스 노트북 · 곁" if notebook else "곁 — 모든 기다림에, 가족을",
     page_icon="🐾",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded" if notebook else "collapsed",
 )
+
+if notebook:
+    from web.science_notebook import render_notebook
+
+    render_notebook()
+    st.stop()
+
+st.link_button("데이터 사이언스 노트북 ↗", "?page=notebook")
 
 # Keep the website's own viewport for its responsive layout and accessible dialogs.
 # Streamlit's toolbar remains available above the embedded application.
@@ -20,7 +30,7 @@ st.html("""
 }
 [data-testid="stIFrame"] {
     width: 100%;
-    height: calc(100dvh - 3.5rem);
+    height: calc(100dvh - 7rem);
     border: 0;
 }
 </style>

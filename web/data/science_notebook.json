@@ -1,0 +1,3855 @@
+{
+  "schema_version": "science-notebook-v1",
+  "meta": {
+    "title": "곁 데이터 사이언스 노트북",
+    "created_at": "2026-12-20T19:54:26.333331+09:00",
+    "source_version": "lifecycle-v1",
+    "observed_start": "2026-12-20T10:06:50.578626+00:00",
+    "observed_end": "2026-12-20T10:20:05.871271+00:00",
+    "intake_start": "2023-01-01",
+    "intake_end": "2025-09-30",
+    "source_rows": 285777,
+    "clean_rows": 285777,
+    "eligible_rows": 250225,
+    "excluded_rows": 35552,
+    "species_counts": {
+      "개": 208639,
+      "고양이": 77138
+    },
+    "source_sha256": "2d25312ee6154d03747096e0f431136abe8dede2039257e0fd5e288429929f27",
+    "master_sha256": "247a7eb3ea915efb1e0c76faa949733f6ab6558418f89c5a7863e36f78435880",
+    "raw_fields": 53,
+    "agency_count": 385,
+    "unique_episode_ids": 285777,
+    "duplicate_episode_ids": 0,
+    "collection_completeness_method": "verified_exhaustion",
+    "final_adopted": 78466,
+    "final_adopted_fraction": 0.2745707317243865,
+    "min_group": 30,
+    "provider_count_difference": 25,
+    "raw_definition": "보존한 원문 연령·체중·기간의 수치 해석값. 품질 범위 적용 전이며 문자열 원형 자체와 다름.",
+    "cohort_labels": {
+      "raw": "정제 전 수치 해석",
+      "clean_all": "정제 후 전체 보존",
+      "eligible": "시간 분석 적격"
+    },
+    "correlation_population": "시간 분석 적격 집합에서 변수쌍별 결측을 제외한 Spearman 순위 상관",
+    "association_population": "전체 고정본의 최종 입양 상태 비율. 입양까지의 누적발생확률·현재 입양 가능률이 아님.",
+    "interval_note": "Wilson 95% 이항 구간은 기술적 지표. 보호소 군집·교란·다중비교·측정오류 미조정.",
+    "collection_duplicates": {
+      "api_total": 290162,
+      "raw_rows_observed": 290137,
+      "unique_ids": 290134,
+      "duplicate_ids_count": 3,
+      "duplicate_rows": 3,
+      "duplicate_rows_removed": 3,
+      "conflicts_found": false
+    },
+    "collection_duplicates_note": "전체 축종 API 원본의 중복 감사. 개·고양이 분석 모집단과 분모가 다릅니다.",
+    "cleaning_source_sha256": "ffbfccda7690221895d1d0f62b2ea1ee769e475258336ca18444c4aba5cef005",
+    "raw_reproduce": "python -m research.lifecycle_data --notices data/private_snapshots/notices-2026-12-20/notices.csv --summary data/private_snapshots/notices-2026-12-20/summary.json --prior data/private_snapshots/report-2026-12-20/animals.csv --photos data/private_snapshots/report-2026-12-20 --output data/private_snapshots/lifecycle-notebook-rebuild --results results/lifecycle-notebook-rebuild",
+    "reproduce_note": "원본은 비공개 로컬 파일이 필요합니다. 재정제는 새 디렉터리에 실행합니다. 사진 감사는 실행 당시 manifest 기준이므로 고정본과 달라질 수 있습니다.",
+    "audit_sha256": "c03e44ab4a2eeee6b61f214a8cbea8c0728efcda80dcc11c6f22fd5dae663443",
+    "exporter_sha256": "a88acb6335e83065c4694041883b9ed1c1d435fe154c040b859919cad6e23f5d",
+    "reproduce": "python -m research.notebook_export"
+  },
+  "quality": [
+    {
+      "flag": "age_invalid_future",
+      "label": "미래 출생 연도",
+      "count": 2486,
+      "description": "접수 연도보다 출생 연도가 늦음. 0세로 바꾸지 않고 결측 처리."
+    },
+    {
+      "flag": "birth_year_missing",
+      "label": "출생 연도 해석 불가",
+      "count": 38,
+      "description": "원문은 있으나 출생 연도를 해석할 수 없음."
+    },
+    {
+      "flag": "age_out_of_range",
+      "label": "연령 범위 초과",
+      "count": 0,
+      "description": "사전 품질 규칙 40세 초과는 결측 처리."
+    },
+    {
+      "flag": "weight_ambiguous",
+      "label": "체중에 복수 숫자",
+      "count": 543,
+      "description": "범위 또는 복수 체중을 임의의 한 값으로 바꾸지 않음."
+    },
+    {
+      "flag": "weight_format_invalid",
+      "label": "체중 형식 오류",
+      "count": 129,
+      "description": "숫자와 선택적 kg 단위 이외의 형식."
+    },
+    {
+      "flag": "weight_out_of_range",
+      "label": "체중 범위 오류",
+      "count": 582,
+      "description": "0.05–80kg 밖은 결측. 생물학적 한계를 증명하는 기준은 아님."
+    },
+    {
+      "flag": "bulk_update",
+      "label": "일괄 수정 의심",
+      "count": 35552,
+      "description": "수정일별 건수가 날짜별 중앙값의 5배 초과. 시간 분석에서만 제외."
+    },
+    {
+      "flag": "same_day_proxy",
+      "label": "접수·수정 같은 날짜",
+      "count": 5738,
+      "description": "계산상 관례로 0.5일을 부여. 실제 반나절을 의미하지 않음."
+    },
+    {
+      "flag": "text_outcome_flag",
+      "label": "설명문 결과 단어",
+      "count": 6324,
+      "description": "입양·반환·자연사 등 결과 단어를 포함. 입력 시점 누수 가능성을 표시."
+    },
+    {
+      "flag": "text_privacy_redacted",
+      "label": "설명문 개인정보 패턴",
+      "count": 3089,
+      "description": "규칙 기반 가림은 익명성을 보증하지 않음. 문장은 공개하지 않음."
+    },
+    {
+      "flag": "text_available",
+      "label": "설명문 존재",
+      "count": 284622,
+      "description": "정제 후 비어 있지 않은 설명문. 공개 산출물에는 문장 미포함."
+    },
+    {
+      "flag": "care_code_fallback",
+      "label": "기관 코드 대체",
+      "count": 0,
+      "description": "코드 부재 시 별도 분할키 사용. 현재 자료에서는 0건."
+    }
+  ],
+  "cleaning_steps": [
+    {
+      "step": "1. 원본 고정",
+      "affected": 285777,
+      "rule": "완료 원본과 SHA-256 고정, 공고 ID 유일성 확인",
+      "meaning": "원본 전체와 정제 master를 보존"
+    },
+    {
+      "step": "2. 연령 해석",
+      "affected": 2524,
+      "rule": "접수 연도 − 출생 연도. 음수·40세 초과·해석 불가는 결측",
+      "meaning": "원문 공란 0건이어도 유효 수치 결측이 생김"
+    },
+    {
+      "step": "3. 체중 해석",
+      "affected": 1254,
+      "rule": "단일 숫자+kg만 허용. 0.05–80kg 밖·모호한 값은 결측",
+      "meaning": "범위의 첫 숫자나 0kg으로 대체하지 않음"
+    },
+    {
+      "step": "4. 시간 라벨 진단",
+      "affected": 35552,
+      "rule": "최종 수정일을 대리 종료시각으로 표시. 일괄 수정일은 시간 분석에서 제외",
+      "meaning": "제외군도 master·정적 최종 상태 통계에 보존"
+    },
+    {
+      "step": "5. 설명문·출처 분리",
+      "affected": 3089,
+      "rule": "개인정보 패턴 가림과 결과 단어 표시. 공개물에는 문장·개별 ID·사진 URL 제외",
+      "meaning": "가림 후에도 익명성·초기 입력시점 가용성 미보증"
+    },
+    {
+      "step": "6. 학습 전 분할",
+      "affected": 250225,
+      "rule": "시간·기관 코드로 고정 분할. 대체·표준화·어휘는 학습 집합에만 적합",
+      "meaning": "이 노트북의 EDA 관련도는 예측 중요도가 아님"
+    }
+  ],
+  "descriptive": [
+    {
+      "cohort": "raw",
+      "feature": "age_years",
+      "label": "나이(년)",
+      "count": 285739,
+      "missing": 38,
+      "mean": 1.6528650271751493,
+      "std": 2.5050618823397177,
+      "min": -3.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 3.0,
+      "max": 23.0
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "label": "체중(kg)",
+      "count": 285105,
+      "missing": 672,
+      "mean": 1948.2011618877254,
+      "std": 1037170.2459497465,
+      "min": 0.0,
+      "p25": 1.0,
+      "median": 3.2,
+      "p75": 7.0,
+      "max": 553799387.0
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "label": "수정일 기반 관측기간(일)",
+      "count": 285777,
+      "missing": 0,
+      "mean": 163.36760131151212,
+      "std": 294.1535667424685,
+      "min": 0.0,
+      "p25": 13.0,
+      "median": 30.0,
+      "p75": 117.0,
+      "max": 1449.0
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "age_years",
+      "label": "나이(년)",
+      "count": 283253,
+      "missing": 2524,
+      "mean": 1.6772708497350426,
+      "std": 2.5021448987694024,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 3.0,
+      "max": 23.0
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "label": "체중(kg)",
+      "count": 284523,
+      "missing": 1254,
+      "mean": 5.582774819610365,
+      "std": 6.562262152133266,
+      "min": 0.05,
+      "p25": 1.0,
+      "median": 3.28,
+      "p75": 7.0,
+      "max": 80.0
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "label": "수정일 기반 관측기간(일)",
+      "count": 285777,
+      "missing": 0,
+      "mean": 163.37764060788658,
+      "std": 294.14799938667016,
+      "min": 0.5,
+      "p25": 13.0,
+      "median": 30.0,
+      "p75": 117.0,
+      "max": 1449.0
+    },
+    {
+      "cohort": "eligible",
+      "feature": "age_years",
+      "label": "나이(년)",
+      "count": 248057,
+      "missing": 2168,
+      "mean": 1.7071560165607098,
+      "std": 2.5333531793503234,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 3.0,
+      "max": 23.0
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "label": "체중(kg)",
+      "count": 249133,
+      "missing": 1092,
+      "mean": 5.613081085203485,
+      "std": 6.623376694863097,
+      "min": 0.05,
+      "p25": 1.0,
+      "median": 3.3,
+      "p75": 7.0,
+      "max": 80.0
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "label": "수정일 기반 관측기간(일)",
+      "count": 250225,
+      "missing": 0,
+      "mean": 74.2492556698971,
+      "std": 152.25718199865057,
+      "min": 0.5,
+      "p25": 12.0,
+      "median": 24.0,
+      "p75": 61.0,
+      "max": 1449.0
+    }
+  ],
+  "distributions": [
+    {
+      "cohort": "raw",
+      "feature": "age_years",
+      "bin": "0세 미만",
+      "count": 2486
+    },
+    {
+      "cohort": "raw",
+      "feature": "age_years",
+      "bin": "0세",
+      "count": 149285
+    },
+    {
+      "cohort": "raw",
+      "feature": "age_years",
+      "bin": "1–2세",
+      "count": 56086
+    },
+    {
+      "cohort": "raw",
+      "feature": "age_years",
+      "bin": "3–5세",
+      "count": 55572
+    },
+    {
+      "cohort": "raw",
+      "feature": "age_years",
+      "bin": "6–9세",
+      "count": 15934
+    },
+    {
+      "cohort": "raw",
+      "feature": "age_years",
+      "bin": "10–40세",
+      "count": 6376
+    },
+    {
+      "cohort": "raw",
+      "feature": "age_years",
+      "bin": "40세 초과",
+      "count": 0
+    },
+    {
+      "cohort": "raw",
+      "feature": "age_years",
+      "bin": "결측",
+      "count": 38
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "bin": "0.05kg 미만",
+      "count": 489
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "bin": "0.05–1kg 미만",
+      "count": 62118
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "bin": "1–3kg 미만",
+      "count": 61835
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "bin": "3–5kg 미만",
+      "count": 52681
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "bin": "5–10kg 미만",
+      "count": 55067
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "bin": "10–20kg 미만",
+      "count": 37652
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "bin": "20–40kg",
+      "count": 14686
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "bin": "40–80kg",
+      "count": 484
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "bin": "80kg 초과",
+      "count": 93
+    },
+    {
+      "cohort": "raw",
+      "feature": "weight_kg",
+      "bin": "결측",
+      "count": 672
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "bin": "음수",
+      "count": 0
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "bin": "0일",
+      "count": 5738
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "bin": "0–7일",
+      "count": 37090
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "bin": "7–30일",
+      "count": 101848
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "bin": "30–90일",
+      "count": 60748
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "bin": "90–180일",
+      "count": 20943
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "bin": "180–365일",
+      "count": 14889
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "bin": "365–730일",
+      "count": 20522
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "bin": "730일 초과",
+      "count": 23999
+    },
+    {
+      "cohort": "raw",
+      "feature": "duration_days",
+      "bin": "결측",
+      "count": 0
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "age_years",
+      "bin": "0세 미만",
+      "count": 0
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "age_years",
+      "bin": "0세",
+      "count": 149285
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "age_years",
+      "bin": "1–2세",
+      "count": 56086
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "age_years",
+      "bin": "3–5세",
+      "count": 55572
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "age_years",
+      "bin": "6–9세",
+      "count": 15934
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "age_years",
+      "bin": "10–40세",
+      "count": 6376
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "age_years",
+      "bin": "40세 초과",
+      "count": 0
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "age_years",
+      "bin": "결측",
+      "count": 2524
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "bin": "0.05kg 미만",
+      "count": 0
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "bin": "0.05–1kg 미만",
+      "count": 62118
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "bin": "1–3kg 미만",
+      "count": 61835
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "bin": "3–5kg 미만",
+      "count": 52681
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "bin": "5–10kg 미만",
+      "count": 55067
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "bin": "10–20kg 미만",
+      "count": 37652
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "bin": "20–40kg",
+      "count": 14686
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "bin": "40–80kg",
+      "count": 484
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "bin": "80kg 초과",
+      "count": 0
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "weight_kg",
+      "bin": "결측",
+      "count": 1254
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "bin": "음수",
+      "count": 0
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "bin": "0일",
+      "count": 0
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "bin": "0–7일",
+      "count": 42828
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "bin": "7–30일",
+      "count": 101848
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "bin": "30–90일",
+      "count": 60748
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "bin": "90–180일",
+      "count": 20943
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "bin": "180–365일",
+      "count": 14889
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "bin": "365–730일",
+      "count": 20522
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "bin": "730일 초과",
+      "count": 23999
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "duration_days",
+      "bin": "결측",
+      "count": 0
+    },
+    {
+      "cohort": "eligible",
+      "feature": "age_years",
+      "bin": "0세 미만",
+      "count": 0
+    },
+    {
+      "cohort": "eligible",
+      "feature": "age_years",
+      "bin": "0세",
+      "count": 130255
+    },
+    {
+      "cohort": "eligible",
+      "feature": "age_years",
+      "bin": "1–2세",
+      "count": 48310
+    },
+    {
+      "cohort": "eligible",
+      "feature": "age_years",
+      "bin": "3–5세",
+      "count": 49345
+    },
+    {
+      "cohort": "eligible",
+      "feature": "age_years",
+      "bin": "6–9세",
+      "count": 14282
+    },
+    {
+      "cohort": "eligible",
+      "feature": "age_years",
+      "bin": "10–40세",
+      "count": 5865
+    },
+    {
+      "cohort": "eligible",
+      "feature": "age_years",
+      "bin": "40세 초과",
+      "count": 0
+    },
+    {
+      "cohort": "eligible",
+      "feature": "age_years",
+      "bin": "결측",
+      "count": 2168
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "bin": "0.05kg 미만",
+      "count": 0
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "bin": "0.05–1kg 미만",
+      "count": 54742
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "bin": "1–3kg 미만",
+      "count": 53777
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "bin": "3–5kg 미만",
+      "count": 46196
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "bin": "5–10kg 미만",
+      "count": 47894
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "bin": "10–20kg 미만",
+      "count": 33051
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "bin": "20–40kg",
+      "count": 13011
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "bin": "40–80kg",
+      "count": 462
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "bin": "80kg 초과",
+      "count": 0
+    },
+    {
+      "cohort": "eligible",
+      "feature": "weight_kg",
+      "bin": "결측",
+      "count": 1092
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "bin": "음수",
+      "count": 0
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "bin": "0일",
+      "count": 0
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "bin": "0–7일",
+      "count": 42828
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "bin": "7–30일",
+      "count": 101848
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "bin": "30–90일",
+      "count": 60748
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "bin": "90–180일",
+      "count": 20943
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "bin": "180–365일",
+      "count": 11830
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "bin": "365–730일",
+      "count": 8332
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "bin": "730일 초과",
+      "count": 3696
+    },
+    {
+      "cohort": "eligible",
+      "feature": "duration_days",
+      "bin": "결측",
+      "count": 0
+    }
+  ],
+  "categorical": [
+    {
+      "cohort": "clean_all",
+      "feature": "animal_type",
+      "value": "개",
+      "count": 208639
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "animal_type",
+      "value": "고양이",
+      "count": 77138
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sex",
+      "value": "M",
+      "count": 136155
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sex",
+      "value": "F",
+      "count": 132964
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sex",
+      "value": "Q",
+      "count": 16658
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "neuter",
+      "value": "N",
+      "count": 201801
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "neuter",
+      "value": "U",
+      "count": 68003
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "neuter",
+      "value": "Y",
+      "count": 15973
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "outcome_type",
+      "value": "자연사",
+      "count": 85000
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "outcome_type",
+      "value": "입양",
+      "count": 78466
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "outcome_type",
+      "value": "안락사",
+      "count": 66443
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "outcome_type",
+      "value": "반환",
+      "count": 33865
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "outcome_type",
+      "value": "기증",
+      "count": 14047
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "outcome_type",
+      "value": "방사",
+      "count": 4698
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "outcome_type",
+      "value": "보호중",
+      "count": 3258
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "경기도",
+      "count": 56543
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "전남광주통합특별시",
+      "count": 31408
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "경상남도",
+      "count": 26365
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "전북특별자치도",
+      "count": 23993
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "경상북도",
+      "count": 23170
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "충청남도",
+      "count": 22444
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "인천광역시",
+      "count": 14571
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "강원특별자치도",
+      "count": 13692
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "부산광역시",
+      "count": 13657
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "서울특별시",
+      "count": 12125
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "대구광역시",
+      "count": 12076
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "충청북도",
+      "count": 11872
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "제주특별자치도",
+      "count": 10449
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "울산광역시",
+      "count": 7732
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "대전광역시",
+      "count": 4287
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "sido",
+      "value": "세종특별자치시",
+      "count": 1393
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "믹스견",
+      "count": 161078
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "한국 고양이",
+      "count": 63045
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "믹스묘",
+      "count": 10092
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "푸들",
+      "count": 7840
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "말티즈",
+      "count": 7102
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "포메라니안",
+      "count": 4411
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "진도견",
+      "count": 3894
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "비숑 프리제",
+      "count": 2061
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "시츄",
+      "count": 1647
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "라브라도 리트리버",
+      "count": 1602
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "치와와",
+      "count": 1502
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "시바",
+      "count": 1460
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "기타",
+      "count": 1459
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "골든 리트리버",
+      "count": 1437
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "스피츠",
+      "count": 1071
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "보더 콜리",
+      "count": 1049
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "프렌치 불독",
+      "count": 967
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "요크셔 테리어",
+      "count": 940
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "기타(소수 범주 통합)",
+      "count": 852
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "웰시 코기 펨브로크",
+      "count": 769
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "페르시안",
+      "count": 758
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "시베리안 허스키",
+      "count": 741
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "스탠다드 닥스훈트",
+      "count": 501
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "러시안 블루",
+      "count": 478
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "스코티시폴드",
+      "count": 377
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "터키시 앙고라",
+      "count": 358
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "미니어쳐 핀셔",
+      "count": 325
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "도사",
+      "count": 322
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "웰시 코기 카디건",
+      "count": 321
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "코카 스파니엘",
+      "count": 302
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "레그돌",
+      "count": 281
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "셰퍼드",
+      "count": 274
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "슈나우져",
+      "count": 272
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "아메리칸 쇼트헤어",
+      "count": 258
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "포인터",
+      "count": 258
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "사모예드",
+      "count": 256
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "비글",
+      "count": 252
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "샴",
+      "count": 247
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "도사 믹스견",
+      "count": 237
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "풍산견",
+      "count": 228
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "보스턴 테리어",
+      "count": 227
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "삽살개",
+      "count": 219
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "토이 푸들",
+      "count": 201
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "브리티시 쇼트헤어",
+      "count": 201
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "스탠다드 푸들",
+      "count": 186
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "이탈리안 그레이 하운드",
+      "count": 171
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "퍼그",
+      "count": 166
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "말라뮤트",
+      "count": 160
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "도베르만",
+      "count": 156
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "라이카",
+      "count": 153
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "페키니즈",
+      "count": 152
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "먼치킨",
+      "count": 146
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "페르시안-페르시안 친칠라",
+      "count": 143
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "그레이 하운드",
+      "count": 137
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "차우차우",
+      "count": 136
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "불독",
+      "count": 134
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "미니어쳐 푸들",
+      "count": 117
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "베들링턴 테리어",
+      "count": 115
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "벵갈",
+      "count": 101
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "노르웨이 숲",
+      "count": 100
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "아비시니안",
+      "count": 97
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "스핑크스",
+      "count": 95
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "핏불테리어",
+      "count": 88
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "아메리칸불리",
+      "count": 83
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "셔틀랜드 쉽독",
+      "count": 82
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "올드 잉글리쉬 쉽독",
+      "count": 75
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "잉글리쉬 세터",
+      "count": 74
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "저먼 셰퍼드 독",
+      "count": 74
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "브리타니 스파니엘",
+      "count": 58
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "휘펫",
+      "count": 56
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "미니어쳐 닥스훈트",
+      "count": 56
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "마리노이즈",
+      "count": 54
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "샤페이",
+      "count": 53
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "그레이트 피레니즈",
+      "count": 53
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "빠삐용(콘티넨탈 토이 스파니엘)",
+      "count": 50
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "달마시안",
+      "count": 45
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "로트와일러",
+      "count": 44
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "동경견",
+      "count": 43
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "잭 러셀 테리어",
+      "count": 41
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "미디엄 푸들",
+      "count": 40
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "캐벌리어 킹 찰스 스파니엘",
+      "count": 38
+    },
+    {
+      "cohort": "clean_all",
+      "feature": "breed",
+      "value": "아키다",
+      "count": 33
+    },
+    {
+      "cohort": "eligible",
+      "feature": "animal_type",
+      "value": "개",
+      "count": 181159
+    },
+    {
+      "cohort": "eligible",
+      "feature": "animal_type",
+      "value": "고양이",
+      "count": 69066
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sex",
+      "value": "M",
+      "count": 118936
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sex",
+      "value": "F",
+      "count": 115209
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sex",
+      "value": "Q",
+      "count": 16080
+    },
+    {
+      "cohort": "eligible",
+      "feature": "neuter",
+      "value": "N",
+      "count": 174484
+    },
+    {
+      "cohort": "eligible",
+      "feature": "neuter",
+      "value": "U",
+      "count": 61179
+    },
+    {
+      "cohort": "eligible",
+      "feature": "neuter",
+      "value": "Y",
+      "count": 14562
+    },
+    {
+      "cohort": "eligible",
+      "feature": "outcome_type",
+      "value": "자연사",
+      "count": 71372
+    },
+    {
+      "cohort": "eligible",
+      "feature": "outcome_type",
+      "value": "입양",
+      "count": 70060
+    },
+    {
+      "cohort": "eligible",
+      "feature": "outcome_type",
+      "value": "안락사",
+      "count": 58210
+    },
+    {
+      "cohort": "eligible",
+      "feature": "outcome_type",
+      "value": "반환",
+      "count": 30432
+    },
+    {
+      "cohort": "eligible",
+      "feature": "outcome_type",
+      "value": "기증",
+      "count": 12807
+    },
+    {
+      "cohort": "eligible",
+      "feature": "outcome_type",
+      "value": "방사",
+      "count": 4274
+    },
+    {
+      "cohort": "eligible",
+      "feature": "outcome_type",
+      "value": "보호중",
+      "count": 3070
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "경기도",
+      "count": 56538
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "경상남도",
+      "count": 26363
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "전북특별자치도",
+      "count": 23991
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "경상북도",
+      "count": 23169
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "충청남도",
+      "count": 22437
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "강원특별자치도",
+      "count": 13688
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "부산광역시",
+      "count": 13657
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "서울특별시",
+      "count": 12124
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "대구광역시",
+      "count": 12076
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "충청북도",
+      "count": 11871
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "제주특별자치도",
+      "count": 10449
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "인천광역시",
+      "count": 9822
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "울산광역시",
+      "count": 7732
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "대전광역시",
+      "count": 4287
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "세종특별자치시",
+      "count": 1393
+    },
+    {
+      "cohort": "eligible",
+      "feature": "sido",
+      "value": "전남광주통합특별시",
+      "count": 628
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "믹스견",
+      "count": 138267
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "한국 고양이",
+      "count": 55571
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "믹스묘",
+      "count": 9778
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "푸들",
+      "count": 7048
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "말티즈",
+      "count": 6332
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "포메라니안",
+      "count": 3958
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "진도견",
+      "count": 3558
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "비숑 프리제",
+      "count": 1847
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "시츄",
+      "count": 1477
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "라브라도 리트리버",
+      "count": 1420
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "시바",
+      "count": 1367
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "치와와",
+      "count": 1344
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "기타",
+      "count": 1326
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "골든 리트리버",
+      "count": 1324
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "스피츠",
+      "count": 968
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "보더 콜리",
+      "count": 955
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "프렌치 불독",
+      "count": 864
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "요크셔 테리어",
+      "count": 842
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "기타(소수 범주 통합)",
+      "count": 783
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "웰시 코기 펨브로크",
+      "count": 710
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "페르시안",
+      "count": 690
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "시베리안 허스키",
+      "count": 668
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "스탠다드 닥스훈트",
+      "count": 461
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "러시안 블루",
+      "count": 429
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "스코티시폴드",
+      "count": 355
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "터키시 앙고라",
+      "count": 340
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "도사",
+      "count": 311
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "미니어쳐 핀셔",
+      "count": 298
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "웰시 코기 카디건",
+      "count": 288
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "코카 스파니엘",
+      "count": 263
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "레그돌",
+      "count": 260
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "아메리칸 쇼트헤어",
+      "count": 246
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "슈나우져",
+      "count": 245
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "셰퍼드",
+      "count": 242
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "사모예드",
+      "count": 241
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "포인터",
+      "count": 232
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "샴",
+      "count": 227
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "도사 믹스견",
+      "count": 223
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "비글",
+      "count": 222
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "풍산견",
+      "count": 220
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "보스턴 테리어",
+      "count": 213
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "삽살개",
+      "count": 207
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "브리티시 쇼트헤어",
+      "count": 190
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "스탠다드 푸들",
+      "count": 169
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "이탈리안 그레이 하운드",
+      "count": 157
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "말라뮤트",
+      "count": 150
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "퍼그",
+      "count": 145
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "라이카",
+      "count": 144
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "도베르만",
+      "count": 141
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "먼치킨",
+      "count": 135
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "페키니즈",
+      "count": 135
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "페르시안-페르시안 친칠라",
+      "count": 128
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "토이 푸들",
+      "count": 128
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "차우차우",
+      "count": 126
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "그레이 하운드",
+      "count": 116
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "불독",
+      "count": 115
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "미니어쳐 푸들",
+      "count": 104
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "베들링턴 테리어",
+      "count": 102
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "벵갈",
+      "count": 97
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "노르웨이 숲",
+      "count": 96
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "아비시니안",
+      "count": 93
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "스핑크스",
+      "count": 87
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "핏불테리어",
+      "count": 84
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "아메리칸불리",
+      "count": 77
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "셔틀랜드 쉽독",
+      "count": 74
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "잉글리쉬 세터",
+      "count": 69
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "올드 잉글리쉬 쉽독",
+      "count": 67
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "저먼 셰퍼드 독",
+      "count": 66
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "브리타니 스파니엘",
+      "count": 55
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "미니어쳐 닥스훈트",
+      "count": 54
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "그레이트 피레니즈",
+      "count": 51
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "휘펫",
+      "count": 49
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "마리노이즈",
+      "count": 49
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "샤페이",
+      "count": 49
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "달마시안",
+      "count": 43
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "빠삐용(콘티넨탈 토이 스파니엘)",
+      "count": 41
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "잭 러셀 테리어",
+      "count": 40
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "동경견",
+      "count": 39
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "미디엄 푸들",
+      "count": 39
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "로트와일러",
+      "count": 38
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "캐벌리어 킹 찰스 스파니엘",
+      "count": 33
+    },
+    {
+      "cohort": "eligible",
+      "feature": "breed",
+      "value": "아키다",
+      "count": 30
+    }
+  ],
+  "associations": [
+    {
+      "feature": "animal_type",
+      "label": "축종",
+      "value": "개",
+      "n": 208639,
+      "adopted": 55037,
+      "rate": 0.2637905664808593,
+      "ci_low": 0.2619039751995746,
+      "ci_high": 0.26568585577263476
+    },
+    {
+      "feature": "animal_type",
+      "label": "축종",
+      "value": "고양이",
+      "n": 77138,
+      "adopted": 23429,
+      "rate": 0.3037283828981825,
+      "ci_low": 0.30049298937618746,
+      "ci_high": 0.30698332403067047
+    },
+    {
+      "feature": "sex",
+      "label": "성별",
+      "value": "미상",
+      "n": 16658,
+      "adopted": 3552,
+      "rate": 0.21323088005762997,
+      "ci_low": 0.20707743343144014,
+      "ci_high": 0.21951655837838108
+    },
+    {
+      "feature": "sex",
+      "label": "성별",
+      "value": "수컷",
+      "n": 136155,
+      "adopted": 37745,
+      "rate": 0.27722081451287134,
+      "ci_low": 0.27484947993027414,
+      "ci_high": 0.2796047196646359
+    },
+    {
+      "feature": "sex",
+      "label": "성별",
+      "value": "암컷",
+      "n": 132964,
+      "adopted": 37169,
+      "rate": 0.2795418308715141,
+      "ci_low": 0.2771360512024259,
+      "ci_high": 0.2819603486729071
+    },
+    {
+      "feature": "neuter",
+      "label": "중성화 상태",
+      "value": "미상",
+      "n": 68003,
+      "adopted": 16597,
+      "rate": 0.24406276193697338,
+      "ci_low": 0.24084894946573382,
+      "ci_high": 0.24730548833333027
+    },
+    {
+      "feature": "neuter",
+      "label": "중성화 상태",
+      "value": "미중성화",
+      "n": 201801,
+      "adopted": 57024,
+      "rate": 0.28257540844693535,
+      "ci_low": 0.2806151081075036,
+      "ci_high": 0.2845439863639417
+    },
+    {
+      "feature": "neuter",
+      "label": "중성화 상태",
+      "value": "중성화",
+      "n": 15973,
+      "adopted": 4845,
+      "rate": 0.30332435985725914,
+      "ci_low": 0.2962434276080374,
+      "ci_high": 0.3104998691697369
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "강원특별자치도",
+      "n": 13692,
+      "adopted": 3687,
+      "rate": 0.26928133216476774,
+      "ci_low": 0.261916735794368,
+      "ci_high": 0.2767753541369925
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "경기도",
+      "n": 56543,
+      "adopted": 13049,
+      "rate": 0.23078011424933237,
+      "ci_low": 0.22732564657023502,
+      "ci_high": 0.23427116035007606
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "경상남도",
+      "n": 26365,
+      "adopted": 7280,
+      "rate": 0.2761236487767874,
+      "ci_low": 0.27075998323983286,
+      "ci_high": 0.28155254370848004
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "경상북도",
+      "n": 23170,
+      "adopted": 9091,
+      "rate": 0.392360811394044,
+      "ci_low": 0.38609204434852984,
+      "ci_high": 0.39866526449629225
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "대구광역시",
+      "n": 12076,
+      "adopted": 4050,
+      "rate": 0.3353759523020868,
+      "ci_low": 0.3270089286730487,
+      "ci_high": 0.3438476787125783
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "대전광역시",
+      "n": 4287,
+      "adopted": 1406,
+      "rate": 0.3279682761838115,
+      "ci_low": 0.31407431463716445,
+      "ci_high": 0.3421702671877271
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "부산광역시",
+      "n": 13657,
+      "adopted": 3388,
+      "rate": 0.24807790876473604,
+      "ci_low": 0.24090588118603595,
+      "ci_high": 0.2553916184414856
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "서울특별시",
+      "n": 12125,
+      "adopted": 3293,
+      "rate": 0.27158762886597937,
+      "ci_low": 0.2637440733658747,
+      "ci_high": 0.279575870356222
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "세종특별자치시",
+      "n": 1393,
+      "adopted": 489,
+      "rate": 0.35104091888011485,
+      "ci_low": 0.32641714991901566,
+      "ci_high": 0.3764839936722045
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "울산광역시",
+      "n": 7732,
+      "adopted": 1241,
+      "rate": 0.16050181065700983,
+      "ci_low": 0.15248883351316506,
+      "ci_high": 0.16885196335467217
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "인천광역시",
+      "n": 14571,
+      "adopted": 4814,
+      "rate": 0.3303822661450827,
+      "ci_low": 0.32279080432309115,
+      "ci_high": 0.33806313951116596
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "전남광주통합특별시",
+      "n": 31408,
+      "adopted": 6537,
+      "rate": 0.2081316861946001,
+      "ci_low": 0.20367774818610973,
+      "ci_high": 0.2126570113014889
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "전북특별자치도",
+      "n": 23993,
+      "adopted": 8307,
+      "rate": 0.346225982578252,
+      "ci_low": 0.3402309892455128,
+      "ci_high": 0.3522702087699598
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "제주특별자치도",
+      "n": 10449,
+      "adopted": 1518,
+      "rate": 0.14527706000574217,
+      "ci_low": 0.1386509036462684,
+      "ci_high": 0.15216394041276063
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "충청남도",
+      "n": 22444,
+      "adopted": 6703,
+      "rate": 0.2986544288005703,
+      "ci_low": 0.2927017573153901,
+      "ci_high": 0.3046760120982213
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "value": "충청북도",
+      "n": 11872,
+      "adopted": 3613,
+      "rate": 0.30432951482479786,
+      "ci_low": 0.2961171521531789,
+      "ci_high": 0.3126684639136964
+    },
+    {
+      "feature": "age_group",
+      "label": "나이 구간",
+      "value": "0세",
+      "n": 149285,
+      "adopted": 47367,
+      "rate": 0.317292427236494,
+      "ci_low": 0.3149362019813909,
+      "ci_high": 0.31965805525218044
+    },
+    {
+      "feature": "age_group",
+      "label": "나이 구간",
+      "value": "10세 이상",
+      "n": 6376,
+      "adopted": 785,
+      "rate": 0.12311794228356336,
+      "ci_low": 0.11527909224643441,
+      "ci_high": 0.13141065215853345
+    },
+    {
+      "feature": "age_group",
+      "label": "나이 구간",
+      "value": "1–2세",
+      "n": 56086,
+      "adopted": 14287,
+      "rate": 0.25473380166173376,
+      "ci_low": 0.2511447324075609,
+      "ci_high": 0.2583564663041808
+    },
+    {
+      "feature": "age_group",
+      "label": "나이 구간",
+      "value": "3–5세",
+      "n": 55572,
+      "adopted": 12011,
+      "rate": 0.21613402432879866,
+      "ci_low": 0.21273152977814144,
+      "ci_high": 0.21957576109073015
+    },
+    {
+      "feature": "age_group",
+      "label": "나이 구간",
+      "value": "6–9세",
+      "n": 15934,
+      "adopted": 3064,
+      "rate": 0.19229320948914272,
+      "ci_low": 0.18624846502650946,
+      "ci_high": 0.1984862855771908
+    },
+    {
+      "feature": "age_group",
+      "label": "나이 구간",
+      "value": "결측",
+      "n": 2524,
+      "adopted": 952,
+      "rate": 0.37717908082408874,
+      "ci_low": 0.35847060229987926,
+      "ci_high": 0.3962608513533705
+    },
+    {
+      "feature": "weight_group",
+      "label": "체중 구간",
+      "value": "10–20kg 미만",
+      "n": 37652,
+      "adopted": 5922,
+      "rate": 0.15728248167428024,
+      "ci_low": 0.1536401129277464,
+      "ci_high": 0.16099477504248103
+    },
+    {
+      "feature": "weight_group",
+      "label": "체중 구간",
+      "value": "1kg 미만",
+      "n": 62118,
+      "adopted": 19651,
+      "rate": 0.31634952831707397,
+      "ci_low": 0.31270385348705415,
+      "ci_high": 0.3200179161159242
+    },
+    {
+      "feature": "weight_group",
+      "label": "체중 구간",
+      "value": "1–3kg 미만",
+      "n": 61835,
+      "adopted": 22235,
+      "rate": 0.35958599498665805,
+      "ci_low": 0.35581246638110336,
+      "ci_high": 0.36337696876438547
+    },
+    {
+      "feature": "weight_group",
+      "label": "체중 구간",
+      "value": "20kg 이상",
+      "n": 15170,
+      "adopted": 2593,
+      "rate": 0.17092946605141726,
+      "ci_low": 0.1650225027727974,
+      "ci_high": 0.1770030464531563
+    },
+    {
+      "feature": "weight_group",
+      "label": "체중 구간",
+      "value": "3–5kg 미만",
+      "n": 52681,
+      "adopted": 15496,
+      "rate": 0.29414779522028817,
+      "ci_low": 0.2902719217259937,
+      "ci_high": 0.298053687700914
+    },
+    {
+      "feature": "weight_group",
+      "label": "체중 구간",
+      "value": "5–10kg 미만",
+      "n": 55067,
+      "adopted": 12267,
+      "rate": 0.22276499536927744,
+      "ci_low": 0.21930902338863484,
+      "ci_high": 0.22625964432763573
+    },
+    {
+      "feature": "weight_group",
+      "label": "체중 구간",
+      "value": "결측",
+      "n": 1254,
+      "adopted": 302,
+      "rate": 0.24082934609250398,
+      "ci_low": 0.21797783004909255,
+      "ci_high": 0.2652638810251981
+    },
+    {
+      "feature": "intake_year",
+      "label": "접수 연도",
+      "value": "2023",
+      "n": 110038,
+      "adopted": 29882,
+      "rate": 0.2715607335647685,
+      "ci_low": 0.2689408535987572,
+      "ci_high": 0.2741965627374344
+    },
+    {
+      "feature": "intake_year",
+      "label": "접수 연도",
+      "value": "2024",
+      "n": 103679,
+      "adopted": 27844,
+      "rate": 0.26855968904021066,
+      "ci_low": 0.2658704828864824,
+      "ci_high": 0.2712660449635921
+    },
+    {
+      "feature": "intake_year",
+      "label": "접수 연도",
+      "value": "2025",
+      "n": 72060,
+      "adopted": 20740,
+      "rate": 0.28781570913127946,
+      "ci_low": 0.2845214574119328,
+      "ci_high": 0.2911325823817371
+    }
+  ],
+  "feature_ranking": [
+    {
+      "feature": "weight_group",
+      "label": "체중 구간",
+      "effect_size": 0.15707903383770294,
+      "method": "bias-corrected Cramér’s V",
+      "n": 285777,
+      "caveat": "최종 상태와의 단변량 관련도. 예측 중요도·인과 효과가 아니며 교란과 기록시점 누수 미조정."
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "effect_size": 0.13952505600522525,
+      "method": "bias-corrected Cramér’s V",
+      "n": 285777,
+      "caveat": "최종 상태와의 단변량 관련도. 예측 중요도·인과 효과가 아니며 교란과 기록시점 누수 미조정."
+    },
+    {
+      "feature": "age_group",
+      "label": "나이 구간",
+      "effect_size": 0.1158537624170677,
+      "method": "bias-corrected Cramér’s V",
+      "n": 285777,
+      "caveat": "최종 상태와의 단변량 관련도. 예측 중요도·인과 효과가 아니며 교란과 기록시점 누수 미조정."
+    },
+    {
+      "feature": "animal_type",
+      "label": "축종",
+      "effect_size": 0.039681039517407854,
+      "method": "bias-corrected Cramér’s V",
+      "n": 285777,
+      "caveat": "최종 상태와의 단변량 관련도. 예측 중요도·인과 효과가 아니며 교란과 기록시점 누수 미조정."
+    },
+    {
+      "feature": "neuter",
+      "label": "중성화 상태",
+      "effect_size": 0.039548752196026514,
+      "method": "bias-corrected Cramér’s V",
+      "n": 285777,
+      "caveat": "최종 상태와의 단변량 관련도. 예측 중요도·인과 효과가 아니며 교란과 기록시점 누수 미조정."
+    },
+    {
+      "feature": "sex",
+      "label": "성별",
+      "effect_size": 0.03418540107639923,
+      "method": "bias-corrected Cramér’s V",
+      "n": 285777,
+      "caveat": "최종 상태와의 단변량 관련도. 예측 중요도·인과 효과가 아니며 교란과 기록시점 누수 미조정."
+    },
+    {
+      "feature": "intake_year",
+      "label": "접수 연도",
+      "effect_size": 0.017274717596779572,
+      "method": "bias-corrected Cramér’s V",
+      "n": 285777,
+      "caveat": "최종 상태와의 단변량 관련도. 예측 중요도·인과 효과가 아니며 교란과 기록시점 누수 미조정."
+    }
+  ],
+  "correlations": [
+    {
+      "feature_x": "age_years",
+      "feature_y": "age_years",
+      "r": 1.0,
+      "n": 248057,
+      "cohort": "eligible",
+      "method": "Spearman"
+    },
+    {
+      "feature_x": "age_years",
+      "feature_y": "weight_kg",
+      "r": 0.6717766457999357,
+      "n": 246981,
+      "cohort": "eligible",
+      "method": "Spearman"
+    },
+    {
+      "feature_x": "age_years",
+      "feature_y": "duration_days",
+      "r": -0.03779985234819217,
+      "n": 248057,
+      "cohort": "eligible",
+      "method": "Spearman"
+    },
+    {
+      "feature_x": "weight_kg",
+      "feature_y": "age_years",
+      "r": 0.6717766457999357,
+      "n": 246981,
+      "cohort": "eligible",
+      "method": "Spearman"
+    },
+    {
+      "feature_x": "weight_kg",
+      "feature_y": "weight_kg",
+      "r": 1.0,
+      "n": 249133,
+      "cohort": "eligible",
+      "method": "Spearman"
+    },
+    {
+      "feature_x": "weight_kg",
+      "feature_y": "duration_days",
+      "r": 0.12993122555675962,
+      "n": 249133,
+      "cohort": "eligible",
+      "method": "Spearman"
+    },
+    {
+      "feature_x": "duration_days",
+      "feature_y": "age_years",
+      "r": -0.03779985234819217,
+      "n": 248057,
+      "cohort": "eligible",
+      "method": "Spearman"
+    },
+    {
+      "feature_x": "duration_days",
+      "feature_y": "weight_kg",
+      "r": 0.1299312255567596,
+      "n": 249133,
+      "cohort": "eligible",
+      "method": "Spearman"
+    },
+    {
+      "feature_x": "duration_days",
+      "feature_y": "duration_days",
+      "r": 1.0,
+      "n": 250225,
+      "cohort": "eligible",
+      "method": "Spearman"
+    }
+  ],
+  "missingness": [
+    {
+      "field": "age_years",
+      "label": "나이(년)",
+      "before_missing": 0,
+      "parsed_before_missing": 38,
+      "after_missing": 2524,
+      "total": 285777
+    },
+    {
+      "field": "weight_kg",
+      "label": "체중(kg)",
+      "before_missing": 0,
+      "parsed_before_missing": 672,
+      "after_missing": 1254,
+      "total": 285777
+    },
+    {
+      "field": "duration_days",
+      "label": "수정일 기반 관측기간(일)",
+      "before_missing": 0,
+      "parsed_before_missing": 0,
+      "after_missing": 0,
+      "total": 285777
+    }
+  ],
+  "dictionary": [
+    {
+      "field": "desertionNo",
+      "label": "공고 ID",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 285777
+    },
+    {
+      "field": "adptnConditionLimitTxt",
+      "label": "adptnConditionLimitTxt",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 283771,
+      "missing_fraction": 0.9929805407713008,
+      "distinct": 2
+    },
+    {
+      "field": "adptnEDate",
+      "label": "adptnEDate",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 278631,
+      "missing_fraction": 0.9749944887097284,
+      "distinct": 3
+    },
+    {
+      "field": "adptnImg",
+      "label": "adptnImg",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 283771,
+      "missing_fraction": 0.9929805407713008,
+      "distinct": 2
+    },
+    {
+      "field": "adptnSDate",
+      "label": "adptnSDate",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 278631,
+      "missing_fraction": 0.9749944887097284,
+      "distinct": 2
+    },
+    {
+      "field": "adptnTitle",
+      "label": "adptnTitle",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 278631,
+      "missing_fraction": 0.9749944887097284,
+      "distinct": 3
+    },
+    {
+      "field": "adptnTxt",
+      "label": "adptnTxt",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 278631,
+      "missing_fraction": 0.9749944887097284,
+      "distinct": 3
+    },
+    {
+      "field": "age",
+      "label": "원본 연령",
+      "role": "candidate_retrospective_input",
+      "description": "후향적 입력 후보. 입소 당시 값인지 미검증.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 30
+    },
+    {
+      "field": "careAddr",
+      "label": "기관 주소",
+      "role": "private_excluded",
+      "description": "연락처·주소·식별 정보. 모델 입력 및 공개 표본 제외.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 324
+    },
+    {
+      "field": "careNm",
+      "label": "기관명",
+      "role": "candidate_retrospective_input",
+      "description": "후향적 입력 후보. 입소 당시 값인지 미검증.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 306
+    },
+    {
+      "field": "careOwnerNm",
+      "label": "기관 담당자",
+      "role": "private_excluded",
+      "description": "연락처·주소·식별 정보. 모델 입력 및 공개 표본 제외.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 290
+    },
+    {
+      "field": "careRegNo",
+      "label": "기관 코드",
+      "role": "agency_split_only",
+      "description": "기관 간 분할에만 사용. 공개 개별 코드·모델 입력 제외.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 385
+    },
+    {
+      "field": "careTel",
+      "label": "기관 전화",
+      "role": "private_excluded",
+      "description": "연락처·주소·식별 정보. 모델 입력 및 공개 표본 제외.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 491
+    },
+    {
+      "field": "colorCd",
+      "label": "털색",
+      "role": "candidate_retrospective_input",
+      "description": "후향적 입력 후보. 입소 당시 값인지 미검증.",
+      "missing": 3,
+      "missing_fraction": 1.0497695755781606e-05,
+      "distinct": 8123
+    },
+    {
+      "field": "endReason",
+      "label": "종료 사유",
+      "role": "label_or_audit_only",
+      "description": "결과/시간 대리 타깃 또는 감사 전용. 모델 입력 제외.",
+      "missing": 195054,
+      "missing_fraction": 0.6825391826494085,
+      "distinct": 10000
+    },
+    {
+      "field": "etcBigo",
+      "label": "etcBigo",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 272823,
+      "missing_fraction": 0.954670949726535,
+      "distinct": 2
+    },
+    {
+      "field": "happenDt",
+      "label": "접수 날짜",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 1004
+    },
+    {
+      "field": "happenPlace",
+      "label": "발견 장소",
+      "role": "private_excluded",
+      "description": "연락처·주소·식별 정보. 모델 입력 및 공개 표본 제외.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 153299
+    },
+    {
+      "field": "healthChk",
+      "label": "healthChk",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 274856,
+      "missing_fraction": 0.9617848882170364,
+      "distinct": 27
+    },
+    {
+      "field": "kindCd",
+      "label": "kindCd",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 197
+    },
+    {
+      "field": "kindFullNm",
+      "label": "kindFullNm",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 602
+    },
+    {
+      "field": "kindNm",
+      "label": "품종",
+      "role": "candidate_retrospective_input",
+      "description": "후향적 입력 후보. 입소 당시 값인지 미검증.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 194
+    },
+    {
+      "field": "neuterYn",
+      "label": "중성화",
+      "role": "candidate_retrospective_input",
+      "description": "후향적 입력 후보. 입소 당시 값인지 미검증.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 3
+    },
+    {
+      "field": "noticeEdt",
+      "label": "noticeEdt",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 1017
+    },
+    {
+      "field": "noticeNo",
+      "label": "noticeNo",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 285772
+    },
+    {
+      "field": "noticeSdt",
+      "label": "noticeSdt",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 1030
+    },
+    {
+      "field": "orgNm",
+      "label": "관할 지역",
+      "role": "candidate_retrospective_input",
+      "description": "후향적 입력 후보. 입소 당시 값인지 미검증.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 231
+    },
+    {
+      "field": "popfile1",
+      "label": "popfile1",
+      "role": "image_reference_only",
+      "description": "사진 연결 주소. 파일 확보와 입소시점 가용성은 별도 확인.",
+      "missing": 150,
+      "missing_fraction": 0.000524884787789,
+      "distinct": 285626
+    },
+    {
+      "field": "popfile2",
+      "label": "popfile2",
+      "role": "image_reference_only",
+      "description": "사진 연결 주소. 파일 확보와 입소시점 가용성은 별도 확인.",
+      "missing": 156600,
+      "missing_fraction": 0.5479797184517998,
+      "distinct": 129177
+    },
+    {
+      "field": "popfile3",
+      "label": "popfile3",
+      "role": "image_reference_only",
+      "description": "사진 연결 주소. 파일 확보와 입소시점 가용성은 별도 확인.",
+      "missing": 273174,
+      "missing_fraction": 0.9558991801299614,
+      "distinct": 12604
+    },
+    {
+      "field": "popfile4",
+      "label": "popfile4",
+      "role": "image_reference_only",
+      "description": "사진 연결 주소. 파일 확보와 입소시점 가용성은 별도 확인.",
+      "missing": 277403,
+      "missing_fraction": 0.970697431913695,
+      "distinct": 8375
+    },
+    {
+      "field": "popfile5",
+      "label": "popfile5",
+      "role": "image_reference_only",
+      "description": "사진 연결 주소. 파일 확보와 입소시점 가용성은 별도 확인.",
+      "missing": 280795,
+      "missing_fraction": 0.9825668265815654,
+      "distinct": 4983
+    },
+    {
+      "field": "popfile6",
+      "label": "popfile6",
+      "role": "image_reference_only",
+      "description": "사진 연결 주소. 파일 확보와 입소시점 가용성은 별도 확인.",
+      "missing": 282734,
+      "missing_fraction": 0.9893518372717188,
+      "distinct": 3044
+    },
+    {
+      "field": "popfile7",
+      "label": "popfile7",
+      "role": "image_reference_only",
+      "description": "사진 연결 주소. 파일 확보와 입소시점 가용성은 별도 확인.",
+      "missing": 220640,
+      "missing_fraction": 0.7720705305185511,
+      "distinct": 65138
+    },
+    {
+      "field": "popfile8",
+      "label": "popfile8",
+      "role": "image_reference_only",
+      "description": "사진 연결 주소. 파일 확보와 입소시점 가용성은 별도 확인.",
+      "missing": 264441,
+      "missing_fraction": 0.9253403877848811,
+      "distinct": 21337
+    },
+    {
+      "field": "processState",
+      "label": "최종 처리 상태",
+      "role": "label_or_audit_only",
+      "description": "결과/시간 대리 타깃 또는 감사 전용. 모델 입력 제외.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 7
+    },
+    {
+      "field": "rfidCd",
+      "label": "RFID",
+      "role": "private_excluded",
+      "description": "연락처·주소·식별 정보. 모델 입력 및 공개 표본 제외.",
+      "missing": 269950,
+      "missing_fraction": 0.9446176564244148,
+      "distinct": 14580
+    },
+    {
+      "field": "sexCd",
+      "label": "성별",
+      "role": "candidate_retrospective_input",
+      "description": "후향적 입력 후보. 입소 당시 값인지 미검증.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 3
+    },
+    {
+      "field": "sfeHealth",
+      "label": "sfeHealth",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 284184,
+      "missing_fraction": 0.99442572355368,
+      "distinct": 508
+    },
+    {
+      "field": "sfeSoci",
+      "label": "sfeSoci",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 284138,
+      "missing_fraction": 0.9942647588854246,
+      "distinct": 819
+    },
+    {
+      "field": "specialMark",
+      "label": "설명문",
+      "role": "candidate_retrospective_input",
+      "description": "후향적 입력 후보. 입소 당시 값인지 미검증.",
+      "missing": 1155,
+      "missing_fraction": 0.0040416128659759,
+      "distinct": 166631
+    },
+    {
+      "field": "srvcConditionLimitTxt",
+      "label": "srvcConditionLimitTxt",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 283771,
+      "missing_fraction": 0.9929805407713008,
+      "distinct": 2
+    },
+    {
+      "field": "srvcEDate",
+      "label": "srvcEDate",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 283771,
+      "missing_fraction": 0.9929805407713008,
+      "distinct": 2
+    },
+    {
+      "field": "srvcSDate",
+      "label": "srvcSDate",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 283771,
+      "missing_fraction": 0.9929805407713008,
+      "distinct": 2
+    },
+    {
+      "field": "srvcTitle",
+      "label": "srvcTitle",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 283771,
+      "missing_fraction": 0.9929805407713008,
+      "distinct": 2
+    },
+    {
+      "field": "srvcTxt",
+      "label": "srvcTxt",
+      "role": "shared_guidance_excluded",
+      "description": "기관 공통 안내. 동물 고유 특징으로 사용하지 않음.",
+      "missing": 283771,
+      "missing_fraction": 0.9929805407713008,
+      "distinct": 2
+    },
+    {
+      "field": "upKindCd",
+      "label": "upKindCd",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 2
+    },
+    {
+      "field": "upKindNm",
+      "label": "축종",
+      "role": "candidate_retrospective_input",
+      "description": "후향적 입력 후보. 입소 당시 값인지 미검증.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 2
+    },
+    {
+      "field": "updTm",
+      "label": "최종 수정시각",
+      "role": "label_or_audit_only",
+      "description": "결과/시간 대리 타깃 또는 감사 전용. 모델 입력 제외.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 93652
+    },
+    {
+      "field": "vaccinationChk",
+      "label": "vaccinationChk",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 272367,
+      "missing_fraction": 0.9530752999716562,
+      "distinct": 25
+    },
+    {
+      "field": "weight",
+      "label": "원본 체중",
+      "role": "candidate_retrospective_input",
+      "description": "후향적 입력 후보. 입소 당시 값인지 미검증.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 2449
+    },
+    {
+      "field": "snapshot_observed_start",
+      "label": "snapshot_observed_start",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 1
+    },
+    {
+      "field": "snapshot_observed_end",
+      "label": "snapshot_observed_end",
+      "role": "audit_or_link_only",
+      "description": "출처 확인 또는 연결용. 직접 입력으로 선정하지 않음.",
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "distinct": 1
+    }
+  ],
+  "region_exclusions": [
+    {
+      "sido": "강원특별자치도",
+      "total": 13692,
+      "excluded": 4,
+      "excluded_fraction": 0.00029214139643587495
+    },
+    {
+      "sido": "경기도",
+      "total": 56543,
+      "excluded": 5,
+      "excluded_fraction": 8.842827582547795e-05
+    },
+    {
+      "sido": "경상남도",
+      "total": 26365,
+      "excluded": 2,
+      "excluded_fraction": 7.585814526834819e-05
+    },
+    {
+      "sido": "경상북도",
+      "total": 23170,
+      "excluded": 1,
+      "excluded_fraction": 4.3159257660768235e-05
+    },
+    {
+      "sido": "대구광역시",
+      "total": 12076,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "대전광역시",
+      "total": 4287,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "부산광역시",
+      "total": 13657,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "서울특별시",
+      "total": 12125,
+      "excluded": 1,
+      "excluded_fraction": 8.247422680412371e-05
+    },
+    {
+      "sido": "세종특별자치시",
+      "total": 1393,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "울산광역시",
+      "total": 7732,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "인천광역시",
+      "total": 14571,
+      "excluded": 4749,
+      "excluded_fraction": 0.3259213506279596
+    },
+    {
+      "sido": "전남광주통합특별시",
+      "total": 31408,
+      "excluded": 30780,
+      "excluded_fraction": 0.9800050942435048
+    },
+    {
+      "sido": "전북특별자치도",
+      "total": 23993,
+      "excluded": 2,
+      "excluded_fraction": 8.335764598007752e-05
+    },
+    {
+      "sido": "제주특별자치도",
+      "total": 10449,
+      "excluded": 0,
+      "excluded_fraction": 0.0
+    },
+    {
+      "sido": "충청남도",
+      "total": 22444,
+      "excluded": 7,
+      "excluded_fraction": 0.00031188736410621995
+    },
+    {
+      "sido": "충청북도",
+      "total": 11872,
+      "excluded": 1,
+      "excluded_fraction": 8.423180592991914e-05
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2023-01",
+      "animal_type": "개",
+      "count": 6494
+    },
+    {
+      "month": "2023-01",
+      "animal_type": "고양이",
+      "count": 765
+    },
+    {
+      "month": "2023-02",
+      "animal_type": "개",
+      "count": 6472
+    },
+    {
+      "month": "2023-02",
+      "animal_type": "고양이",
+      "count": 704
+    },
+    {
+      "month": "2023-03",
+      "animal_type": "개",
+      "count": 6901
+    },
+    {
+      "month": "2023-03",
+      "animal_type": "고양이",
+      "count": 1119
+    },
+    {
+      "month": "2023-04",
+      "animal_type": "개",
+      "count": 6507
+    },
+    {
+      "month": "2023-04",
+      "animal_type": "고양이",
+      "count": 2067
+    },
+    {
+      "month": "2023-05",
+      "animal_type": "개",
+      "count": 6699
+    },
+    {
+      "month": "2023-05",
+      "animal_type": "고양이",
+      "count": 4496
+    },
+    {
+      "month": "2023-06",
+      "animal_type": "개",
+      "count": 6509
+    },
+    {
+      "month": "2023-06",
+      "animal_type": "고양이",
+      "count": 4382
+    },
+    {
+      "month": "2023-07",
+      "animal_type": "개",
+      "count": 7742
+    },
+    {
+      "month": "2023-07",
+      "animal_type": "고양이",
+      "count": 3711
+    },
+    {
+      "month": "2023-08",
+      "animal_type": "개",
+      "count": 7052
+    },
+    {
+      "month": "2023-08",
+      "animal_type": "고양이",
+      "count": 2866
+    },
+    {
+      "month": "2023-09",
+      "animal_type": "개",
+      "count": 6226
+    },
+    {
+      "month": "2023-09",
+      "animal_type": "고양이",
+      "count": 3183
+    },
+    {
+      "month": "2023-10",
+      "animal_type": "개",
+      "count": 6852
+    },
+    {
+      "month": "2023-10",
+      "animal_type": "고양이",
+      "count": 3322
+    },
+    {
+      "month": "2023-11",
+      "animal_type": "개",
+      "count": 6668
+    },
+    {
+      "month": "2023-11",
+      "animal_type": "고양이",
+      "count": 2204
+    },
+    {
+      "month": "2023-12",
+      "animal_type": "개",
+      "count": 6018
+    },
+    {
+      "month": "2023-12",
+      "animal_type": "고양이",
+      "count": 1079
+    },
+    {
+      "month": "2024-01",
+      "animal_type": "개",
+      "count": 7285
+    },
+    {
+      "month": "2024-01",
+      "animal_type": "고양이",
+      "count": 785
+    },
+    {
+      "month": "2024-02",
+      "animal_type": "개",
+      "count": 6695
+    },
+    {
+      "month": "2024-02",
+      "animal_type": "고양이",
+      "count": 609
+    },
+    {
+      "month": "2024-03",
+      "animal_type": "개",
+      "count": 7038
+    },
+    {
+      "month": "2024-03",
+      "animal_type": "고양이",
+      "count": 874
+    },
+    {
+      "month": "2024-04",
+      "animal_type": "개",
+      "count": 6814
+    },
+    {
+      "month": "2024-04",
+      "animal_type": "고양이",
+      "count": 2227
+    },
+    {
+      "month": "2024-05",
+      "animal_type": "개",
+      "count": 6460
+    },
+    {
+      "month": "2024-05",
+      "animal_type": "고양이",
+      "count": 4020
+    },
+    {
+      "month": "2024-06",
+      "animal_type": "개",
+      "count": 5566
+    },
+    {
+      "month": "2024-06",
+      "animal_type": "고양이",
+      "count": 3631
+    },
+    {
+      "month": "2024-07",
+      "animal_type": "개",
+      "count": 6870
+    },
+    {
+      "month": "2024-07",
+      "animal_type": "고양이",
+      "count": 3578
+    },
+    {
+      "month": "2024-08",
+      "animal_type": "개",
+      "count": 6271
+    },
+    {
+      "month": "2024-08",
+      "animal_type": "고양이",
+      "count": 2345
+    },
+    {
+      "month": "2024-09",
+      "animal_type": "개",
+      "count": 5834
+    },
+    {
+      "month": "2024-09",
+      "animal_type": "고양이",
+      "count": 2569
+    },
+    {
+      "month": "2024-10",
+      "animal_type": "개",
+      "count": 6395
+    },
+    {
+      "month": "2024-10",
+      "animal_type": "고양이",
+      "count": 3178
+    },
+    {
+      "month": "2024-11",
+      "animal_type": "개",
+      "count": 5879
+    },
+    {
+      "month": "2024-11",
+      "animal_type": "고양이",
+      "count": 1842
+    },
+    {
+      "month": "2024-12",
+      "animal_type": "개",
+      "count": 5836
+    },
+    {
+      "month": "2024-12",
+      "animal_type": "고양이",
+      "count": 1078
+    },
+    {
+      "month": "2025-01",
+      "animal_type": "개",
+      "count": 5207
+    },
+    {
+      "month": "2025-01",
+      "animal_type": "고양이",
+      "count": 690
+    },
+    {
+      "month": "2025-02",
+      "animal_type": "개",
+      "count": 5512
+    },
+    {
+      "month": "2025-02",
+      "animal_type": "고양이",
+      "count": 644
+    },
+    {
+      "month": "2025-03",
+      "animal_type": "개",
+      "count": 6313
+    },
+    {
+      "month": "2025-03",
+      "animal_type": "고양이",
+      "count": 928
+    },
+    {
+      "month": "2025-04",
+      "animal_type": "개",
+      "count": 6350
+    },
+    {
+      "month": "2025-04",
+      "animal_type": "고양이",
+      "count": 2000
+    },
+    {
+      "month": "2025-05",
+      "animal_type": "개",
+      "count": 5648
+    },
+    {
+      "month": "2025-05",
+      "animal_type": "고양이",
+      "count": 3892
+    },
+    {
+      "month": "2025-06",
+      "animal_type": "개",
+      "count": 5374
+    },
+    {
+      "month": "2025-06",
+      "animal_type": "고양이",
+      "count": 4040
+    },
+    {
+      "month": "2025-07",
+      "animal_type": "개",
+      "count": 5788
+    },
+    {
+      "month": "2025-07",
+      "animal_type": "고양이",
+      "count": 2961
+    },
+    {
+      "month": "2025-08",
+      "animal_type": "개",
+      "count": 5298
+    },
+    {
+      "month": "2025-08",
+      "animal_type": "고양이",
+      "count": 2439
+    },
+    {
+      "month": "2025-09",
+      "animal_type": "개",
+      "count": 6066
+    },
+    {
+      "month": "2025-09",
+      "animal_type": "고양이",
+      "count": 2910
+    }
+  ],
+  "splits": [
+    {
+      "split": "unused",
+      "count": 78424,
+      "agencies": 314
+    },
+    {
+      "split": "train",
+      "count": 76830,
+      "agencies": 233
+    },
+    {
+      "split": "validation",
+      "count": 36681,
+      "agencies": 217
+    },
+    {
+      "split": "calibration",
+      "count": 35924,
+      "agencies": 222
+    },
+    {
+      "split": "excluded",
+      "count": 35552,
+      "agencies": 60
+    },
+    {
+      "split": "test_seen",
+      "count": 16694,
+      "agencies": 200
+    },
+    {
+      "split": "test_heldout",
+      "count": 4810,
+      "agencies": 67
+    },
+    {
+      "split": "test_unseen_other",
+      "count": 555,
+      "agencies": 20
+    },
+    {
+      "split": "test_calibration_only",
+      "count": 307,
+      "agencies": 3
+    }
+  ],
+  "photos": {
+    "checked": true,
+    "used_for_nonimage_training": false,
+    "manifest_records": 24360,
+    "statuses": {
+      "downloaded": 24256,
+      "failed": 88,
+      "missing": 16
+    },
+    "unfinished_tail_bytes_ignored": 0,
+    "snapshot_sha256": "64341aaad01b684c023a0b85054c980b24a60ba4a7c23cc3557e7adfeb2b82bb",
+    "photos_per_animal": 1,
+    "execution_state": "running",
+    "coverage_by_split": [
+      {
+        "split": "calibration",
+        "total": 35924,
+        "downloaded": 3224,
+        "fraction": 0.08974501725865716
+      },
+      {
+        "split": "excluded",
+        "total": 35552,
+        "downloaded": 1,
+        "fraction": 2.8127812781278127e-05
+      },
+      {
+        "split": "test_calibration_only",
+        "total": 307,
+        "downloaded": 0,
+        "fraction": 0.0
+      },
+      {
+        "split": "test_heldout",
+        "total": 4810,
+        "downloaded": 601,
+        "fraction": 0.12494802494802495
+      },
+      {
+        "split": "test_seen",
+        "total": 16694,
+        "downloaded": 1600,
+        "fraction": 0.0958428177788427
+      },
+      {
+        "split": "test_unseen_other",
+        "total": 555,
+        "downloaded": 106,
+        "fraction": 0.19099099099099098
+      },
+      {
+        "split": "train",
+        "total": 76830,
+        "downloaded": 6557,
+        "fraction": 0.08534426656254067
+      },
+      {
+        "split": "unused",
+        "total": 78424,
+        "downloaded": 9174,
+        "fraction": 0.11697949607263083
+      },
+      {
+        "split": "validation",
+        "total": 36681,
+        "downloaded": 2993,
+        "fraction": 0.08159537635288024
+      }
+    ],
+    "coverage_by_intake_year": [
+      {
+        "intake_year": 2023,
+        "total": 110038,
+        "downloaded": 9515,
+        "fraction": 0.08647012850106327
+      },
+      {
+        "intake_year": 2024,
+        "total": 103679,
+        "downloaded": 8616,
+        "fraction": 0.08310265338207351
+      },
+      {
+        "intake_year": 2025,
+        "total": 72060,
+        "downloaded": 6125,
+        "fraction": 0.08499861226755481
+      }
+    ],
+    "downloaded_unique_content_hashes": 24132,
+    "exact_image_hashes_crossing_model_splits": 0,
+    "coverage_note": "Point-in-time manifest only. Missing manifest row means unprocessed, not absence of a photo.",
+    "input_time_note": "Download success/missingness is not certified as available at historical prediction time"
+  },
+  "examples": [
+    {
+      "rule": "미래 출생",
+      "before": "접수 2025년 · 출생 2026년 → 계산 나이 −1",
+      "after": "age_years = 결측 · age_invalid_future = True",
+      "note": "규칙 설명용 합성 예시. 실제 행이 아님."
+    },
+    {
+      "rule": "복수 체중",
+      "before": "weight = '2~3(Kg)'",
+      "after": "weight_kg = 결측 · weight_ambiguous = True",
+      "note": "2kg 또는 평균 2.5kg으로 임의 변환하지 않음. 합성 예시."
+    },
+    {
+      "rule": "표준 체중",
+      "before": "weight = ' 5.0 (Kg) '",
+      "after": "weight_kg = 5.0",
+      "note": "단위를 제거하고 숫자로 변환. 합성 예시."
+    },
+    {
+      "rule": "동일 날짜",
+      "before": "접수일 = 최종 수정일",
+      "after": "duration_days = 0.5 · same_day_proxy = True",
+      "note": "일 단위 계산 관례. 실제 소요시간이 아님. 합성 예시."
+    },
+    {
+      "rule": "일괄 수정",
+      "before": "동일 수정일에 기록이 집중",
+      "after": "원본 행 보존 · primary_eligible = False",
+      "note": "시간 분석 적격성만 분리. 합성 예시."
+    },
+    {
+      "rule": "설명문 가림",
+      "before": "온순함 [예시 연락정보] 입양 완료",
+      "after": "[연락정보 가림] · text_outcome_flag = True",
+      "note": "합성 설명문. 실제 문장·연락처는 공개하지 않음."
+    }
+  ],
+  "code": [
+    {
+      "title": "정제 전 수치 재구성",
+      "source": "def raw_numeric(d):\n    \"\"\"Parsed-before-quality-screen values; ambiguous strings stay missing.\"\"\"\n    birth = pd.to_numeric(d.raw_age.astype('string').str.extract(r'(?<!\\d)((?:19|20)\\d{2})(?!\\d)', expand=False), errors='coerce')\n    weight = d.raw_weight.astype('string').str.extract(\n        r'^\\s*([-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))\\s*(?:\\(\\s*[kK][gG]\\s*\\)|[kK][gG])?\\s*$', expand=False)\n    return pd.DataFrame(dict(age_years=pd.to_datetime(d.intake_time).dt.year-birth,\n        weight_kg=pd.to_numeric(weight, errors='coerce'), duration_days=pd.to_numeric(d.raw_duration_days, errors='coerce')))\n"
+    },
+    {
+      "title": "Wilson 95% 구간",
+      "source": "def wilson_interval(successes, n, z=1.959963984540054):\n    \"\"\"Descriptive 95% binomial interval; shelter clusters are not adjusted.\"\"\"\n    if n <= 0 or successes < 0 or successes > n: raise ValueError('Invalid binomial counts')\n    p = successes / n\n    scale = 1 + z*z / n\n    centre = (p + z*z / (2*n)) / scale\n    half = z * np.sqrt(p*(1-p)/n + z*z/(4*n*n)) / scale\n    return max(0., centre-half), min(1., centre+half)\n"
+    },
+    {
+      "title": "범주형 관련도: 보정 Cramér’s V",
+      "source": "def cramers_v(table):\n    \"\"\"Bias-corrected categorical association, not predictive importance.\"\"\"\n    values = np.asarray(table, dtype=float)\n    values = values[values.sum(1) > 0][:, values.sum(0) > 0]\n    n = values.sum()\n    r, k = values.shape\n    if n <= 1 or min(r, k) < 2: return 0.\n    phi2 = chi2_contingency(values, correction=False)[0] / n\n    corrected = max(0., phi2 - ((k-1)*(r-1))/(n-1))\n    denominator = min(k - (k-1)**2/(n-1) - 1, r - (r-1)**2/(n-1) - 1)\n    return float(np.sqrt(corrected/denominator)) if denominator > 0 else 0.\n"
+    },
+    {
+      "title": "정적 집단 비교와 관련도",
+      "source": "def associations(d):\n    \"\"\"Final-state prevalence over all frozen rows; not time-to-event risk.\"\"\"\n    rates, ranking = [], []\n    for field, values in grouped_features(d).items():\n        counts = values.value_counts()\n        values = values.where(values.map(counts).ge(MIN_GROUP), '기타(소수 범주 통합)')\n        grouped = d.assign(group=values).groupby('group').adopted.agg(['size','sum'])\n        for value, row in grouped.iterrows():\n            n, successes = int(row['size']), int(row['sum'])\n            if n < MIN_GROUP: continue\n            lo, hi = wilson_interval(successes,n)\n            rates.append(dict(feature=field,label=LABELS[field],value=str(value),n=n,adopted=successes,rate=successes/n,ci_low=lo,ci_high=hi))\n        ranking.append(dict(feature=field,label=LABELS[field],effect_size=cramers_v(pd.crosstab(values,d.adopted)),\n            method='bias-corrected Cramér’s V',n=len(d),caveat='최종 상태와의 단변량 관련도. 예측 중요도·인과 효과가 아니며 교란과 기록시점 누수 미조정.'))\n    return rates, sorted(ranking,key=lambda x:-x['effect_size'])\n"
+    },
+    {
+      "title": "원문 → 정제: 설명문 가림",
+      "source": "def sanitize_text(value: str) -> tuple[str, bool]:\n    \"\"\"Rule-based private analysis copy, not certification of anonymization.\"\"\"\n    text = unicodedata.normalize(\"NFKC\", str(value or \"\"))\n    original = text\n    for pattern, replacement in [(URL, \" [URL] \"), (EMAIL, \" [EMAIL] \"),\n                                 (PHONE, \" [PHONE] \"), (LONG_ID, \" [ID] \"),\n                                 (PERSON_LABEL, \" [CONTACT] \"), (ADDRESS, \" [ADDRESS] \")]:\n        text = pattern.sub(replacement, text)\n    redacted = text != original\n    return re.sub(r\"\\s+\", \" \", text).strip(), redacted"
+    },
+    {
+      "title": "원문 → 정제: 체중 형식과 범위",
+      "source": "def weight_values(series: pd.Series) -> pd.DataFrame:\n    strings = series.fillna(\"\").astype(str).str.strip()\n    token_count = strings.str.findall(WEIGHT_NUMBER).str.len()\n    extracted = strings.str.extract(WEIGHT_FORMAT, expand=False)\n    numeric = pd.to_numeric(extracted, errors=\"coerce\")\n    return pd.DataFrame({\n        \"weight_kg\": numeric.where(numeric.between(.05, 80)),\n        \"weight_ambiguous\": token_count.gt(1),\n        \"weight_format_invalid\": extracted.isna() & token_count.le(1),\n        \"weight_out_of_range\": numeric.notna() & ~numeric.between(.05, 80),\n    }, index=series.index)"
+    },
+    {
+      "title": "원문 → 정제: 에피소드·품질 플래그",
+      "source": "def build_episodes(source: pd.DataFrame, collected: str, observed_at: str,\n                   *, bulk_factor: float = 5.) -> tuple[pd.DataFrame, dict]:\n    missing = REQUIRED - set(source.columns)\n    if missing:\n        raise ValueError(\"Missing required fields: \" + \", \".join(sorted(missing)))\n    d = source.fillna(\"\").astype(\"string\").reset_index(drop=True)\n    ids = d.desertionNo.str.strip()\n    if ids.eq(\"\").any() or ids.duplicated().any():\n        raise ValueError(\"Episode IDs must be nonempty and unique; resolve source conflicts first\")\n    stop = pd.Timestamp(collected).normalize()\n    if pd.isna(stop):\n        raise ValueError(\"Invalid collection day\")\n    intake = pd.to_datetime(d.happenDt, format=\"%Y%m%d\", errors=\"coerce\")\n    update = pd.to_datetime(d.updTm, format=\"mixed\", errors=\"coerce\").dt.normalize()\n    counts = update.value_counts()\n    threshold = float(counts.median() * bulk_factor) if len(counts) else float(\"inf\")\n    bulk_dates = counts[counts > threshold].index\n    bulk = update.isin(bulk_dates)\n    state = d.processState.str.strip()\n    active = state.isin(ACTIVE)\n    known = active | state.isin(TERMINAL)\n    outcome = state.map(TERMINAL).where(~active, \"보호중\").fillna(\"unknown\")\n    end = update.where(~active, stop).where(known)\n    raw_days = (end - intake).dt.days.astype(float)\n    invalid_time = intake.isna() | end.isna() | raw_days.lt(0) | end.gt(stop) | intake.gt(stop)\n    # Same-day records have day resolution; 0.5 is an explicit likelihood convention.\n    duration = raw_days.mask(raw_days.eq(0), .5).where(~invalid_time)\n    birth = pd.to_numeric(d.age.str.extract(r\"(?<!\\d)((?:19|20)\\d{2})(?!\\d)\", expand=False), errors=\"coerce\")\n    raw_age = intake.dt.year - birth\n    future_age = raw_age.lt(0)\n    age_invalid = raw_age.lt(0) | raw_age.gt(40)\n    raw_under60 = d.age.str.contains(\"60일미만\", regex=False).astype(float)\n    w = weight_values(d.weight)\n    region = d.orgNm.str.strip().str.split().str[0].fillna(\"\")\n    code = d.get(\"careRegNo\", pd.Series(\"\", index=d.index, dtype=\"string\")).str.strip()\n    valid_code = code.str.fullmatch(r\"\\d+\", na=False)\n    fallback = [\"name:\" + hashlib.sha256((str(r) + \"|\" + str(n)).encode()).hexdigest()[:20]\n                for r, n in zip(region, d.careNm)]\n    care_id = pd.Series(np.where(valid_code, \"code:\" + code, fallback), index=d.index, dtype=\"string\")\n    clean = d.get(\"specialMark\", pd.Series(\"\", index=d.index, dtype=\"string\")).map(sanitize_text)\n    clean_text = clean.map(lambda x: x[0])\n    text_outcome = clean_text.str.contains(OUTCOME_PATTERN, regex=True)\n    reasons = pd.Series(\"\", index=d.index, dtype=\"string\")\n    flags = {\"unsupported_species\": ~d.upKindNm.isin([\"개\", \"고양이\"]),\n             \"unknown_state\": ~known, \"invalid_time\": invalid_time,\n             \"bulk_update_time\": bulk}\n    for label, mask in flags.items():\n        reasons = reasons + np.where(mask, label + \";\", \"\")\n    reasons = reasons.str.rstrip(\";\")\n    label_source = pd.Series(np.where(active, \"administrative_censor\", \"update_time_proxy\"), index=d.index)\n    label_source = label_source.where(known & ~invalid_time, \"unknown\")\n    out = pd.DataFrame({\n        \"animal_id\": ids, \"intake_time\": intake, \"end_time\": end,\n        \"outcome_type\": outcome, \"animal_type\": d.upKindNm, \"breed\": d.kindNm.str.strip(),\n        \"color\": d.colorCd.str.strip(), \"sex\": d.sexCd.str.strip(), \"neuter\": d.neuterYn.str.strip(),\n        \"age_years\": raw_age.where(~age_invalid), \"under_60d\": raw_under60.where(~age_invalid),\n        \"weight_kg\": w.weight_kg, \"sido\": region, \"care_name\": d.careNm.str.strip(),\n        \"special_mark\": clean_text, \"duration_days\": duration,\n        \"adopted\": outcome.eq(\"입양\").astype(float).where(known),\n        \"care_id\": care_id, \"care_code_fallback\": ~valid_code,\n        \"primary_eligible\": reasons.eq(\"\"), \"exclusion_reason\": reasons,\n        \"label_source\": label_source, \"observed_at\": observed_at,\n        \"physical_event_date_verified\": False, \"first_event_verified\": False,\n        \"intake_feature_version_verified\": False,\n        \"raw_age\": d.age, \"raw_weight\": d.weight, \"raw_update_time\": d.updTm,\n        \"raw_process_state\": state, \"raw_duration_days\": raw_days,\n        \"raw_under_60d\": raw_under60, \"birth_year_missing\": birth.isna(),\n        \"age_invalid_future\": future_age, \"age_out_of_range\": raw_age.gt(40),\n        \"weight_ambiguous\": w.weight_ambiguous,\n        \"weight_format_invalid\": w.weight_format_invalid,\n        \"weight_out_of_range\": w.weight_out_of_range,\n        \"bulk_update\": bulk, \"same_day_proxy\": raw_days.eq(0),\n        \"special_mark_clean\": clean_text, \"text_available\": clean_text.ne(\"\"),\n        \"text_outcome_flag\": text_outcome,\n        \"text_privacy_redacted\": clean.map(lambda x: x[1]),\n        \"text_privacy_review_required\": clean_text.ne(\"\"),\n        \"text_initial_prediction_eligible\": False,\n    })\n    out = out.sort_values([\"intake_time\", \"animal_id\"], kind=\"stable\").reset_index(drop=True)\n    metadata = {\"bulk_factor\": bulk_factor, \"bulk_day_threshold\": threshold,\n                \"bulk_days\": {str(day.date()): int(counts.loc[day]) for day in bulk_dates},\n                \"bulk_rule_scope\": \"Retrospective quality screen on full frozen snapshot, not learned input\",\n                \"collection_day_kst\": str(stop.date()), \"observed_at\": observed_at}\n    return out, metadata"
+    },
+    {
+      "title": "정제 → 학습·검증·시험 분할",
+      "source": "def make_splits(episodes: pd.DataFrame) -> tuple[pd.DataFrame, dict]:\n    d = episodes\n    date = pd.to_datetime(d.intake_time)\n    eligible = d.primary_eligible.astype(bool)\n    held = d.care_id.map(held_agency)\n    split = pd.Series(\"unused\", index=d.index, dtype=\"string\")\n    windows = {\"train\": (\"2023-01-01\", \"2024-01-01\"),\n               \"validation\": (\"2024-01-01\", \"2024-07-01\"),\n               \"calibration\": (\"2024-07-01\", \"2025-01-01\")}\n    for name, (begin, end) in windows.items():\n        split.loc[eligible & ~held & date.ge(begin) & date.lt(end)] = name\n    fit_ids = set(d.loc[split.isin([\"train\", \"validation\"]), \"care_id\"])\n    cal_ids = set(d.loc[split.eq(\"calibration\"), \"care_id\"])\n    test = eligible & date.ge(\"2025-07-01\") & date.lt(\"2025-10-01\")\n    split.loc[test & held] = \"test_heldout\"\n    split.loc[test & ~held & d.care_id.isin(fit_ids)] = \"test_seen\"\n    split.loc[test & ~held & ~d.care_id.isin(fit_ids) & d.care_id.isin(cal_ids)] = \"test_calibration_only\"\n    split.loc[test & ~held & ~d.care_id.isin(fit_ids | cal_ids)] = \"test_unseen_other\"\n    split.loc[~eligible] = \"excluded\"\n    manifest = d[[\"animal_id\", \"care_id\", \"primary_eligible\", \"exclusion_reason\"]].copy()\n    manifest[\"split\"] = split\n    manifest[\"heldout_agency_assignment\"] = held\n    # These checks enforce actual training exposure, not only hash assignment.\n    if not set(d.loc[split.eq(\"test_seen\"), \"care_id\"]) <= fit_ids:\n        raise AssertionError(\"Seen test contains agencies absent from final fit\")\n    if set(d.loc[split.isin([\"test_heldout\", \"test_unseen_other\"]), \"care_id\"]) & (fit_ids | cal_ids):\n        raise AssertionError(\"Unseen test overlaps development agencies\")\n    audit = {\"policy\": \"lifecycle-v1 code hash modulo 5; same code never crosses heldout assignment\",\n             \"agency_identity_caveat\": \"Current registry code; historical code continuity unverified\",\n             \"test_reuse_caveat\": \"Historical cohorts previously examined; not fresh prospective validation\",\n             \"counts\": {str(k): int(v) for k, v in split.value_counts().items()},\n             \"agencies\": {str(k): int(v) for k, v in manifest.groupby(\"split\").care_id.nunique().items()},\n             \"seen_absent_from_final_fit\": 0, \"unseen_overlapping_development\": 0,\n             \"windows\": windows, \"test_window\": [\"2025-07-01\", \"2025-10-01\"],\n             \"cutoffs\": {**CUTOFFS, \"test\": str(pd.Timestamp(d.observed_at.iloc[0]).tz_convert(\"Asia/Seoul\").date())}}\n    return manifest, audit"
+    },
+    {
+      "title": "공개 집계 파일 생성",
+      "source": "def export(master=DEFAULT_MASTER,audit_path=DEFAULT_AUDIT,fields_path=DEFAULT_FIELDS,output=DEFAULT_OUTPUT):\n    master,audit_path,fields_path,output=map(Path,(master,audit_path,fields_path,output))\n    audit=json.loads(audit_path.read_text())\n    if sha256(master)!=audit['files']['episodes.csv.gz']['sha256']: raise ValueError('Master hash does not match frozen audit')\n    d=pd.read_csv(master,usecols=SELECT,dtype={'animal_id':'string'},low_memory=False)\n    report=build_report(d,audit,pd.read_csv(fields_path))\n    duplicate_path=ROOT/Path(audit['source'].get('csv','missing')).parent/'duplicate_audit.json'\n    if duplicate_path.exists():\n        duplicate_audit=json.loads(duplicate_path.read_text())\n        report['meta']['collection_duplicates']={key:duplicate_audit.get(key) for key in\n            ['api_total','raw_rows_observed','unique_ids','duplicate_ids_count','duplicate_rows','duplicate_rows_removed','conflicts_found']}\n        report['meta']['collection_duplicates_note']='전체 축종 API 원본의 중복 감사. 개·고양이 분석 모집단과 분모가 다릅니다.'\n    cleaning_path=ROOT/'research/lifecycle_data.py'\n    if cleaning_path.exists():\n        cleaning_source=cleaning_path.read_text(encoding='utf-8')\n        titles={'weight_values':'원문 → 정제: 체중 형식과 범위',\n                'sanitize_text':'원문 → 정제: 설명문 가림',\n                'build_episodes':'원문 → 정제: 에피소드·품질 플래그',\n                'make_splits':'정제 → 학습·검증·시험 분할'}\n        for node in ast.parse(cleaning_source).body:\n            if isinstance(node,ast.FunctionDef) and node.name in titles:\n                report['code'].append(dict(title=titles[node.name],source=ast.get_source_segment(cleaning_source,node)))\n        report['meta']['cleaning_source_sha256']=sha256(cleaning_path)\n    report['meta']['raw_reproduce']=(\n        'python -m research.lifecycle_data '\n        '--notices data/private_snapshots/notices-2026-12-20/notices.csv '\n        '--summary data/private_snapshots/notices-2026-12-20/summary.json '\n        '--prior data/private_snapshots/report-2026-12-20/animals.csv '\n        '--photos data/private_snapshots/report-2026-12-20 '\n        '--output data/private_snapshots/lifecycle-notebook-rebuild '\n        '--results results/lifecycle-notebook-rebuild')\n    report['meta']['reproduce_note']='원본은 비공개 로컬 파일이 필요합니다. 재정제는 새 디렉터리에 실행합니다. 사진 감사는 실행 당시 manifest 기준이므로 고정본과 달라질 수 있습니다.'\n    report['code'].append(dict(title='공개 집계 파일 생성',source=inspect.getsource(export)))\n    report['meta'].update(audit_sha256=sha256(audit_path),exporter_sha256=sha256(Path(__file__)),reproduce='python -m research.notebook_export')\n    output.parent.mkdir(parents=True,exist_ok=True)\n    output.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\\n',encoding='utf-8')\n    return report\n"
+    }
+  ],
+  "limitations": [
+    "최종 수정일은 실제 입양일·최초 종료일이 검증된 시각이 아닙니다.",
+    "정형 값·설명문·사진의 입소 당시 버전 미확인으로 시간순 분할만으로 누수가 해결되지 않습니다.",
+    "일괄 수정 제외는 특정 지역에 집중됩니다. 적격 집합을 전국 대표 표본으로 해석하지 않습니다.",
+    "피처 순위는 단변량 관련도이며 예측 중요도·인과 효과가 아닙니다.",
+    "사진 통계는 2026-12-20 19:39 고정 manifest 기준. 미처리는 사진 부재와 다릅니다.",
+    "기존에 살펴본 과거 기간을 재사용하므로 독립 전향 검증이 아닙니다.",
+    "2025년은 9월까지만 포함됩니다. 연간 총량을 직접 비교하지 않습니다."
+  ]
+}
