@@ -8,6 +8,9 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from web.notebook_design import inject_design, render_hero, render_summary, render_sidebar, section_heading, polish_chart
+from web.notebook_models import render_model_sections, append_model_notebook_cells
+
 REPORT_PATH = Path(__file__).parent / 'data' / 'science_notebook.json'
 REPO = 'https://github.com/CircusHan/HomelessAnimalAdoption'
 PUBLIC_URL = 'https://homeless.streamlit.app/?page=notebook'
@@ -43,13 +46,20 @@ SECTIONS = [
     ('source', '01', '데이터와 분석 질문'), ('explore', '02', '원본과 분포 탐색'),
     ('quality', '03', '문제점 진단'), ('cleaning', '04', '정제 과정'),
     ('comparison', '05', '정제 전후 비교'), ('relationships', '06', '통계와 피처 관계'),
-    ('features', '07', '중요 피처 탐색'), ('validation', '08', '분할·사진·해석의 한계'),
-    ('reproduce', '09', '코드와 재현'),
+    ('features', '07', '피처 연관도 탐색'),
+    ('training', '08', '모델 학습 과정'), ('model-comparison', '09', '같은 조건에서 모델 성능 비교'),
+    ('predictive-features', '10', '실제 예측에 중요한 피처'),
+    ('validation', '11', '분할·사진·해석의 한계'), ('reproduce', '12', '코드와 재현'),
 ]
 
 
 def load_report() -> dict:
-    return json.loads(REPORT_PATH.read_text(encoding='utf-8'))
+    report = json.loads(REPORT_PATH.read_text(encoding='utf-8'))
+    models = json.loads(REPORT_PATH.with_name('science_models.json').read_text(encoding='utf-8'))
+    if models['meta']['data_sha256'] != report['meta']['master_sha256']:
+        raise ValueError('EDA and model artifacts use different source snapshots')
+    report['models'] = models
+    return report
 
 
 def build_notebook(report: dict) -> bytes:
@@ -92,17 +102,18 @@ def build_notebook(report: dict) -> bytes:
              '보호기관 군집·관측기간 차이·교란·다중비교를 보정하지 않았습니다.')
     code("display(pd.DataFrame(report['associations']))\n"
          "display(pd.DataFrame(report['correlations']))")
-    markdown('## 5. 중요 피처 탐색\nCramér V는 단변량 연관 강도입니다. 모델의 예측 중요도나 인과효과가 아닙니다. '
-             '검증된 입소 시점 특징을 확보한 뒤 시간·기관을 분리한 검증에서 피처 기여를 평가해야 합니다.')
+    markdown('## 5. 피처 연관도 탐색\nCramér V는 단변량 연관 강도입니다. 모델의 예측 중요도나 인과효과가 아닙니다. '
+             '아래 모델 실험은 예측 중요도를 별도로 제공합니다. 입소 시점 피처의 유효성 검증은 남은 과제입니다.')
     code("ranking = pd.DataFrame(report['feature_ranking']).sort_values('effect_size', ascending=False)\n"
          "display(ranking)\n"
          "if not ranking.empty:\n"
          "    ranking.set_index('feature')['effect_size'].sort_values().plot.barh(title='Cramer V association')\n    plt.show()")
-    markdown('## 6. 검증 분할과 한계')
+    append_model_notebook_cells(report['models'], markdown, code)
+    markdown('## 7. 검증 분할과 한계')
     code("display(pd.DataFrame(report['splits']))\n"
          "display(pd.json_normalize(report['photos']))\n"
          "for limitation in report['limitations']:\n    print('-', limitation)")
-    markdown('## 7. 원자료 처리 코드\n다음은 집계 생성기의 실제 처리 코드입니다. '
+    markdown('## 8. 원자료 처리 코드\n다음은 집계 생성기의 실제 처리 코드입니다. '
              '이 공개 노트북에서 원자료를 대신 생성하거나 가공하지 않습니다. 전체 코드는 저장소를 참고하세요.')
     for item in report.get('code', []):
         markdown(f"### {item['title']}\n```python\n{item['source']}\n```")
@@ -123,14 +134,22 @@ def _table(rows, **kwargs):
             frame[col] = frame[col].map(lambda x: FIELDS.get(x, x))
     if 'cohort' in frame:
         frame['cohort'] = frame['cohort'].map(lambda x: COHORTS.get(x, x))
-    st.dataframe(frame.rename(columns=COLS), hide_index=True, width='stretch', **kwargs)
+    formats = {}
+    for col in frame.select_dtypes(include='number').columns:
+        format_string = ('percent' if col in {'rate', 'ci_low', 'ci_high', 'excluded_fraction', 'missing_fraction'}
+                         else '%.4f' if col in {'effect_size', 'r'}
+                         else '%.2f' if col in {'mean', 'std', 'min', 'max', 'p25', 'median', 'p75'}
+                         else 'localized')
+        formats[COLS.get(col, col)] = st.column_config.NumberColumn(format=format_string)
+    st.dataframe(frame.rename(columns=COLS), hide_index=True, width='stretch', column_config=formats, **kwargs)
 
 
 def _section(anchor, number, title, subtitle):
-    st.divider()
-    st.caption(f'NOTEBOOK / {number}')
-    st.header(title, anchor=anchor)
-    st.write(subtitle)
+    section_heading(anchor, number, title, subtitle)
+
+
+def _chart(chart, **kwargs):
+    st.altair_chart(polish_chart(chart), theme=None, **kwargs)
 
 
 def _bar(frame, category, value='count', horizontal=False):
@@ -149,18 +168,11 @@ def _bar(frame, category, value='count', horizontal=False):
         **enc, tooltip=[alt.Tooltip(category, title=labels.get(category, category)),
                         alt.Tooltip(value, title=labels.get(value, value), format=',.3f' if value != 'count' else ',.0f')],
     ).properties(height=300)
-    st.altair_chart(chart, width='stretch')
+    _chart(chart, width='stretch')
 
 
 def render_notebook():
-    st.html('''<style>
-    [data-testid="stMainBlockContainer"]{max-width:1200px;padding-top:2.4rem;padding-bottom:5rem}
-    h1{letter-spacing:-.06em!important;line-height:1.2!important;word-break:keep-all!important}
-    @media(max-width:640px){h1{font-size:2rem!important}}
-    h2{letter-spacing:-.035em!important} [data-testid="stMetric"]{background:#eaf0e7;padding:20px;border-radius:12px}
-    [data-testid="stCaptionContainer"]{letter-spacing:.03em}
-    [data-testid="stSidebar"]{border-right:1px solid #e0e7db}
-    </style>''')
+    inject_design()
     try:
         report = load_report()
     except (OSError, ValueError):
@@ -168,38 +180,10 @@ def render_notebook():
         st.link_button('곁으로 돌아가기', '?')
         return
     meta = report['meta']
-    with st.sidebar:
-        st.markdown('### 곁 · 분석 노트북')
-        st.caption('한 데이터가 분석 결과가 되기까지')
-        for anchor, number, title in SECTIONS:
-            st.markdown(f'[{number}　{title}](#{anchor})')
-        st.divider()
-        st.link_button('← 곁 홈페이지', '?')
-        st.caption('2026-12-20 수집 고정본 · 공개 집계')
-        st.download_button('Jupyter 노트북 받기', build_notebook(report),
-                           'gyeot_data_science.ipynb', 'application/x-ipynb+json', key='sidebar_notebook')
-
-    st.caption('GYEOT RESEARCH　/　DATA SCIENCE NOTEBOOK')
-    st.title('데이터를 이해하는 모든 과정')
-    st.markdown('**원본을 살펴보고, 문제를 찾고, 정제하고, 중요한 피처를 탐색합니다.**  \n'
-                '2026년 12월 20일 다시 수집한 국내 유기동물 자료를 실제 집계한 분석 노트북입니다.')
-    a, b, c, d = st.columns(4)
+    render_sidebar(SECTIONS, build_notebook(report))
     total, eligible, excluded = meta['source_rows'], meta['eligible_rows'], meta['excluded_rows']
-    a.metric('전체 원자료', f'{total:,}건')
-    b.metric('시간 분석 적격', f'{eligible:,}건')
-    c.metric('시간 분석 제외', f'{excluded:,}건')
-    d.metric('원자료 보존', f"{meta['clean_rows'] / total:.0%}" if total else '—')
-    st.caption('원자료 전체를 정제 마스터에 보존합니다. 시간 분석에서 제외한 기록도 정적 상태·지역 편중 분석에는 남깁니다.')
-    st.info('이 자료는 과거 기록의 최종 상태와 수정일을 관측한 고정본입니다. '
-            '‘입양 상태 비율’은 미래 입양 확률이 아니고, ‘기간’은 실제 입양일이 검증된 소요시간이 아닙니다.')
-    flags = {row['flag']: row['count'] for row in report['quality']}
-    strongest = max(report['feature_ranking'], key=lambda row: row['effect_size'])
-    with st.container(border=True):
-        st.markdown('**이번 데이터에서 확인한 핵심**')
-        st.write(f"미래 출생 연도 {flags.get('age_invalid_future', 0):,}건과 복수 숫자 체중 {flags.get('weight_ambiguous', 0):,}건을 발견했습니다. "
-                 f"전체의 {excluded / total:.1%}는 시간 분석에서 제외했지만 원본 행은 보존했습니다.")
-        st.write(f"최종 입양 상태와의 단변량 연관은 {strongest['label']}에서 가장 컸습니다 "
-                 f"(보정 Cramér V = {strongest['effect_size']:.3f}). 피처 간 교란을 보정한 예측 중요도는 아닙니다.")
+    render_hero(report)
+    render_summary(report)
 
     _section(*SECTIONS[0], '무엇을 받았고, 무엇을 알 수 있을까요?')
     left, right = st.columns([1.15, 1])
@@ -208,7 +192,8 @@ def render_notebook():
                     '- 어떤 동물이 언제, 어느 지역에서 기록되었나요?\n'
                     '- 결측·이상값·일괄 수정은 얼마나 있나요?\n'
                     '- 정제 규칙을 적용하면 값과 분석 대상이 어떻게 달라지나요?\n'
-                    '- 최종 입양 상태와 관련이 큰 피처는 무엇인가요?')
+                    '- 최종 입양 상태와 관련이 큰 피처는 무엇인가요?\n'
+                    '- 모델별 예측 성능과 실제 예측에 기여한 피처는 무엇인가요?')
     with right:
         st.markdown('**데이터 이력**')
         st.write(f"접수 기간: {meta['intake_start']} ~ {meta['intake_end']}")
@@ -226,7 +211,7 @@ def render_notebook():
     monthly = pd.DataFrame(report.get('monthly', []))
     if not monthly.empty:
         st.subheader('월별 접수 기록')
-        st.altair_chart(alt.Chart(monthly).mark_line(point=True).encode(
+        _chart(alt.Chart(monthly).mark_line(point=True).encode(
             x=alt.X('month:N', title='접수 월', sort=None), y=alt.Y('count:Q', title='건수'),
             color=alt.Color('animal_type:N', title='축종', scale=alt.Scale(range=[GREEN, GOLD])),
             tooltip=['month:N', 'animal_type:N', 'count:Q'],
@@ -283,7 +268,7 @@ def render_notebook():
             color=alt.Color('시점:N', scale=alt.Scale(domain=['정제 전', '정제 후'], range=[GOLD, GREEN])),
             tooltip=['label:N', '시점:N', '결측 건수:Q'],
         ).properties(height=290)
-        st.altair_chart(chart, width='stretch')
+        _chart(chart, width='stretch')
         _table(missing)
     st.caption('결측 비교는 같은 전체 마스터 행이 분모입니다. 원자료의 빈칸과 정제 후 해석 불가능한 결측을 비교합니다. '
                '오류를 결측으로 바꾸면 결측률은 높아져도 해석의 정확성은 개선됩니다.')
@@ -307,7 +292,7 @@ def render_notebook():
             tooltip=[alt.Tooltip('value:N', title='범주'), alt.Tooltip('n:Q', title='전체 건수', format=','),
                      alt.Tooltip('adopted:Q', title='입양 상태 건수', format=','), alt.Tooltip('rate:Q', title='비율', format='.1%'),
                      alt.Tooltip('ci_low:Q', title='95% 하한', format='.1%'), alt.Tooltip('ci_high:Q', title='95% 상한', format='.1%')])
-        st.altair_chart((whisker + points).properties(height=max(220, min(680, len(groups) * 30))), width='stretch')
+        _chart((whisker + points).properties(height=max(220, min(680, len(groups) * 30))), width='stretch')
     _table(groups)
     st.caption('전체 정제 마스터의 최종 입양 상태 / 해당 그룹 전체 기록. 보호중·경쟁 종료 상태도 분모에 포함합니다. '
                '선은 95% Wilson 구간이며 기관 군집·관측기간·교란변수·다중비교를 보정하지 않았습니다. 지역·피처 간 차이는 인과효과가 아닙니다.')
@@ -324,7 +309,7 @@ def render_notebook():
             color=alt.Color('r:Q', title='Spearman ρ', scale=alt.Scale(domain=[-1, 1], scheme='redblue')),
             tooltip=['feature_x:N', 'feature_y:N', alt.Tooltip('r:Q', format='.3f'), 'n:Q'],
         ).properties(height=280)
-        st.altair_chart(chart, width='stretch')
+        _chart(chart, width='stretch')
         with st.expander('상관계수와 유효 관측 수'):
             _table(correlations)
 
@@ -332,13 +317,14 @@ def render_notebook():
     ranking = pd.DataFrame(report['feature_ranking']).sort_values('effect_size', ascending=False)
     _bar(ranking, 'label', 'effect_size', horizontal=True)
     _table(ranking)
-    st.warning('여기서 ‘중요’는 Cramér V로 측정한 단변량 연관 강도입니다. 모델의 예측 중요도·인과효과·입양 촉진 효과가 아닙니다. '
+    st.warning('Cramér V는 단변량 연관 강도입니다. 모델의 예측 중요도·인과효과·입양 촉진 효과가 아닙니다. '
                '중성화·연령·체중도 입소 당시 정보인지 검증되지 않았고, 다른 피처나 지역 차이의 영향을 받을 수 있습니다.')
-    st.markdown('**다음 검증 단계**: 입소 시점에 이용 가능했던 피처를 확정하고, '
-                '학습 집합에서만 전처리를 적합한 뒤, 시간·보호기관을 분리한 평가에서 permutation importance와 '
-                '피처 제거 실험을 함께 확인합니다. 설명문·사진은 결과 이후 수정 여부부터 확인해야 합니다.')
+    st.markdown('아래에서는 같은 고정본의 정형 피처로 모델을 학습하고, 시험 집합의 순열 중요도를 확인합니다. '
+                '입소 시점 정보의 확정과 피처 제거 실험은 후속 검증 과제로 남습니다.')
 
-    _section(*SECTIONS[7], '분석의 신뢰도를 좌우하는 시점·기관·누락 조건도 결과와 함께 공개합니다.')
+    render_model_sections(report['models'], _section)
+
+    _section(*SECTIONS[10], '분석의 신뢰도를 좌우하는 시점·기관·누락 조건도 결과와 함께 공개합니다.')
     _table(report['splits'])
     st.caption('시간 구간과 기관 그룹을 분리한 고정 분할입니다. 이미 살펴본 과거 기간의 재사용이며 독립 전향 검증은 아닙니다.')
     with st.expander('사진 확보 상태 · 고정본 기준'):
@@ -352,9 +338,9 @@ def render_notebook():
         st.json(report['photos'])
     st.markdown('**해석할 때 남는 한계**')
     for limitation in report['limitations']:
-        st.markdown(f'- {limitation}')
+        st.markdown('- ' + limitation.replace('피처 순위는 단변량', '7장의 Cramér V 순위는 단변량'))
 
-    _section(*SECTIONS[8], '표만 보는 데서 끝나지 않도록, 계산 코드와 같은 고정본을 함께 제공합니다.')
+    _section(*SECTIONS[11], '표만 보는 데서 끝나지 않도록, 계산 코드와 같은 고정본을 함께 제공합니다.')
     if meta.get('raw_reproduce'):
         with st.expander('로컬 원자료부터 정제·집계 다시 실행하기'):
             st.code(meta['raw_reproduce'], language='bash')
@@ -366,7 +352,9 @@ def render_notebook():
     col2.download_button('공개 집계 (.json)', json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False),
                          'gyeot_science_aggregates.json', 'application/json')
     col3.link_button('전체 분석 소스 ↗', f'{REPO}/blob/main/research/notebook_export.py')
-    st.caption('Jupyter 파일은 공개 집계를 내장해 원자료 없이 표·그래프를 재현합니다. 원자료부터 정제를 다시 실행하려면 저장소의 분석 코드와 로컬 비공개 수집본이 필요합니다.')
+    st.markdown(f'[모델 학습·평가·중요도 소스]({REPO}/blob/main/research/notebook_model_export.py) · '
+                f'[학습 환경]({REPO}/blob/main/requirements-notebook-models.txt)')
+    st.caption('Jupyter 파일은 공개 집계를 내장해 원자료 없이 표·그래프를 재현합니다. 원자료부터 정제·모델 학습을 다시 실행하려면 저장소의 분석 코드와 로컬 비공개 수집본이 필요합니다.')
     st.text_input('공유 링크', PUBLIC_URL)
     st.markdown(f'[국가동물보호정보시스템 공공데이터](https://www.data.go.kr/data/15098931/openapi.do) · '
                 f'[프로젝트 저장소]({REPO}) · [곁 홈페이지](?)')

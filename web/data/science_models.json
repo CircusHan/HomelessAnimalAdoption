@@ -1,0 +1,4387 @@
+{
+  "schema_version": "science-models-v1",
+  "meta": {
+    "experiment": "notebook90-independent-v1",
+    "source_version": "lifecycle-v1",
+    "run_path": "results/notebook_models_20261220/reproduced",
+    "generated_at": "2026-12-20T20:13:51.938505+09:00",
+    "horizon": 90,
+    "repeats": 5,
+    "seed": 20261220,
+    "data_sha256": "247a7eb3ea915efb1e0c76faa949733f6ab6558418f89c5a7863e36f78435880",
+    "manifest_sha256": "27f5bf6ce5743f33659212a0257c7bbfe7544294b984cd9e908ad574d8b5c4c5",
+    "split_counts": {
+      "unused": 78424,
+      "train": 76830,
+      "validation": 36681,
+      "calibration": 35924,
+      "excluded": 35552,
+      "test_seen": 16694,
+      "test_heldout": 4810,
+      "test_unseen_other": 555,
+      "test_calibration_only": 307
+    },
+    "source_rows": 285777,
+    "eligible_rows": 250225,
+    "final_train": 113511,
+    "feature_count": 144,
+    "cutoffs": {
+      "train": "2024-01-01",
+      "validation": "2025-01-01",
+      "final_fit": "2025-01-01",
+      "calibration": "2025-07-01",
+      "test_seen": "2026-12-20",
+      "test_heldout": "2026-12-20"
+    },
+    "method": "Grouped permutation; full heldout cohorts; IPCW Brier increase",
+    "interval": "Permutation SD/range, not a population confidence interval",
+    "elapsed_seconds": 115.10341016598977,
+    "reproduce": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv-research/bin/python -m research.notebook_model_export --results results/notebook90_new_run --output web/data/science_models.json",
+    "model_comparison_scope": "Independent 90-day structured-input experiment; not pooled with previous CPU or ongoing multimodal results"
+  },
+  "performance": [
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "n": 16694,
+      "known": 16694,
+      "effective_n": 16694.0,
+      "brier": 0.1801355807432746,
+      "logloss": 0.5460776766050234,
+      "auc": 0.5,
+      "average_precision": 0.2355936264526177,
+      "predicted": 0.2287883993621764,
+      "observed": 0.2355936264526177
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "n": 16694,
+      "known": 16694,
+      "effective_n": 16694.0,
+      "brier": 0.16752576911632241,
+      "logloss": 0.5099877148545084,
+      "auc": 0.6771357209196364,
+      "average_precision": 0.3830031476881701,
+      "predicted": 0.21352220851780684,
+      "observed": 0.2355936264526177
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "n": 16694,
+      "known": 16694,
+      "effective_n": 16694.0,
+      "brier": 0.16221652190127872,
+      "logloss": 0.4953031640112417,
+      "auc": 0.7110822342730669,
+      "average_precision": 0.42644578875673833,
+      "predicted": 0.21619140567972175,
+      "observed": 0.2355936264526177
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "n": 16694,
+      "known": 16694,
+      "effective_n": 16694.0,
+      "brier": 0.1618625783215852,
+      "logloss": 0.49512621766453363,
+      "auc": 0.7059694220326667,
+      "average_precision": 0.43494048028723825,
+      "predicted": 0.2169122277394537,
+      "observed": 0.2355936264526177
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "n": 4810,
+      "known": 4810,
+      "effective_n": 4810.0,
+      "brier": 0.18755523736451565,
+      "logloss": 0.5626995849577808,
+      "auc": 0.5,
+      "average_precision": 0.2492723492723493,
+      "predicted": 0.22878839936217651,
+      "observed": 0.2492723492723493
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "n": 4810,
+      "known": 4810,
+      "effective_n": 4810.0,
+      "brier": 0.17621446102732774,
+      "logloss": 0.531073411574067,
+      "auc": 0.6730846738570335,
+      "average_precision": 0.3738996447610997,
+      "predicted": 0.22487716127495372,
+      "observed": 0.2492723492723493
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "n": 4810,
+      "known": 4810,
+      "effective_n": 4810.0,
+      "brier": 0.17218246399664322,
+      "logloss": 0.5205537337524184,
+      "auc": 0.6928731572442557,
+      "average_precision": 0.4040035231627642,
+      "predicted": 0.22301416744675523,
+      "observed": 0.2492723492723493
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "n": 4810,
+      "known": 4810,
+      "effective_n": 4810.0,
+      "brier": 0.17466896613636418,
+      "logloss": 0.5249046085189957,
+      "auc": 0.6865852624810346,
+      "average_precision": 0.3833993899940979,
+      "predicted": 0.22745236393025586,
+      "observed": 0.2492723492723493
+    }
+  ],
+  "importance": [
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "age",
+      "label": "연령·60일 미만",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1801355807432746,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.1801355807432746,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "weight",
+      "label": "체중",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1801355807432746,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.1801355807432746,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "season",
+      "label": "접수 계절",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1801355807432746,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.1801355807432746,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "clinic",
+      "label": "동물병원 표시",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1801355807432746,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.1801355807432746,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "animal_type",
+      "label": "축종",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1801355807432746,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.1801355807432746,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "breed",
+      "label": "품종",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1801355807432746,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.1801355807432746,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "color",
+      "label": "털색",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1801355807432746,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.1801355807432746,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "sex",
+      "label": "성별",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1801355807432746,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.1801355807432746,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "neuter",
+      "label": "중성화 기록",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1801355807432746,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.1801355807432746,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "sido",
+      "label": "지역",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1801355807432746,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.1801355807432746,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "age",
+      "label": "연령·60일 미만",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16752576911632241,
+      "baseline_auc": 0.6771357209196364,
+      "permuted_brier_mean": 0.17706762189249448,
+      "delta_mean": 0.009541852776172071,
+      "delta_std": 0.0005094069760565258,
+      "delta_min": 0.008824744525244038,
+      "delta_max": 0.01002303783752978,
+      "auc_drop_mean": 0.061143256592832394,
+      "auc_drop_std": 0.0027575662940366582,
+      "deltas": [
+        0.009774197689120384,
+        0.008824744525244038,
+        0.01002303783752978,
+        0.009888756389398706,
+        0.00919852743956745
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "weight",
+      "label": "체중",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16752576911632241,
+      "baseline_auc": 0.6771357209196364,
+      "permuted_brier_mean": 0.17586027088503853,
+      "delta_mean": 0.008334501768716135,
+      "delta_std": 0.000677653680800968,
+      "delta_min": 0.00748286794852937,
+      "delta_max": 0.009134487616410059,
+      "auc_drop_mean": 0.056868175510843444,
+      "auc_drop_std": 0.0047887609543662,
+      "deltas": [
+        0.008421996647216462,
+        0.00748286794852937,
+        0.009134487616410059,
+        0.008797880024683485,
+        0.007835276606741298
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "season",
+      "label": "접수 계절",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16752576911632241,
+      "baseline_auc": 0.6771357209196364,
+      "permuted_brier_mean": 0.16756456366740635,
+      "delta_mean": 3.8794551083926046e-05,
+      "delta_std": 2.528298416471529e-05,
+      "delta_min": 5.054902368767378e-06,
+      "delta_max": 6.28502857098201e-05,
+      "auc_drop_mean": 0.00028408807322033436,
+      "auc_drop_std": 0.00010022573299030644,
+      "deltas": [
+        6.28502857098201e-05,
+        5.054902368767378e-06,
+        5.770188974749124e-05,
+        4.901273518045923e-05,
+        1.9352942413092267e-05
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "clinic",
+      "label": "동물병원 표시",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16752576911632241,
+      "baseline_auc": 0.6771357209196364,
+      "permuted_brier_mean": 0.16748792583504324,
+      "delta_mean": -3.7843281279165145e-05,
+      "delta_std": 6.292592587890141e-06,
+      "delta_min": -4.847862845794304e-05,
+      "delta_max": -3.2907140839533167e-05,
+      "auc_drop_mean": -0.00015778752214152815,
+      "auc_drop_std": 5.521170339440045e-05,
+      "deltas": [
+        -4.847862845794304e-05,
+        -3.6093392937169844e-05,
+        -3.811028739295064e-05,
+        -3.2907140839533167e-05,
+        -3.362695676822902e-05
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "animal_type",
+      "label": "축종",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16752576911632241,
+      "baseline_auc": 0.6771357209196364,
+      "permuted_brier_mean": 0.16806671701417256,
+      "delta_mean": 0.0005409478978501247,
+      "delta_std": 0.00018036818846947145,
+      "delta_min": 0.00026183119164494006,
+      "delta_max": 0.0007290068093731283,
+      "auc_drop_mean": 0.003080668272954501,
+      "auc_drop_std": 0.0012968301571497948,
+      "deltas": [
+        0.0005924806920036829,
+        0.00026183119164494006,
+        0.0007290068093731283,
+        0.0006426301822154701,
+        0.0004787906140134024
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "breed",
+      "label": "품종",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16752576911632241,
+      "baseline_auc": 0.6771357209196364,
+      "permuted_brier_mean": 0.19092993013039536,
+      "delta_mean": 0.02340416101407296,
+      "delta_std": 0.0003673271826960862,
+      "delta_min": 0.023076461833304612,
+      "delta_max": 0.023923673595642764,
+      "auc_drop_mean": 0.07033806781575884,
+      "auc_drop_std": 0.0023779516688404194,
+      "deltas": [
+        0.023632572246523126,
+        0.023923673595642764,
+        0.02308923720285072,
+        0.02329886019204358,
+        0.023076461833304612
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "color",
+      "label": "털색",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16752576911632241,
+      "baseline_auc": 0.6771357209196364,
+      "permuted_brier_mean": 0.167764088690013,
+      "delta_mean": 0.000238319573690593,
+      "delta_std": 6.582853416366829e-05,
+      "delta_min": 0.00015207535794758975,
+      "delta_max": 0.00032340570815364567,
+      "auc_drop_mean": 0.00160226900656526,
+      "auc_drop_std": 0.00035065668078762725,
+      "deltas": [
+        0.00024287440613748879,
+        0.00015207535794758975,
+        0.00020036272905715746,
+        0.00032340570815364567,
+        0.00027287966715708323
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "sex",
+      "label": "성별",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16752576911632241,
+      "baseline_auc": 0.6771357209196364,
+      "permuted_brier_mean": 0.16854931266841255,
+      "delta_mean": 0.0010235435520901336,
+      "delta_std": 0.00016792147815439145,
+      "delta_min": 0.0008597445618915567,
+      "delta_max": 0.0012711641659497175,
+      "auc_drop_mean": 0.0076268684542571295,
+      "auc_drop_std": 0.0010447203961945987,
+      "deltas": [
+        0.000959342085836562,
+        0.0012711641659497175,
+        0.0009129115756000283,
+        0.0008597445618915567,
+        0.001114555371172804
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "neuter",
+      "label": "중성화 기록",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16752576911632241,
+      "baseline_auc": 0.6771357209196364,
+      "permuted_brier_mean": 0.16752562613141256,
+      "delta_mean": -1.4298490985109603e-07,
+      "delta_std": 2.4232677290249537e-05,
+      "delta_min": -3.310329669639622e-05,
+      "delta_max": 3.528297074950615e-05,
+      "auc_drop_mean": -0.00011352484656348416,
+      "auc_drop_std": 0.00014423938023082282,
+      "deltas": [
+        -3.310329669639622e-05,
+        3.528297074950615e-05,
+        -3.5878135934419575e-07,
+        -2.838359567380877e-06,
+        3.02542324359667e-07
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "sido",
+      "label": "지역",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16752576911632241,
+      "baseline_auc": 0.6771357209196364,
+      "permuted_brier_mean": 0.17131185300663368,
+      "delta_mean": 0.0037860838903112535,
+      "delta_std": 0.00033139271895663507,
+      "delta_min": 0.003412175550410901,
+      "delta_max": 0.00428767981560263,
+      "auc_drop_mean": 0.024559913142743018,
+      "auc_drop_std": 0.002228138283310014,
+      "deltas": [
+        0.003621587415706784,
+        0.00428767981560263,
+        0.003704133762341355,
+        0.003412175550410901,
+        0.003904842907494599
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "age",
+      "label": "연령·60일 미만",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16221652190127872,
+      "baseline_auc": 0.7110822342730669,
+      "permuted_brier_mean": 0.1717606366829843,
+      "delta_mean": 0.009544114781705592,
+      "delta_std": 0.000437183350763406,
+      "delta_min": 0.008997128833721363,
+      "delta_max": 0.009996396051299539,
+      "auc_drop_mean": 0.05765387336865942,
+      "auc_drop_std": 0.002038352317015654,
+      "deltas": [
+        0.009745626668585083,
+        0.008997128833721363,
+        0.009818166689076535,
+        0.009996396051299539,
+        0.009163255665845443
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "weight",
+      "label": "체중",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16221652190127872,
+      "baseline_auc": 0.7110822342730669,
+      "permuted_brier_mean": 0.17756152840352238,
+      "delta_mean": 0.015345006502243658,
+      "delta_std": 0.0005244608046824178,
+      "delta_min": 0.01461263416788361,
+      "delta_max": 0.016095121578630217,
+      "auc_drop_mean": 0.11019163696245635,
+      "auc_drop_std": 0.00342831759840129,
+      "deltas": [
+        0.01536109637667385,
+        0.01461263416788361,
+        0.016095121578630217,
+        0.01534157113624468,
+        0.015314609251785932
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "season",
+      "label": "접수 계절",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16221652190127872,
+      "baseline_auc": 0.7110822342730669,
+      "permuted_brier_mean": 0.16222314722913167,
+      "delta_mean": 6.6253278529493365e-06,
+      "delta_std": 9.934820533127379e-06,
+      "delta_min": -3.2108323027857377e-06,
+      "delta_max": 1.9109323647986676e-05,
+      "auc_drop_mean": 0.00025292985936984367,
+      "auc_drop_std": 9.935534063576043e-05,
+      "deltas": [
+        1.9109323647986676e-05,
+        4.304306830293925e-06,
+        1.4731197901129978e-05,
+        -1.807356811878158e-06,
+        -3.2108323027857377e-06
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "clinic",
+      "label": "동물병원 표시",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16221652190127872,
+      "baseline_auc": 0.7110822342730669,
+      "permuted_brier_mean": 0.1624061913021502,
+      "delta_mean": 0.00018966940087148388,
+      "delta_std": 2.9717433057569236e-05,
+      "delta_min": 0.00015131022423989227,
+      "delta_max": 0.0002172278216912571,
+      "auc_drop_mean": 0.001466247204343385,
+      "auc_drop_std": 0.00022073116964154736,
+      "deltas": [
+        0.0002172278216912571,
+        0.0002124627612917207,
+        0.00015131022423989227,
+        0.00016482950869833868,
+        0.00020251668843621062
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "animal_type",
+      "label": "축종",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16221652190127872,
+      "baseline_auc": 0.7110822342730669,
+      "permuted_brier_mean": 0.16250851406001304,
+      "delta_mean": 0.00029199215873431105,
+      "delta_std": 0.0001241686548414296,
+      "delta_min": 0.00016556506470064014,
+      "delta_max": 0.00044655134367227456,
+      "auc_drop_mean": 0.0032807001006376346,
+      "auc_drop_std": 0.0006033777616720018,
+      "deltas": [
+        0.00044655134367227456,
+        0.000273609866032698,
+        0.00039059099943822284,
+        0.00016556506470064014,
+        0.00018364351982771976
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "breed",
+      "label": "품종",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16221652190127872,
+      "baseline_auc": 0.7110822342730669,
+      "permuted_brier_mean": 0.17208148419790822,
+      "delta_mean": 0.009864962296629509,
+      "delta_std": 0.00029412832508966786,
+      "delta_min": 0.009468101070973262,
+      "delta_max": 0.01028830046852286,
+      "auc_drop_mean": 0.05623708718878377,
+      "auc_drop_std": 0.0014089194455410839,
+      "deltas": [
+        0.01028830046852286,
+        0.009870945306529433,
+        0.009468101070973262,
+        0.009782515910152056,
+        0.009914948726969935
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "color",
+      "label": "털색",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16221652190127872,
+      "baseline_auc": 0.7110822342730669,
+      "permuted_brier_mean": 0.16260915318208585,
+      "delta_mean": 0.0003926312808071153,
+      "delta_std": 9.691155437638453e-05,
+      "delta_min": 0.0003100880115078086,
+      "delta_max": 0.0005334224581697022,
+      "auc_drop_mean": 0.0012081568529750397,
+      "auc_drop_std": 0.000533995885741828,
+      "deltas": [
+        0.0003132700869434013,
+        0.0004501494294684716,
+        0.0003100880115078086,
+        0.0005334224581697022,
+        0.0003562264179461927
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "sex",
+      "label": "성별",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16221652190127872,
+      "baseline_auc": 0.7110822342730669,
+      "permuted_brier_mean": 0.1627833772065933,
+      "delta_mean": 0.0005668553053145731,
+      "delta_std": 5.3202963222528434e-05,
+      "delta_min": 0.0005035478033134921,
+      "delta_max": 0.0006353709179277578,
+      "auc_drop_mean": 0.0029189057772465166,
+      "auc_drop_std": 0.00023712672017550877,
+      "deltas": [
+        0.0006064084457206853,
+        0.0006353709179277578,
+        0.0005392902565535262,
+        0.0005035478033134921,
+        0.0005496591030574038
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "neuter",
+      "label": "중성화 기록",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16221652190127872,
+      "baseline_auc": 0.7110822342730669,
+      "permuted_brier_mean": 0.16277039481232794,
+      "delta_mean": 0.0005538729110492024,
+      "delta_std": 0.00011099561230677801,
+      "delta_min": 0.00037552240098942535,
+      "delta_max": 0.0006501790885577452,
+      "auc_drop_mean": 0.0024320900672025747,
+      "auc_drop_std": 0.0004682623432686759,
+      "deltas": [
+        0.00037552240098942535,
+        0.000639360276024431,
+        0.0006501790885577452,
+        0.0005731549985041051,
+        0.0005311477911703055
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "sido",
+      "label": "지역",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.16221652190127872,
+      "baseline_auc": 0.7110822342730669,
+      "permuted_brier_mean": 0.16774673407106228,
+      "delta_mean": 0.005530212169783527,
+      "delta_std": 0.0004733063434344556,
+      "delta_min": 0.005066687126800057,
+      "delta_max": 0.006123900451895842,
+      "auc_drop_mean": 0.027236056624584414,
+      "auc_drop_std": 0.0025410176601961204,
+      "deltas": [
+        0.005283394817236553,
+        0.006123900451895842,
+        0.005066687126800057,
+        0.005227269631491921,
+        0.005949808821493263
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "age",
+      "label": "연령·60일 미만",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1618625783215852,
+      "baseline_auc": 0.7059694220326667,
+      "permuted_brier_mean": 0.1746884053267863,
+      "delta_mean": 0.012825827005201119,
+      "delta_std": 0.0004924409591508742,
+      "delta_min": 0.012188510256123136,
+      "delta_max": 0.013361326867265294,
+      "auc_drop_mean": 0.07281039975820987,
+      "auc_drop_std": 0.001948925418222885,
+      "deltas": [
+        0.013063764164517017,
+        0.012188510256123136,
+        0.013082713938603358,
+        0.013361326867265294,
+        0.012432819799496786
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "weight",
+      "label": "체중",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1618625783215852,
+      "baseline_auc": 0.7059694220326667,
+      "permuted_brier_mean": 0.17650125857872329,
+      "delta_mean": 0.014638680257138065,
+      "delta_std": 0.0006158653744138255,
+      "delta_min": 0.01398237398501373,
+      "delta_max": 0.015488453266800484,
+      "auc_drop_mean": 0.08370174563903046,
+      "auc_drop_std": 0.0033886432577809665,
+      "deltas": [
+        0.014883274921473788,
+        0.01398237398501373,
+        0.015488453266800484,
+        0.014742552870755016,
+        0.014096746241647307
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "season",
+      "label": "접수 계절",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1618625783215852,
+      "baseline_auc": 0.7059694220326667,
+      "permuted_brier_mean": 0.1618778934549004,
+      "delta_mean": 1.53151333151913e-05,
+      "delta_std": 9.025462830584804e-05,
+      "delta_min": -0.00011041378243933919,
+      "delta_max": 0.00012092525569298851,
+      "auc_drop_mean": 0.0005373387199304469,
+      "auc_drop_std": 0.00032895965094164616,
+      "deltas": [
+        5.313098661488547e-05,
+        -0.00011041378243933919,
+        5.1387098627592165e-05,
+        0.00012092525569298851,
+        -3.845389192017046e-05
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "clinic",
+      "label": "동물병원 표시",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1618625783215852,
+      "baseline_auc": 0.7059694220326667,
+      "permuted_brier_mean": 0.1629939737641742,
+      "delta_mean": 0.0011313954425890005,
+      "delta_std": 0.0002271908385355692,
+      "delta_min": 0.0008900884018578914,
+      "delta_max": 0.0014108441751585488,
+      "auc_drop_mean": 0.005750868222891637,
+      "auc_drop_std": 0.0014149141745159073,
+      "deltas": [
+        0.0009836942454052866,
+        0.0010407022765420437,
+        0.0014108441751585488,
+        0.0008900884018578914,
+        0.001331648113981232
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "animal_type",
+      "label": "축종",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1618625783215852,
+      "baseline_auc": 0.7059694220326667,
+      "permuted_brier_mean": 0.1637498682313429,
+      "delta_mean": 0.0018872899097577111,
+      "delta_std": 8.269899146642379e-05,
+      "delta_min": 0.0017945897557102852,
+      "delta_max": 0.001982148027585673,
+      "auc_drop_mean": 0.010242530571382113,
+      "auc_drop_std": 0.0007035047278590884,
+      "deltas": [
+        0.0017945897557102852,
+        0.001953686291903317,
+        0.0018142391443297379,
+        0.0018917863292595427,
+        0.001982148027585673
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "breed",
+      "label": "품종",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1618625783215852,
+      "baseline_auc": 0.7059694220326667,
+      "permuted_brier_mean": 0.18123272752241767,
+      "delta_mean": 0.019370149200832472,
+      "delta_std": 0.00036823353198510314,
+      "delta_min": 0.018951424968746022,
+      "delta_max": 0.019849802202891592,
+      "auc_drop_mean": 0.06597651561707325,
+      "auc_drop_std": 0.0007403114914651665,
+      "deltas": [
+        0.01946846952951406,
+        0.01952994032209629,
+        0.018951424968746022,
+        0.019849802202891592,
+        0.01905110898091439
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "color",
+      "label": "털색",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1618625783215852,
+      "baseline_auc": 0.7059694220326667,
+      "permuted_brier_mean": 0.16255592808185662,
+      "delta_mean": 0.0006933497602714056,
+      "delta_std": 9.351732366988494e-05,
+      "delta_min": 0.000590340175863957,
+      "delta_max": 0.0008302643156361533,
+      "auc_drop_mean": 0.003866493648719338,
+      "auc_drop_std": 0.0005887088179441974,
+      "deltas": [
+        0.0006783840457523227,
+        0.0007349784149329741,
+        0.0006327818491716208,
+        0.0008302643156361533,
+        0.000590340175863957
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "sex",
+      "label": "성별",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1618625783215852,
+      "baseline_auc": 0.7059694220326667,
+      "permuted_brier_mean": 0.1628469774867814,
+      "delta_mean": 0.0009843991651961813,
+      "delta_std": 0.00010584213396822198,
+      "delta_min": 0.0008886047265165287,
+      "delta_max": 0.0011253739000589846,
+      "auc_drop_mean": 0.0062694797365310025,
+      "auc_drop_std": 0.0005964779985867596,
+      "deltas": [
+        0.0009531534124805063,
+        0.0011253739000589846,
+        0.0008886047265165287,
+        0.000891739431347599,
+        0.0010631243555772885
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "neuter",
+      "label": "중성화 기록",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1618625783215852,
+      "baseline_auc": 0.7059694220326667,
+      "permuted_brier_mean": 0.16277530728153797,
+      "delta_mean": 0.0009127289599527467,
+      "delta_std": 0.00020113648352050096,
+      "delta_min": 0.0006815435342508447,
+      "delta_max": 0.0012200808775248428,
+      "auc_drop_mean": 0.004343370928613255,
+      "auc_drop_std": 0.001066841476814782,
+      "deltas": [
+        0.0006815435342508447,
+        0.0012200808775248428,
+        0.0008411864408094105,
+        0.0008441500319347761,
+        0.0009766839152438589
+      ]
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "sido",
+      "label": "지역",
+      "n": 16694,
+      "repeats": 5,
+      "baseline_brier": 0.1618625783215852,
+      "baseline_auc": 0.7059694220326667,
+      "permuted_brier_mean": 0.16902944416605528,
+      "delta_mean": 0.007166865844470083,
+      "delta_std": 0.0005176137343840857,
+      "delta_min": 0.006481492752469925,
+      "delta_max": 0.007690657704739867,
+      "auc_drop_mean": 0.03548188923340645,
+      "auc_drop_std": 0.0024619882747465792,
+      "deltas": [
+        0.007350219999954527,
+        0.007690657704739867,
+        0.006772739283222168,
+        0.006481492752469925,
+        0.007539219481963927
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "age",
+      "label": "연령·60일 미만",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.18755523736451565,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.18755523736451565,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "weight",
+      "label": "체중",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.18755523736451565,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.18755523736451565,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "season",
+      "label": "접수 계절",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.18755523736451565,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.18755523736451565,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "clinic",
+      "label": "동물병원 표시",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.18755523736451565,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.18755523736451565,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "animal_type",
+      "label": "축종",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.18755523736451565,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.18755523736451565,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "breed",
+      "label": "품종",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.18755523736451565,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.18755523736451565,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "color",
+      "label": "털색",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.18755523736451565,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.18755523736451565,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "sex",
+      "label": "성별",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.18755523736451565,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.18755523736451565,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "neuter",
+      "label": "중성화 기록",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.18755523736451565,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.18755523736451565,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "feature": "sido",
+      "label": "지역",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.18755523736451565,
+      "baseline_auc": 0.5,
+      "permuted_brier_mean": 0.18755523736451565,
+      "delta_mean": 0.0,
+      "delta_std": 0.0,
+      "delta_min": 0.0,
+      "delta_max": 0.0,
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0,
+      "deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "age",
+      "label": "연령·60일 미만",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17621446102732774,
+      "baseline_auc": 0.6730846738570335,
+      "permuted_brier_mean": 0.18493794452375406,
+      "delta_mean": 0.008723483496426338,
+      "delta_std": 0.0008524365248160088,
+      "delta_min": 0.0073470897122459855,
+      "delta_max": 0.009548595320478415,
+      "auc_drop_mean": 0.055132831314935425,
+      "auc_drop_std": 0.005478294039302006,
+      "deltas": [
+        0.00863155352727607,
+        0.0073470897122459855,
+        0.009285932596560104,
+        0.008804246325571113,
+        0.009548595320478415
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "weight",
+      "label": "체중",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17621446102732774,
+      "baseline_auc": 0.6730846738570335,
+      "permuted_brier_mean": 0.1855932156657328,
+      "delta_mean": 0.009378754638405073,
+      "delta_std": 0.0015974509815500477,
+      "delta_min": 0.007581669558601178,
+      "delta_max": 0.010796652135194373,
+      "auc_drop_mean": 0.05592475405864157,
+      "auc_drop_std": 0.007838486175097926,
+      "deltas": [
+        0.007581669558601178,
+        0.007716416257344233,
+        0.010644637421989567,
+        0.010154397818896016,
+        0.010796652135194373
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "season",
+      "label": "접수 계절",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17621446102732774,
+      "baseline_auc": 0.6730846738570335,
+      "permuted_brier_mean": 0.17611617769984336,
+      "delta_mean": -9.828332748437751e-05,
+      "delta_std": 4.5444295602233704e-05,
+      "delta_min": -0.00015632616913124897,
+      "delta_max": -3.2252106637015165e-05,
+      "auc_drop_mean": -0.0007559839975572969,
+      "auc_drop_std": 0.000261832041200071,
+      "deltas": [
+        -0.00015632616913124897,
+        -9.492354872292497e-05,
+        -3.2252106637015165e-05,
+        -0.00011905647862567315,
+        -8.885833430502532e-05
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "clinic",
+      "label": "동물병원 표시",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17621446102732774,
+      "baseline_auc": 0.6730846738570335,
+      "permuted_brier_mean": 0.17654190538576117,
+      "delta_mean": 0.0003274443584334374,
+      "delta_std": 4.1371854109953174e-05,
+      "delta_min": 0.00027614524150676445,
+      "delta_max": 0.0003870619016590471,
+      "auc_drop_mean": 0.0019908818134931395,
+      "auc_drop_std": 0.0002606275556459651,
+      "deltas": [
+        0.00027614524150676445,
+        0.000323026423072581,
+        0.0003432922213559564,
+        0.0003870619016590471,
+        0.0003076960045728383
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "animal_type",
+      "label": "축종",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17621446102732774,
+      "baseline_auc": 0.6730846738570335,
+      "permuted_brier_mean": 0.17794030149595746,
+      "delta_mean": 0.0017258404686297357,
+      "delta_std": 0.0006783789888023712,
+      "delta_min": 0.0009784690554515696,
+      "delta_max": 0.002459093032527504,
+      "auc_drop_mean": 0.009557858725158418,
+      "auc_drop_std": 0.003429298481197427,
+      "deltas": [
+        0.0009784690554515696,
+        0.0010476788438739115,
+        0.002459093032527504,
+        0.0022220465935740563,
+        0.0019219148177216372
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "breed",
+      "label": "품종",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17621446102732774,
+      "baseline_auc": 0.6730846738570335,
+      "permuted_brier_mean": 0.19624663791843017,
+      "delta_mean": 0.020032176891102406,
+      "delta_std": 0.001617732097400339,
+      "delta_min": 0.018108466728011918,
+      "delta_max": 0.022293642729650176,
+      "auc_drop_mean": 0.06240855656275919,
+      "auc_drop_std": 0.00570563984139597,
+      "deltas": [
+        0.02080273223631912,
+        0.022293642729650176,
+        0.018108466728011918,
+        0.019006106226301583,
+        0.019949936535229223
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "color",
+      "label": "털색",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17621446102732774,
+      "baseline_auc": 0.6730846738570335,
+      "permuted_brier_mean": 0.17624667655049658,
+      "delta_mean": 3.221552316882703e-05,
+      "delta_std": 0.00016161229458009239,
+      "delta_min": -0.00011334555486941511,
+      "delta_max": 0.0002974936447477927,
+      "auc_drop_mean": 0.00014082168076459122,
+      "auc_drop_std": 0.0008210392209377863,
+      "deltas": [
+        -0.00011334555486941511,
+        1.728004463630306e-06,
+        5.085889446390657e-05,
+        0.0002974936447477927,
+        -7.565737296177932e-05
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "sex",
+      "label": "성별",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17621446102732774,
+      "baseline_auc": 0.6730846738570335,
+      "permuted_brier_mean": 0.17825348733830035,
+      "delta_mean": 0.0020390263109726246,
+      "delta_std": 0.0003814267438429961,
+      "delta_min": 0.001671127555170293,
+      "delta_max": 0.0026777344035417983,
+      "auc_drop_mean": 0.015561292307422292,
+      "auc_drop_std": 0.0016919264611238412,
+      "deltas": [
+        0.0018678688472182625,
+        0.0026777344035417983,
+        0.001671127555170293,
+        0.002036039441195736,
+        0.0019423613077370339
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "neuter",
+      "label": "중성화 기록",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17621446102732774,
+      "baseline_auc": 0.6730846738570335,
+      "permuted_brier_mean": 0.1762637466374587,
+      "delta_mean": 4.928561013095023e-05,
+      "delta_std": 5.1727988764105986e-05,
+      "delta_min": -1.5759468565745838e-05,
+      "delta_max": 0.00011688042652657771,
+      "auc_drop_mean": 0.000549336207201101,
+      "auc_drop_std": 0.0003702779199913707,
+      "deltas": [
+        1.5014719525502374e-05,
+        -1.5759468565745838e-05,
+        0.00011688042652657771,
+        5.4525261333787656e-05,
+        7.576711183462925e-05
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "feature": "sido",
+      "label": "지역",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17621446102732774,
+      "baseline_auc": 0.6730846738570335,
+      "permuted_brier_mean": 0.1794847726515446,
+      "delta_mean": 0.003270311624216887,
+      "delta_std": 0.0009081565169974791,
+      "delta_min": 0.0016501730839478812,
+      "delta_max": 0.0037434410984830413,
+      "auc_drop_mean": 0.02550115034013618,
+      "auc_drop_std": 0.006401957800629723,
+      "deltas": [
+        0.003588151847022547,
+        0.0037373829769411504,
+        0.0037434410984830413,
+        0.0036324091146898163,
+        0.0016501730839478812
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "age",
+      "label": "연령·60일 미만",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17218246399664322,
+      "baseline_auc": 0.6928731572442557,
+      "permuted_brier_mean": 0.18074625891404925,
+      "delta_mean": 0.008563794917406036,
+      "delta_std": 0.0006290672589119789,
+      "delta_min": 0.00781499012230455,
+      "delta_max": 0.00956418470905182,
+      "auc_drop_mean": 0.05175664479930999,
+      "auc_drop_std": 0.003783155621280264,
+      "deltas": [
+        0.008472068994483328,
+        0.008473305979607298,
+        0.008494424781583187,
+        0.00781499012230455,
+        0.00956418470905182
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "weight",
+      "label": "체중",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17218246399664322,
+      "baseline_auc": 0.6928731572442557,
+      "permuted_brier_mean": 0.18547354104913505,
+      "delta_mean": 0.013291077052491829,
+      "delta_std": 0.000764184466504899,
+      "delta_min": 0.012320335123961218,
+      "delta_max": 0.014465357528809453,
+      "auc_drop_mean": 0.08581093956031383,
+      "auc_drop_std": 0.004399857952127807,
+      "deltas": [
+        0.013209101535997081,
+        0.012320335123961218,
+        0.0132140429073912,
+        0.013246548166300193,
+        0.014465357528809453
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "season",
+      "label": "접수 계절",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17218246399664322,
+      "baseline_auc": 0.6928731572442557,
+      "permuted_brier_mean": 0.1721376070799328,
+      "delta_mean": -4.485691671039515e-05,
+      "delta_std": 5.2734828350515676e-05,
+      "delta_min": -9.878840182836468e-05,
+      "delta_max": 1.6144395655975918e-05,
+      "auc_drop_mean": -0.00011700879690901278,
+      "auc_drop_std": 0.000236818788269316,
+      "deltas": [
+        -7.1399644589909e-05,
+        -9.878840182836468e-05,
+        7.305763430609513e-06,
+        -7.754669622028754e-05,
+        1.6144395655975918e-05
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "clinic",
+      "label": "동물병원 표시",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17218246399664322,
+      "baseline_auc": 0.6928731572442557,
+      "permuted_brier_mean": 0.17240525433780754,
+      "delta_mean": 0.00022279034116429175,
+      "delta_std": 5.04085980069064e-05,
+      "delta_min": 0.0001493812180037024,
+      "delta_max": 0.0002761711310879933,
+      "auc_drop_mean": 0.0019371353724336958,
+      "auc_drop_std": 0.000298769142489597,
+      "deltas": [
+        0.00019513056969838738,
+        0.0001493812180037024,
+        0.0002761711310879933,
+        0.00024320231736674192,
+        0.00025006646966463375
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "animal_type",
+      "label": "축종",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17218246399664322,
+      "baseline_auc": 0.6928731572442557,
+      "permuted_brier_mean": 0.1723556435534531,
+      "delta_mean": 0.00017317955680989927,
+      "delta_std": 0.0002852862091370641,
+      "delta_min": -7.961712574813817e-05,
+      "delta_max": 0.0005460015497765758,
+      "auc_drop_mean": 0.003309390337050422,
+      "auc_drop_std": 0.0014803971372703657,
+      "deltas": [
+        -2.1846742377262807e-05,
+        -7.961712574813817e-05,
+        0.0005460015497765758,
+        8.439288975425896e-06,
+        0.00041292081342289566
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "breed",
+      "label": "품종",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17218246399664322,
+      "baseline_auc": 0.6928731572442557,
+      "permuted_brier_mean": 0.18149891155112513,
+      "delta_mean": 0.00931644755448192,
+      "delta_std": 0.000572417866003483,
+      "delta_min": 0.008824713540527052,
+      "delta_max": 0.010210861884864114,
+      "auc_drop_mean": 0.05000557789665479,
+      "auc_drop_std": 0.0033603314445841297,
+      "deltas": [
+        0.009559302712646045,
+        0.010210861884864114,
+        0.009021364344288962,
+        0.008965995290083434,
+        0.008824713540527052
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "color",
+      "label": "털색",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17218246399664322,
+      "baseline_auc": 0.6928731572442557,
+      "permuted_brier_mean": 0.1722557022435018,
+      "delta_mean": 7.323824685859793e-05,
+      "delta_std": 0.00019273004930438374,
+      "delta_min": -0.00017509299332935102,
+      "delta_max": 0.00024031826606404905,
+      "auc_drop_mean": 0.0008650243706734174,
+      "auc_drop_std": 0.0007974028447104364,
+      "deltas": [
+        -0.00017509299332935102,
+        -8.896927979695768e-05,
+        0.00015592925913385236,
+        0.0002340059822213969,
+        0.00024031826606404905
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "sex",
+      "label": "성별",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17218246399664322,
+      "baseline_auc": 0.6928731572442557,
+      "permuted_brier_mean": 0.17286409263579702,
+      "delta_mean": 0.0006816286391538362,
+      "delta_std": 0.0001664081228993222,
+      "delta_min": 0.00048600974937351715,
+      "delta_max": 0.0009102251970648512,
+      "auc_drop_mean": 0.00345686391941582,
+      "auc_drop_std": 0.0011873331748206175,
+      "deltas": [
+        0.00048600974937351715,
+        0.0009102251970648512,
+        0.0006693733108346922,
+        0.0005715713901275343,
+        0.0007709635483685862
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "neuter",
+      "label": "중성화 기록",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17218246399664322,
+      "baseline_auc": 0.6928731572442557,
+      "permuted_brier_mean": 0.17300436849173909,
+      "delta_mean": 0.0008219044950958764,
+      "delta_std": 9.319866817093023e-05,
+      "delta_min": 0.0006789046959564116,
+      "delta_max": 0.0009073371655688722,
+      "auc_drop_mean": 0.004017817857537942,
+      "auc_drop_std": 0.000602316766079089,
+      "deltas": [
+        0.0008726769725753425,
+        0.0007784224267860518,
+        0.0009073371655688722,
+        0.0008721812145927044,
+        0.0006789046959564116
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "feature": "sido",
+      "label": "지역",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17218246399664322,
+      "baseline_auc": 0.6928731572442557,
+      "permuted_brier_mean": 0.17800039891360464,
+      "delta_mean": 0.005817934916961404,
+      "delta_std": 0.0014344265607731438,
+      "delta_min": 0.0034508864502105496,
+      "delta_max": 0.007255442463132311,
+      "auc_drop_mean": 0.036532936498129456,
+      "auc_drop_std": 0.0067182957648339835,
+      "deltas": [
+        0.007255442463132311,
+        0.006485086575447274,
+        0.005747317202116992,
+        0.006150941893899892,
+        0.0034508864502105496
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "age",
+      "label": "연령·60일 미만",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17466896613636418,
+      "baseline_auc": 0.6865852624810346,
+      "permuted_brier_mean": 0.18545981154723745,
+      "delta_mean": 0.010790845410873268,
+      "delta_std": 0.0007347102512996085,
+      "delta_min": 0.010123617176869049,
+      "delta_max": 0.011991875651445716,
+      "auc_drop_mean": 0.06588844807209185,
+      "auc_drop_std": 0.00462632353584372,
+      "deltas": [
+        0.010754118755495284,
+        0.010123617176869049,
+        0.010813083157760806,
+        0.010271532312795484,
+        0.011991875651445716
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "weight",
+      "label": "체중",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17466896613636418,
+      "baseline_auc": 0.6865852624810346,
+      "permuted_brier_mean": 0.18738658292343924,
+      "delta_mean": 0.012717616787075064,
+      "delta_std": 0.0013997375086491327,
+      "delta_min": 0.011100838593555012,
+      "delta_max": 0.014339761148145058,
+      "auc_drop_mean": 0.07177688228605532,
+      "auc_drop_std": 0.007350724384847715,
+      "deltas": [
+        0.011534291092061166,
+        0.011100838593555012,
+        0.013805436351059741,
+        0.012807756750554344,
+        0.014339761148145058
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "season",
+      "label": "접수 계절",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17466896613636418,
+      "baseline_auc": 0.6865852624810346,
+      "permuted_brier_mean": 0.17453211741799532,
+      "delta_mean": -0.00013684871836886492,
+      "delta_std": 0.00017686816107950965,
+      "delta_min": -0.00039035936876161137,
+      "delta_max": 3.754410441098033e-05,
+      "auc_drop_mean": -0.0010333775330637397,
+      "auc_drop_std": 0.0009213239093788466,
+      "deltas": [
+        -4.963556576345618e-05,
+        -0.00039035936876161137,
+        3.754410441098033e-05,
+        -3.410223780433985e-05,
+        -0.0002476905239258975
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "clinic",
+      "label": "동물병원 표시",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17466896613636418,
+      "baseline_auc": 0.6865852624810346,
+      "permuted_brier_mean": 0.1753337222750194,
+      "delta_mean": 0.0006647561386552258,
+      "delta_std": 0.00036426785920475686,
+      "delta_min": 0.00038306213108343923,
+      "delta_max": 0.0012040884909893523,
+      "auc_drop_mean": 0.007149292923647033,
+      "auc_drop_std": 0.002642045840867711,
+      "deltas": [
+        0.00042185438459405034,
+        0.00038306213108343923,
+        0.0008825805909050133,
+        0.00043219509570427417,
+        0.0012040884909893523
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "animal_type",
+      "label": "축종",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17466896613636418,
+      "baseline_auc": 0.6865852624810346,
+      "permuted_brier_mean": 0.17612952123835734,
+      "delta_mean": 0.0014605551019931883,
+      "delta_std": 0.0004849862980802809,
+      "delta_min": 0.0008267922065485767,
+      "delta_max": 0.0020123896314309386,
+      "auc_drop_mean": 0.0065456559502530265,
+      "auc_drop_std": 0.0018262279532696012,
+      "deltas": [
+        0.0017584077434071033,
+        0.0008267922065485767,
+        0.0020123896314309386,
+        0.001104961949039085,
+        0.0016002239795402384
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "breed",
+      "label": "품종",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17466896613636418,
+      "baseline_auc": 0.6865852624810346,
+      "permuted_brier_mean": 0.1913510240149598,
+      "delta_mean": 0.01668205787859562,
+      "delta_std": 0.0007637372598591356,
+      "delta_min": 0.015727904564752315,
+      "delta_max": 0.017504323795914184,
+      "auc_drop_mean": 0.05523582030534533,
+      "auc_drop_std": 0.0028078298692345476,
+      "deltas": [
+        0.016233986429022462,
+        0.017504323795914184,
+        0.015727904564752315,
+        0.01740660862362778,
+        0.016537465979661353
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "color",
+      "label": "털색",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17466896613636418,
+      "baseline_auc": 0.6865852624810346,
+      "permuted_brier_mean": 0.17450990153485885,
+      "delta_mean": -0.00015906460150533764,
+      "delta_std": 0.00016861722743571775,
+      "delta_min": -0.00032345251651078044,
+      "delta_max": 9.97611001576082e-05,
+      "auc_drop_mean": 0.001023122518095798,
+      "auc_drop_std": 0.0008095346282292964,
+      "deltas": [
+        -0.00032345251651078044,
+        -0.00018331412975838846,
+        -0.0002854322528316189,
+        9.97611001576082e-05,
+        -0.00010288520858350858
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "sex",
+      "label": "성별",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17466896613636418,
+      "baseline_auc": 0.6865852624810346,
+      "permuted_brier_mean": 0.17574886497926995,
+      "delta_mean": 0.0010798988429057631,
+      "delta_std": 0.000342966788819984,
+      "delta_min": 0.0006853947640743097,
+      "delta_max": 0.0015209033487248724,
+      "auc_drop_mean": 0.0063973277833069275,
+      "auc_drop_std": 0.0019332118046789238,
+      "deltas": [
+        0.0009282810644670181,
+        0.0015209033487248724,
+        0.0006853947640743097,
+        0.001346786297659941,
+        0.0009181287396026749
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "neuter",
+      "label": "중성화 기록",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17466896613636418,
+      "baseline_auc": 0.6865852624810346,
+      "permuted_brier_mean": 0.17671409349770598,
+      "delta_mean": 0.002045127361341792,
+      "delta_std": 0.00020642016256597502,
+      "delta_min": 0.0018338207874088464,
+      "delta_max": 0.0022707028191256418,
+      "auc_drop_mean": 0.011805185203491608,
+      "auc_drop_std": 0.0014050956686728479,
+      "deltas": [
+        0.0018751463741681906,
+        0.00225314814162092,
+        0.0019928186843853612,
+        0.0018338207874088464,
+        0.0022707028191256418
+      ]
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "feature": "sido",
+      "label": "지역",
+      "n": 4810,
+      "repeats": 5,
+      "baseline_brier": 0.17466896613636418,
+      "baseline_auc": 0.6865852624810346,
+      "permuted_brier_mean": 0.18018099850456376,
+      "delta_mean": 0.005512032368199577,
+      "delta_std": 0.0013730327884007485,
+      "delta_min": 0.0032431966628666264,
+      "delta_max": 0.00667149613506024,
+      "auc_drop_mean": 0.03769071382988085,
+      "auc_drop_std": 0.006407096585900531,
+      "deltas": [
+        0.00667149613506024,
+        0.005849072074950307,
+        0.006462583178056008,
+        0.005333813790064701,
+        0.0032431966628666264
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "max_prediction_difference": 0.0,
+      "brier_difference": 0.0,
+      "checked_rows": 16694,
+      "passed": true
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "max_prediction_difference": 0.0,
+      "brier_difference": 0.0,
+      "checked_rows": 16694,
+      "passed": true
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "max_prediction_difference": 0.0,
+      "brier_difference": 0.0,
+      "checked_rows": 16694,
+      "passed": true
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "max_prediction_difference": 0.0,
+      "brier_difference": 0.0,
+      "checked_rows": 16694,
+      "passed": true
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "max_prediction_difference": 0.0,
+      "brier_difference": 0.0,
+      "checked_rows": 4810,
+      "passed": true
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "max_prediction_difference": 0.0,
+      "brier_difference": 0.0,
+      "checked_rows": 4810,
+      "passed": true
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "max_prediction_difference": 0.0,
+      "brier_difference": 0.0,
+      "checked_rows": 4810,
+      "passed": true
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "max_prediction_difference": 0.0,
+      "brier_difference": 0.0,
+      "checked_rows": 4810,
+      "passed": true
+    }
+  ],
+  "feature_groups": [
+    {
+      "feature": "age",
+      "label": "연령·60일 미만",
+      "source_columns": [
+        "age_years",
+        "under_60d"
+      ],
+      "transformed_columns_count": 4
+    },
+    {
+      "feature": "weight",
+      "label": "체중",
+      "source_columns": [
+        "weight_kg"
+      ],
+      "transformed_columns_count": 2
+    },
+    {
+      "feature": "season",
+      "label": "접수 계절",
+      "source_columns": [
+        "intake_time"
+      ],
+      "transformed_columns_count": 4
+    },
+    {
+      "feature": "clinic",
+      "label": "동물병원 표시",
+      "source_columns": [
+        "care_name (병원 포함 여부만)"
+      ],
+      "transformed_columns_count": 2
+    },
+    {
+      "feature": "animal_type",
+      "label": "축종",
+      "source_columns": [
+        "animal_type"
+      ],
+      "transformed_columns_count": 4
+    },
+    {
+      "feature": "breed",
+      "label": "품종",
+      "source_columns": [
+        "breed"
+      ],
+      "transformed_columns_count": 66
+    },
+    {
+      "feature": "color",
+      "label": "털색",
+      "source_columns": [
+        "color"
+      ],
+      "transformed_columns_count": 34
+    },
+    {
+      "feature": "sex",
+      "label": "성별",
+      "source_columns": [
+        "sex"
+      ],
+      "transformed_columns_count": 5
+    },
+    {
+      "feature": "neuter",
+      "label": "중성화 기록",
+      "source_columns": [
+        "neuter"
+      ],
+      "transformed_columns_count": 5
+    },
+    {
+      "feature": "sido",
+      "label": "지역",
+      "source_columns": [
+        "sido"
+      ],
+      "transformed_columns_count": 18
+    }
+  ],
+  "history": [
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 1,
+      "train_nll": 5.136564264417889,
+      "elapsed_seconds": 0.3414796249999199,
+      "validation_nll": 5.367812156677246
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 2,
+      "train_nll": 4.820960790062422,
+      "elapsed_seconds": 0.6579491660231724,
+      "validation_nll": 5.307669639587402
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 3,
+      "train_nll": 4.772492708688786,
+      "elapsed_seconds": 1.0313932910212316,
+      "validation_nll": 5.2548322677612305
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 4,
+      "train_nll": 4.71540982545423,
+      "elapsed_seconds": 1.4436119580059312,
+      "validation_nll": 5.2024431228637695
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 5,
+      "train_nll": 4.674501423535985,
+      "elapsed_seconds": 1.7992080410185736,
+      "validation_nll": 5.170121192932129
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 6,
+      "train_nll": 4.637685062840909,
+      "elapsed_seconds": 2.0761160000110976,
+      "validation_nll": 5.142184257507324
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 7,
+      "train_nll": 4.600908241286868,
+      "elapsed_seconds": 2.2971812910109293,
+      "validation_nll": 5.118485927581787
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 8,
+      "train_nll": 4.575528591572579,
+      "elapsed_seconds": 2.554893833003007,
+      "validation_nll": 5.101624011993408
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 9,
+      "train_nll": 4.556026150766611,
+      "elapsed_seconds": 2.8401977909961715,
+      "validation_nll": 5.090991497039795
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 10,
+      "train_nll": 4.540921240809931,
+      "elapsed_seconds": 3.0669906660041306,
+      "validation_nll": 5.088692665100098
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 11,
+      "train_nll": 4.533020408709317,
+      "elapsed_seconds": 3.274154750019079,
+      "validation_nll": 5.080814838409424
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 12,
+      "train_nll": 4.519344919652317,
+      "elapsed_seconds": 3.4818163750169333,
+      "validation_nll": 5.076385021209717
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 13,
+      "train_nll": 4.511870080562335,
+      "elapsed_seconds": 3.7198477080091834,
+      "validation_nll": 5.070826053619385
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 14,
+      "train_nll": 4.501995998612453,
+      "elapsed_seconds": 3.945837333012605,
+      "validation_nll": 5.075575351715088
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 15,
+      "train_nll": 4.4973701014178005,
+      "elapsed_seconds": 4.161358250014018,
+      "validation_nll": 5.068465709686279
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 16,
+      "train_nll": 4.4906136478745315,
+      "elapsed_seconds": 4.428301458014175,
+      "validation_nll": 5.063279151916504
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 17,
+      "train_nll": 4.485411135144614,
+      "elapsed_seconds": 4.636536625010194,
+      "validation_nll": 5.06179141998291
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 18,
+      "train_nll": 4.477070177381864,
+      "elapsed_seconds": 4.839504958014004,
+      "validation_nll": 5.065950393676758
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 19,
+      "train_nll": 4.472115472535145,
+      "elapsed_seconds": 5.014183708000928,
+      "validation_nll": 5.063141345977783
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 20,
+      "train_nll": 4.468503797350646,
+      "elapsed_seconds": 5.189011291018687,
+      "validation_nll": 5.061933517456055
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 21,
+      "train_nll": 4.46415508416238,
+      "elapsed_seconds": 5.380163207999431,
+      "validation_nll": 5.058085918426514
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 22,
+      "train_nll": 4.46036739762711,
+      "elapsed_seconds": 5.564061375014717,
+      "validation_nll": 5.061011791229248
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 23,
+      "train_nll": 4.455779075113634,
+      "elapsed_seconds": 5.767939833021956,
+      "validation_nll": 5.059818744659424
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 24,
+      "train_nll": 4.450515383623951,
+      "elapsed_seconds": 5.962374249997083,
+      "validation_nll": 5.061501502990723
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 25,
+      "train_nll": 4.445702929225546,
+      "elapsed_seconds": 6.153942833014298,
+      "validation_nll": 5.057090759277344
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 26,
+      "train_nll": 4.44264038295217,
+      "elapsed_seconds": 6.364069708011812,
+      "validation_nll": 5.065096855163574
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 27,
+      "train_nll": 4.44010751769674,
+      "elapsed_seconds": 6.5662192910094745,
+      "validation_nll": 5.057689189910889
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 28,
+      "train_nll": 4.437015034664302,
+      "elapsed_seconds": 6.774001083016628,
+      "validation_nll": 5.056179523468018
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 29,
+      "train_nll": 4.432874492790245,
+      "elapsed_seconds": 6.979383041005349,
+      "validation_nll": 5.058564186096191
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 30,
+      "train_nll": 4.428928914498991,
+      "elapsed_seconds": 7.184666707995348,
+      "validation_nll": 5.06085205078125
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 1,
+      "train_nll": 5.028839025022027,
+      "elapsed_seconds": 0.2924867089895997,
+      "validation_nll": 5.320326805114746
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 2,
+      "train_nll": 4.758331599900239,
+      "elapsed_seconds": 0.6222238339832984,
+      "validation_nll": 5.218450546264648
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 3,
+      "train_nll": 4.677582251335143,
+      "elapsed_seconds": 0.9304522500024177,
+      "validation_nll": 5.180078983306885
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 4,
+      "train_nll": 4.628175275840595,
+      "elapsed_seconds": 1.2695990839856677,
+      "validation_nll": 5.141263484954834
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 5,
+      "train_nll": 4.588423787543632,
+      "elapsed_seconds": 1.6847533749823924,
+      "validation_nll": 5.118948459625244
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 6,
+      "train_nll": 4.558543002908,
+      "elapsed_seconds": 2.0399274170049466,
+      "validation_nll": 5.111032009124756
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 7,
+      "train_nll": 4.535493604574882,
+      "elapsed_seconds": 2.4006552920036484,
+      "validation_nll": 5.100062847137451
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 8,
+      "train_nll": 4.516412608945926,
+      "elapsed_seconds": 2.7671954589895904,
+      "validation_nll": 5.081963539123535
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 9,
+      "train_nll": 4.50140258940995,
+      "elapsed_seconds": 3.0819987499853596,
+      "validation_nll": 5.078625679016113
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 10,
+      "train_nll": 4.486923346444373,
+      "elapsed_seconds": 3.3698762919811998,
+      "validation_nll": 5.062991619110107
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 11,
+      "train_nll": 4.475452315625805,
+      "elapsed_seconds": 3.6491790000000037,
+      "validation_nll": 5.068722724914551
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 12,
+      "train_nll": 4.464662152349553,
+      "elapsed_seconds": 3.954510458977893,
+      "validation_nll": 5.071401119232178
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 13,
+      "train_nll": 4.457865748125548,
+      "elapsed_seconds": 4.271128583990503,
+      "validation_nll": 5.058006286621094
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 14,
+      "train_nll": 4.449916177936074,
+      "elapsed_seconds": 4.582235042005777,
+      "validation_nll": 5.058903694152832
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 15,
+      "train_nll": 4.442022615954325,
+      "elapsed_seconds": 4.872625291987788,
+      "validation_nll": 5.057988166809082
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 16,
+      "train_nll": 4.434924732284218,
+      "elapsed_seconds": 5.1872086669900455,
+      "validation_nll": 5.058444976806641
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 17,
+      "train_nll": 4.429338413952509,
+      "elapsed_seconds": 5.590394833998289,
+      "validation_nll": 5.0566277503967285
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 18,
+      "train_nll": 4.423171338708578,
+      "elapsed_seconds": 5.909384667000268,
+      "validation_nll": 5.053979873657227
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 19,
+      "train_nll": 4.416835274175634,
+      "elapsed_seconds": 6.20847770900582,
+      "validation_nll": 5.056852340698242
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 20,
+      "train_nll": 4.4126071615888165,
+      "elapsed_seconds": 6.485096291988157,
+      "validation_nll": 5.055795192718506
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 21,
+      "train_nll": 4.406082824169309,
+      "elapsed_seconds": 6.739554125000723,
+      "validation_nll": 5.058483123779297
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 22,
+      "train_nll": 4.400967679649968,
+      "elapsed_seconds": 7.007574416988064,
+      "validation_nll": 5.064519882202148
+    },
+    {
+      "phase": "selection",
+      "mode": "tabular",
+      "width": 128,
+      "seed": 0,
+      "epoch": 23,
+      "train_nll": 4.393498103245928,
+      "elapsed_seconds": 7.288591249991441,
+      "validation_nll": 5.060425281524658
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 1,
+      "train_nll": 5.5429265108587495,
+      "elapsed_seconds": 0.23601000002236106
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 2,
+      "train_nll": 5.278707315034763,
+      "elapsed_seconds": 0.5062422500050161
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 3,
+      "train_nll": 5.182246717567483,
+      "elapsed_seconds": 0.8073517500015441
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 4,
+      "train_nll": 5.119825154400358,
+      "elapsed_seconds": 1.0708206250274088
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 5,
+      "train_nll": 5.080362226293625,
+      "elapsed_seconds": 1.3582795830152463
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 6,
+      "train_nll": 5.052264039745456,
+      "elapsed_seconds": 1.89502625001478
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 7,
+      "train_nll": 5.031795135920009,
+      "elapsed_seconds": 2.259977541019907
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 8,
+      "train_nll": 5.012610626920557,
+      "elapsed_seconds": 2.6409927910135593
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 9,
+      "train_nll": 4.999839901051417,
+      "elapsed_seconds": 3.0461717910075095
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 10,
+      "train_nll": 4.988714290687487,
+      "elapsed_seconds": 3.484042625001166
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 11,
+      "train_nll": 4.9784108927555915,
+      "elapsed_seconds": 4.217626625002595
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 12,
+      "train_nll": 4.969612497091661,
+      "elapsed_seconds": 4.992392041021958
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 13,
+      "train_nll": 4.962219367103023,
+      "elapsed_seconds": 5.333461208007066
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 14,
+      "train_nll": 4.955950660217265,
+      "elapsed_seconds": 5.64552104100585
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 15,
+      "train_nll": 4.949454602149947,
+      "elapsed_seconds": 5.929424250003649
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 16,
+      "train_nll": 4.945139608691433,
+      "elapsed_seconds": 6.2089101250167005
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 17,
+      "train_nll": 4.938913042824609,
+      "elapsed_seconds": 6.445581291016424
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 18,
+      "train_nll": 4.934048693951205,
+      "elapsed_seconds": 6.654423250001855
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 19,
+      "train_nll": 4.929302875862324,
+      "elapsed_seconds": 6.889191207999829
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 20,
+      "train_nll": 4.926423329731749,
+      "elapsed_seconds": 7.141329291014699
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 21,
+      "train_nll": 4.922632759062749,
+      "elapsed_seconds": 7.366192125016823
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 22,
+      "train_nll": 4.918050952670621,
+      "elapsed_seconds": 7.592061250004917
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 23,
+      "train_nll": 4.9147529435447,
+      "elapsed_seconds": 7.846795125020435
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 24,
+      "train_nll": 4.910931727156331,
+      "elapsed_seconds": 8.101662250002846
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 25,
+      "train_nll": 4.908537187024392,
+      "elapsed_seconds": 8.41252691601403
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 26,
+      "train_nll": 4.904024532412986,
+      "elapsed_seconds": 8.754279375018086
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 27,
+      "train_nll": 4.901680213230453,
+      "elapsed_seconds": 9.062288916000398
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 0,
+      "epoch": 28,
+      "train_nll": 4.90039274050674,
+      "elapsed_seconds": 9.403697625006316
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 1,
+      "train_nll": 5.538523447751871,
+      "elapsed_seconds": 0.3870697910024319
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 2,
+      "train_nll": 5.272335563899987,
+      "elapsed_seconds": 0.769740957999602
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 3,
+      "train_nll": 5.167866697085482,
+      "elapsed_seconds": 1.066825207992224
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 4,
+      "train_nll": 5.105427092854567,
+      "elapsed_seconds": 1.4689795830054209
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 5,
+      "train_nll": 5.069169275475689,
+      "elapsed_seconds": 1.8319254160160199
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 6,
+      "train_nll": 5.041594151489166,
+      "elapsed_seconds": 2.1291336659924127
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 7,
+      "train_nll": 5.018668642473473,
+      "elapsed_seconds": 2.432448583014775
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 8,
+      "train_nll": 5.000735163380951,
+      "elapsed_seconds": 2.823767499998212
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 9,
+      "train_nll": 4.984708278024642,
+      "elapsed_seconds": 3.1901818749902304
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 10,
+      "train_nll": 4.975412803267495,
+      "elapsed_seconds": 3.6779404999979306
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 11,
+      "train_nll": 4.966498759190462,
+      "elapsed_seconds": 4.060731208010111
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 12,
+      "train_nll": 4.955906889631887,
+      "elapsed_seconds": 4.397509250004077
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 13,
+      "train_nll": 4.9498677991215825,
+      "elapsed_seconds": 4.713481707993196
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 14,
+      "train_nll": 4.943220865393452,
+      "elapsed_seconds": 4.984194832999492
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 15,
+      "train_nll": 4.937982623888041,
+      "elapsed_seconds": 5.34050470800139
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 16,
+      "train_nll": 4.931463988798884,
+      "elapsed_seconds": 5.661422125005629
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 17,
+      "train_nll": 4.92626336191538,
+      "elapsed_seconds": 6.01453008298995
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 18,
+      "train_nll": 4.922012205459377,
+      "elapsed_seconds": 6.301868000009563
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 19,
+      "train_nll": 4.918768897395458,
+      "elapsed_seconds": 6.581583541003056
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 20,
+      "train_nll": 4.914206267363081,
+      "elapsed_seconds": 6.86796916599269
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 21,
+      "train_nll": 4.910803721086367,
+      "elapsed_seconds": 7.731860625004629
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 22,
+      "train_nll": 4.907540890134395,
+      "elapsed_seconds": 8.23709254100686
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 23,
+      "train_nll": 4.90497290153321,
+      "elapsed_seconds": 8.817094625002937
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 24,
+      "train_nll": 4.901005493646348,
+      "elapsed_seconds": 9.567013874999247
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 25,
+      "train_nll": 4.897354056100434,
+      "elapsed_seconds": 9.904112791002262
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 26,
+      "train_nll": 4.895570680360844,
+      "elapsed_seconds": 10.35466208300204
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 27,
+      "train_nll": 4.892673277762292,
+      "elapsed_seconds": 10.70206841599429
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 1,
+      "epoch": 28,
+      "train_nll": 4.890209220829402,
+      "elapsed_seconds": 11.078942708001705
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 1,
+      "train_nll": 5.530144147320687,
+      "elapsed_seconds": 0.41962733399122953
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 2,
+      "train_nll": 5.257106398321261,
+      "elapsed_seconds": 0.8431939590082038
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 3,
+      "train_nll": 5.1641634293093865,
+      "elapsed_seconds": 1.2910082919988781
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 4,
+      "train_nll": 5.110019389664176,
+      "elapsed_seconds": 1.66161529198871
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 5,
+      "train_nll": 5.076028120865242,
+      "elapsed_seconds": 2.0663215840177145
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 6,
+      "train_nll": 5.0477420852278625,
+      "elapsed_seconds": 2.4511101669922937
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 7,
+      "train_nll": 5.026759027639752,
+      "elapsed_seconds": 2.814342833997216
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 8,
+      "train_nll": 5.011997196712596,
+      "elapsed_seconds": 3.1814296249940526
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 9,
+      "train_nll": 4.997798280580424,
+      "elapsed_seconds": 4.098513000004459
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 10,
+      "train_nll": 4.987937108421701,
+      "elapsed_seconds": 4.904118667007424
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 11,
+      "train_nll": 4.979224142395744,
+      "elapsed_seconds": 5.250226083997404
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 12,
+      "train_nll": 4.971080829985226,
+      "elapsed_seconds": 5.5196074999985285
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 13,
+      "train_nll": 4.961350531485269,
+      "elapsed_seconds": 5.820879250008147
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 14,
+      "train_nll": 4.954898790065491,
+      "elapsed_seconds": 6.115220625011716
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 15,
+      "train_nll": 4.947808183732603,
+      "elapsed_seconds": 6.39899400001741
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 16,
+      "train_nll": 4.9439741899433045,
+      "elapsed_seconds": 6.67389308399288
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 17,
+      "train_nll": 4.937020523818595,
+      "elapsed_seconds": 6.919524500000989
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 18,
+      "train_nll": 4.934104641588394,
+      "elapsed_seconds": 7.171588750003139
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 19,
+      "train_nll": 4.929657103123499,
+      "elapsed_seconds": 7.534968708991073
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 20,
+      "train_nll": 4.9250417278508,
+      "elapsed_seconds": 7.901608749991283
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 21,
+      "train_nll": 4.92312316432191,
+      "elapsed_seconds": 8.265750042017316
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 22,
+      "train_nll": 4.917231596859096,
+      "elapsed_seconds": 8.629026500013424
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 23,
+      "train_nll": 4.914145264683226,
+      "elapsed_seconds": 8.993396917008795
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 24,
+      "train_nll": 4.910527871977073,
+      "elapsed_seconds": 9.266883250005776
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 25,
+      "train_nll": 4.908989212951974,
+      "elapsed_seconds": 9.529940209002234
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 26,
+      "train_nll": 4.9040031247178,
+      "elapsed_seconds": 9.777881999994861
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 27,
+      "train_nll": 4.9006546232118975,
+      "elapsed_seconds": 10.083675375004532
+    },
+    {
+      "phase": "refit",
+      "mode": "tabular",
+      "width": 64,
+      "seed": 2,
+      "epoch": 28,
+      "train_nll": 4.900149569191439,
+      "elapsed_seconds": 10.680146124999737
+    }
+  ],
+  "selection": {
+    "logistic": {
+      "selected_parameter": 0.1,
+      "candidates": [
+        {
+          "model": "logistic",
+          "horizon": 90,
+          "parameter": 0.1,
+          "validation_brier": 0.160174799350281,
+          "elapsed_seconds": 1.0834236670052633,
+          "selected": true
+        },
+        {
+          "model": "logistic",
+          "horizon": 90,
+          "parameter": 1.0,
+          "validation_brier": 0.16019410398010345,
+          "elapsed_seconds": 1.4168447920237668,
+          "selected": false
+        }
+      ]
+    },
+    "hist_boost": {
+      "selected_parameter": 15,
+      "candidates": [
+        {
+          "model": "hist_boost",
+          "horizon": 90,
+          "parameter": 7,
+          "validation_brier": 0.15679689729474156,
+          "elapsed_seconds": 8.253556374984328,
+          "selected": false
+        },
+        {
+          "model": "hist_boost",
+          "horizon": 90,
+          "parameter": 15,
+          "validation_brier": 0.15520197983884668,
+          "elapsed_seconds": 10.97496045799926,
+          "selected": true
+        }
+      ]
+    },
+    "neural": {
+      "chosen": {
+        "width": 64,
+        "epochs": 28,
+        "validation_brier_90": 0.15694337603904712
+      },
+      "candidates": [
+        {
+          "width": 64,
+          "epochs": 28,
+          "validation_brier_90": 0.15694337603904712
+        },
+        {
+          "width": 128,
+          "epochs": 18,
+          "validation_brier_90": 0.1570867011872978
+        }
+      ]
+    }
+  },
+  "selection_baselines": [
+    {
+      "model": "logistic",
+      "horizon": 90,
+      "parameter": 0.1,
+      "validation_brier": 0.160174799350281,
+      "elapsed_seconds": 1.0834236670052633,
+      "selected": true
+    },
+    {
+      "model": "logistic",
+      "horizon": 90,
+      "parameter": 1.0,
+      "validation_brier": 0.16019410398010345,
+      "elapsed_seconds": 1.4168447920237668,
+      "selected": false
+    },
+    {
+      "model": "hist_boost",
+      "horizon": 90,
+      "parameter": 7,
+      "validation_brier": 0.15679689729474156,
+      "elapsed_seconds": 8.253556374984328,
+      "selected": false
+    },
+    {
+      "model": "hist_boost",
+      "horizon": 90,
+      "parameter": 15,
+      "validation_brier": 0.15520197983884668,
+      "elapsed_seconds": 10.97496045799926,
+      "selected": true
+    }
+  ],
+  "protocol": {
+    "experiment": "notebook90-independent-v1",
+    "target": "90-day adoption-record CIF using update-time proxies",
+    "separate_from": "results/lifecycle_20261220/no_image (ongoing multimodal run)",
+    "horizon": 90,
+    "neural_width_candidates": [
+      64,
+      128
+    ],
+    "max_epochs": 30,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "baseline_tuning": "Validation IPCW Brier: logistic C=.1/1; boosting max_leaf_nodes=7/15 (150 iterations)",
+    "neural_selection": "Early stop by validation NLL, choose width by validation 90-day IPCW Brier; final refit uses selected epoch count",
+    "preprocessing": "Training-only medians, means/scales and categorical vocabulary; final preprocessing refit on train+validation",
+    "ensemble": "Arithmetic mean of three seed-specific neural joint probabilities; not mean rates or mean metrics",
+    "calibration": "No calibration fitted in this independent raw-model comparison; calibration cohort remains unused",
+    "test_use": "Fixed-model evaluation and permutation diagnostics only, no test-based tuning or feature selection",
+    "threads": 2,
+    "device": "cpu",
+    "feature_scope": "Structured allowlist only; no narrative, images, identity, outcome or duration inputs"
+  },
+  "run": {
+    "started_at": "2026-12-20T20:11:56.833501+09:00",
+    "completed_at": "2026-12-20T20:13:51.938505+09:00",
+    "elapsed_seconds": 115.10341016598977,
+    "device": "cpu",
+    "threads": 2,
+    "seeds": 3,
+    "python": "3.13.5",
+    "numpy": "2.3.0",
+    "torch": "2.12.1",
+    "sklearn": "1.7.1",
+    "source_sha256": {
+      "research/notebook_model_export.py": "af6bd2b891de476261554db1cf4d15f33c62d7f709d949681953d5a68f22b859",
+      "research/cpu_survival.py": "e0560befddb0d02a262f2cac8ae7fd2a63ea67907d517c11faa5f486d02372db",
+      "research/competing.py": "6cdae3048fb80d1304385c97d9ed6e0b93cfb6a8d0e490649e7780a1f39f6663"
+    },
+    "checkpoint_roundtrip": "all evaluation rows passed",
+    "source_files_unchanged": true
+  },
+  "model_labels": {
+    "AJ": "집단 평균 AJ",
+    "logistic": "로지스틱",
+    "hist_boost": "히스토그램 부스팅",
+    "nn_tabular_raw": "정형 신경망 앙상블"
+  },
+  "calibration_bins": [
+    {
+      "split": "test_seen",
+      "model": "AJ",
+      "horizon": 90,
+      "bin": 2,
+      "n": 16694,
+      "predicted": 0.2287883993621764,
+      "observed": 0.2355936264526177
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 0,
+      "n": 3355,
+      "predicted": 0.06575625438552891,
+      "observed": 0.08107302533532042
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 1,
+      "n": 4706,
+      "predicted": 0.15012515368419727,
+      "observed": 0.17637059073523162
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 2,
+      "n": 4761,
+      "predicted": 0.25137495356649403,
+      "observed": 0.2881747532031086
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 3,
+      "n": 2990,
+      "predicted": 0.3413283197771908,
+      "observed": 0.34013377926421406
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 4,
+      "n": 640,
+      "predicted": 0.4341857272114272,
+      "observed": 0.4625
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 5,
+      "n": 162,
+      "predicted": 0.5411143326526233,
+      "observed": 0.5123456790123457
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 6,
+      "n": 57,
+      "predicted": 0.6513418951248428,
+      "observed": 0.7368421052631579
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 7,
+      "n": 20,
+      "predicted": 0.741775397547955,
+      "observed": 0.9
+    },
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 8,
+      "n": 3,
+      "predicted": 0.8564429843311494,
+      "observed": 1.0
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 0,
+      "n": 3497,
+      "predicted": 0.07573842115220486,
+      "observed": 0.06863025450386046
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 1,
+      "n": 5150,
+      "predicted": 0.14462633140401582,
+      "observed": 0.16970873786407767
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 2,
+      "n": 3929,
+      "predicted": 0.2496893976883791,
+      "observed": 0.2748791040977348
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 3,
+      "n": 2518,
+      "predicted": 0.348110984736398,
+      "observed": 0.3617950754567117
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 4,
+      "n": 1245,
+      "predicted": 0.44399030397272415,
+      "observed": 0.4827309236947791
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 5,
+      "n": 336,
+      "predicted": 0.526797114688735,
+      "observed": 0.6309523809523809
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 6,
+      "n": 19,
+      "predicted": 0.6353473079992039,
+      "observed": 0.7894736842105263
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 0,
+      "n": 3253,
+      "predicted": 0.06867651983794486,
+      "observed": 0.06824469720258224
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 1,
+      "n": 5218,
+      "predicted": 0.14939775381018489,
+      "observed": 0.17573783058643158
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 2,
+      "n": 4430,
+      "predicted": 0.2488854562123769,
+      "observed": 0.2600451467268623
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 3,
+      "n": 2384,
+      "predicted": 0.34057499776109723,
+      "observed": 0.3615771812080537
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 4,
+      "n": 878,
+      "predicted": 0.4434730657723407,
+      "observed": 0.5034168564920274
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 5,
+      "n": 344,
+      "predicted": 0.5436715995196549,
+      "observed": 0.5988372093023255
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 6,
+      "n": 126,
+      "predicted": 0.639756635076831,
+      "observed": 0.6428571428571429
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 7,
+      "n": 44,
+      "predicted": 0.7404274439226863,
+      "observed": 0.7954545454545454
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 8,
+      "n": 17,
+      "predicted": 0.8292141323306006,
+      "observed": 0.9411764705882353
+    },
+    {
+      "split": "test_heldout",
+      "model": "AJ",
+      "horizon": 90,
+      "bin": 2,
+      "n": 4810,
+      "predicted": 0.22878839936217651,
+      "observed": 0.2492723492723493
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 0,
+      "n": 848,
+      "predicted": 0.06654104462588888,
+      "observed": 0.08726415094339622
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 1,
+      "n": 1375,
+      "predicted": 0.15064026334432665,
+      "observed": 0.1890909090909091
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 2,
+      "n": 1265,
+      "predicted": 0.24925245389668338,
+      "observed": 0.27035573122529644
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 3,
+      "n": 1034,
+      "predicted": 0.3464017660223862,
+      "observed": 0.36847195357833656
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 4,
+      "n": 174,
+      "predicted": 0.4375445228283221,
+      "observed": 0.5402298850574713
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 5,
+      "n": 55,
+      "predicted": 0.5482762330010953,
+      "observed": 0.509090909090909
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 6,
+      "n": 53,
+      "predicted": 0.6410209809794414,
+      "observed": 0.3018867924528302
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "horizon": 90,
+      "bin": 7,
+      "n": 6,
+      "predicted": 0.7260242942956673,
+      "observed": 0.6666666666666666
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 0,
+      "n": 985,
+      "predicted": 0.07515995238233715,
+      "observed": 0.09441624365482233
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 1,
+      "n": 1420,
+      "predicted": 0.14514196449715563,
+      "observed": 0.17464788732394365
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 2,
+      "n": 1154,
+      "predicted": 0.248390209407141,
+      "observed": 0.2833622183708839
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 3,
+      "n": 646,
+      "predicted": 0.3462055887350043,
+      "observed": 0.369969040247678
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 4,
+      "n": 441,
+      "predicted": 0.44148959015042033,
+      "observed": 0.4875283446712018
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 5,
+      "n": 158,
+      "predicted": 0.530346841036823,
+      "observed": 0.44936708860759494
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "horizon": 90,
+      "bin": 6,
+      "n": 6,
+      "predicted": 0.6301967695871156,
+      "observed": 1.0
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 0,
+      "n": 888,
+      "predicted": 0.0659361458381738,
+      "observed": 0.07432432432432433
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 1,
+      "n": 1385,
+      "predicted": 0.1488635928066069,
+      "observed": 0.18411552346570398
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 2,
+      "n": 1234,
+      "predicted": 0.24837347133164622,
+      "observed": 0.2860615883306321
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 3,
+      "n": 804,
+      "predicted": 0.34262899383762946,
+      "observed": 0.3793532338308458
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 4,
+      "n": 335,
+      "predicted": 0.4435043865823479,
+      "observed": 0.4208955223880597
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 5,
+      "n": 96,
+      "predicted": 0.5479555707392287,
+      "observed": 0.59375
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 6,
+      "n": 44,
+      "predicted": 0.6513009803557659,
+      "observed": 0.36363636363636365
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "bin": 7,
+      "n": 24,
+      "predicted": 0.7298739526112591,
+      "observed": 0.25
+    }
+  ],
+  "paired_cluster_bootstrap": [
+    {
+      "split": "test_seen",
+      "model": "logistic",
+      "reference": "AJ",
+      "horizon": 90,
+      "delta": -0.012609811626952206,
+      "lo": -0.016537184020997162,
+      "hi": -0.008757342370782023,
+      "clusters": 200,
+      "repeats": 500
+    },
+    {
+      "split": "test_seen",
+      "model": "hist_boost",
+      "reference": "AJ",
+      "horizon": 90,
+      "delta": -0.017919058841995922,
+      "lo": -0.022636058530335127,
+      "hi": -0.013439236133360595,
+      "clusters": 200,
+      "repeats": 500
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "reference": "AJ",
+      "horizon": 90,
+      "delta": -0.01827300242168941,
+      "lo": -0.023221065047298615,
+      "hi": -0.013693357566063286,
+      "clusters": 200,
+      "repeats": 500
+    },
+    {
+      "split": "test_heldout",
+      "model": "logistic",
+      "reference": "AJ",
+      "horizon": 90,
+      "delta": -0.011340776337187905,
+      "lo": -0.020384624746748372,
+      "hi": -0.0028548116469780623,
+      "clusters": 67,
+      "repeats": 500
+    },
+    {
+      "split": "test_heldout",
+      "model": "hist_boost",
+      "reference": "AJ",
+      "horizon": 90,
+      "delta": -0.015372773367872438,
+      "lo": -0.025408210077987017,
+      "hi": -0.005898892214345217,
+      "clusters": 67,
+      "repeats": 500
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "reference": "AJ",
+      "horizon": 90,
+      "delta": -0.01288627122815149,
+      "lo": -0.022398574658643457,
+      "hi": -0.002436421221727478,
+      "clusters": 67,
+      "repeats": 500
+    }
+  ],
+  "seed_metrics": [
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "seed": 0,
+      "n": 16694,
+      "known": 16694,
+      "effective_n": 16694.0,
+      "brier": 0.16280576316851228,
+      "logloss": 0.4980486171239529,
+      "auc": 0.7005717267243332,
+      "average_precision": 0.4294540662163667,
+      "predicted": 0.214244803738352,
+      "observed": 0.2355936264526177
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "seed": 0,
+      "n": 4810,
+      "known": 4810,
+      "effective_n": 4810.0,
+      "brier": 0.1763523292131126,
+      "logloss": 0.530084535999197,
+      "auc": 0.6769353857837314,
+      "average_precision": 0.3754843316503316,
+      "predicted": 0.22524870380119766,
+      "observed": 0.2492723492723493
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "seed": 1,
+      "n": 16694,
+      "known": 16694,
+      "effective_n": 16694.0,
+      "brier": 0.1621507345402526,
+      "logloss": 0.49567605348860855,
+      "auc": 0.7057257232773236,
+      "average_precision": 0.4310065040273708,
+      "predicted": 0.21678465399132302,
+      "observed": 0.2355936264526177
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "seed": 1,
+      "n": 4810,
+      "known": 4810,
+      "effective_n": 4810.0,
+      "brier": 0.17501870177761036,
+      "logloss": 0.5253367951085528,
+      "auc": 0.6849955041921993,
+      "average_precision": 0.3809746655225401,
+      "predicted": 0.22647886801020795,
+      "observed": 0.2492723492723493
+    },
+    {
+      "split": "test_seen",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "seed": 2,
+      "n": 16694,
+      "known": 16694,
+      "effective_n": 16694.0,
+      "brier": 0.16175913905940836,
+      "logloss": 0.4951227481194853,
+      "auc": 0.7055751923234672,
+      "average_precision": 0.4356506309070718,
+      "predicted": 0.21970722548868613,
+      "observed": 0.2355936264526177
+    },
+    {
+      "split": "test_heldout",
+      "model": "nn_tabular_raw",
+      "horizon": 90,
+      "seed": 2,
+      "n": 4810,
+      "known": 4810,
+      "effective_n": 4810.0,
+      "brier": 0.1739725222164312,
+      "logloss": 0.5240827936948016,
+      "auc": 0.6902433464238753,
+      "average_precision": 0.3887303233733054,
+      "predicted": 0.23062951997936204,
+      "observed": 0.2492723492723493
+    }
+  ],
+  "limitations": [
+    "실제 사건일 대신 최종 수정일을 사용한 후향적 대리 목표입니다.",
+    "입소 당시 피처 버전은 검증되지 않았으며 이미 살펴본 과거 평가 기간을 재사용합니다.",
+    "별도 90일 정형 실험입니다. 기존 CPU·멀티모달 실험과 수치·분할·학습량을 혼합하지 않습니다.",
+    "중요도는 고정된 학습 모델의 예측 의존도이며 인과효과나 입양 촉진 효과가 아닙니다.",
+    "상관된 피처는 서로 정보를 대체할 수 있고, 섞은 조합은 현실에 드물 수 있습니다.",
+    "반복 표준편차·범위는 섞기 무작위성만 나타내며 표본·재학습 신뢰구간이 아닙니다.",
+    "중요도 확인 이후 테스트 자료에 맞춰 피처 선택·모델 재튜닝을 하지 않았습니다.",
+    "기준 모델은 각 1회, 신경망은 3개 seed 확률 평균입니다. 모델 계열별 계산 예산은 다릅니다.",
+    "이번 실험에는 확률 보정·텍스트·사진을 사용하지 않았습니다. 검열 독립성 가정도 필요합니다."
+  ],
+  "code": [
+    {
+      "title": "학습 전용 전처리",
+      "source": "class TabularFeatures:\n    \"\"\"Explicit allowlist; no IDs, outcome, duration, edited narrative or photos.\n\n    Median imputation, scaling, and category dictionaries fit on training only.\n    Shelter identity is reserved for splitting; only a clinic-name flag is used.\n    Retrospective structured attributes are not certified intake-time attributes.\n    \"\"\"\n    categorical = {'animal_type': 8, 'breed': 64, 'color': 32,\n                   'sex': 8, 'neuter': 8, 'sido': 24}\n\n    @staticmethod\n    def numeric(df):\n        age = pd.to_numeric(df.age_years, errors='coerce').to_numpy(dtype=float, copy=True)\n        weight = pd.to_numeric(df.weight_kg, errors='coerce').to_numpy(dtype=float, copy=True)\n        age[(age < 0) | (age > 40)] = np.nan\n        weight[(weight < .05) | (weight > 80)] = np.nan\n        month = pd.to_datetime(df.intake_time).dt.month.to_numpy()\n        return np.column_stack([age, np.log1p(weight),\n            pd.to_numeric(df.under_60d, errors='coerce').to_numpy(float),\n            np.sin(2*np.pi*month/12), np.cos(2*np.pi*month/12),\n            df.care_name.fillna('').str.contains('병원').to_numpy(float)])\n\n    def fit(self, df):\n        x = self.numeric(df)\n        self.median = np.nanmedian(x, axis=0)\n        self.median = np.nan_to_num(self.median)\n        filled = np.where(np.isnan(x), self.median, x)\n        self.mean = filled.mean(0)\n        self.scale = filled.std(0)\n        self.scale[self.scale < 1e-6] = 1\n        base = ['age_years', 'log1p_weight_kg', 'under_60d',\n                'month_sin', 'month_cos', 'care_is_clinic']\n        self.names = base + [n+'_missing' for n in base]\n        self.categories = {}\n        for col, limit in self.categorical.items():\n            values = df[col].fillna('').astype(str)\n            counts = values[values != ''].value_counts()\n            self.categories[col] = counts.head(limit).index.tolist()\n            self.names += [col+'='+v for v in self.categories[col]]\n            self.names += [col+'=<missing>', col+'=<other>']\n        return self\n\n    def transform(self, df):\n        x = self.numeric(df)\n        missing = np.isnan(x)\n        chunks = [(np.where(missing, self.median, x)-self.mean)/self.scale,\n                  missing.astype(float)]\n        for col, values in self.categories.items():\n            raw = df[col].fillna('').astype(str)\n            chunks += [np.column_stack([raw.eq(v).to_numpy(float) for v in values]\n                + [raw.eq('').to_numpy(float), (~raw.isin(values+[''])).to_numpy(float)])]\n        result = np.column_stack(chunks).astype(np.float32)\n        if not np.isfinite(result).all():\n            raise ValueError('Nonfinite features')\n        return result\n\n    def state(self):\n        return dict(median=self.median.tolist(), mean=self.mean.tolist(),\n                    scale=self.scale.tolist(), categories=self.categories, names=self.names)\n\n    @classmethod\n    def from_state(cls, state):\n        obj = cls()\n        for key in ['median', 'mean', 'scale']:\n            setattr(obj, key, np.asarray(state[key]))\n        obj.categories, obj.names = state['categories'], state['names']\n        return obj\n"
+    },
+    {
+      "title": "실제 모델 학습·선택·재학습 과정",
+      "source": "def run_experiment(args):\n    start=time.monotonic(); started=datetime.now(ZoneInfo('Asia/Seoul')).isoformat()\n    out=Path(args.results).resolve(); out.mkdir(parents=True,exist_ok=False); (out/'models').mkdir()\n    torch.set_num_threads(args.threads)\n    source_paths=['research/notebook_model_export.py','research/cpu_survival.py','research/competing.py']\n    source_hashes={p:sha256(ROOT/p) for p in source_paths}\n    for p in source_paths:\n        dest=out/'source'/p; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes((ROOT/p).read_bytes())\n    parts,audit,data_hash,manifest_hash=load_parts(args.data,args.manifest,args.audit)\n    final=pd.concat([parts['train'],parts['validation']],ignore_index=True)\n    cutoffs=dict(train='2024-01-01',validation='2025-01-01',final_fit='2025-01-01',\n                 calibration='2025-07-01',test_seen='2026-12-20',test_heldout='2026-12-20')\n    labels={k:observed(v,cutoffs[k]) for k,v in parts.items()}\n    tf,ef=observed(final,cutoffs['final_fit']); t,e=labels['train']; vt,ve=labels['validation']\n    gt,gv,gf=CensoringKM().fit(t,e),CensoringKM().fit(vt,ve),CensoringKM().fit(tf,ef)\n    yt,wt=horizon_target(t,e,90,gt); yv,wv=horizon_target(vt,ve,90,gv); yf,wf=horizon_target(tf,ef,90,gf)\n    dev=TabularFeatures().fit(parts['train']); features=TabularFeatures().fit(final)\n    xt,xv,xf=dev.transform(parts['train']),dev.transform(parts['validation']),features.transform(final)\n    test_x={k:features.transform(parts[k]) for k in TEST_SPLITS}\n    write_json(out/'features.json',features.state())\n    print(dict(stage='data_ready',train=len(xt),validation=len(xv),final_train=len(xf),test={k:len(x) for k,x in test_x.items()},features=xf.shape[1]),flush=True)\n    protocol=dict(experiment='notebook90-independent-v1',target='90-day adoption-record CIF using update-time proxies',\n        separate_from='results/lifecycle_20261220/no_image (ongoing multimodal run)',horizon=90,\n        neural_width_candidates=[64,128],max_epochs=args.epochs,seeds=[0,1,2],\n        baseline_tuning='Validation IPCW Brier: logistic C=.1/1; boosting max_leaf_nodes=7/15 (150 iterations)',\n        neural_selection='Early stop by validation NLL, choose width by validation 90-day IPCW Brier; final refit uses selected epoch count',\n        preprocessing='Training-only medians, means/scales and categorical vocabulary; final preprocessing refit on train+validation',\n        ensemble='Arithmetic mean of three seed-specific neural joint probabilities; not mean rates or mean metrics',\n        calibration='No calibration fitted in this independent raw-model comparison; calibration cohort remains unused',\n        test_use='Fixed-model evaluation and permutation diagnostics only, no test-based tuning or feature selection',\n        threads=args.threads,device='cpu',feature_scope='Structured allowlist only; no narrative, images, identity, outcome or duration inputs')\n    write_json(out/'protocol.json',protocol)\n    selected={}; tuning=[]; fitted={}; history=[]\n    for family,candidates in [('logistic',[.1,1.]),('hist_boost',[7,15])]:\n        candidates_result=[]\n        def factory(param):\n            if family=='logistic': return LogisticRegression(C=param,max_iter=1000)\n            return HistGradientBoostingClassifier(max_iter=150,max_leaf_nodes=param,min_samples_leaf=50,\n                learning_rate=.06,l2_regularization=1.,early_stopping=False,random_state=0)\n        for param in candidates:\n            before=time.monotonic(); m=factory(param).fit(xt,yt,sample_weight=wt)\n            score=scores(yv,m.predict_proba(xv)[:,1],wv)['brier']\n            row=dict(model=family,horizon=90,parameter=param,validation_brier=score,elapsed_seconds=time.monotonic()-before)\n            tuning.append(row); candidates_result.append(row)\n            print(dict(stage='baseline_candidate',**row),flush=True)\n        chosen=min(candidates_result,key=lambda row:row['validation_brier'])['parameter']\n        selected[family]=dict(selected_parameter=chosen,candidates=candidates_result)\n        fitted[family]=factory(chosen).fit(xf,yf,sample_weight=wf)\n        for row in candidates_result: row['selected']=row['parameter']==chosen\n        print(dict(stage='baseline_refit',model=family,chosen=chosen),flush=True)\n    fitted['AJ']=float(aalen_johansen(tf,ef,[90])[0,1])\n    joblib.dump(fitted,out/'models/baselines.joblib',compress=3)\n    neural_choices=[]\n    for width in [64,128]:\n        m,hist,epoch=train_net(xt,t,e,width=width,epochs=args.epochs,validation=(xv,vt,ve),seed=0)\n        history += [dict(phase='selection',mode='tabular',width=width,seed=0,**r) for r in hist]\n        value=scores(yv,rates_to_probabilities(predict_rates(m,xv),[90])[:,0,1],wv)['brier']\n        neural_choices.append(dict(width=width,epochs=epoch,validation_brier_90=value))\n    chosen=min(neural_choices,key=lambda row:row['validation_brier_90'])\n    selected['neural']=dict(chosen=chosen,candidates=neural_choices)\n    neural=[]; seed_metrics=[]\n    targets={k:horizon_target(*labels[k],90,CensoringKM().fit(*labels[k])) for k in TEST_SPLITS}\n    for seed in range(3):\n        m,hist,_=train_net(xf,tf,ef,width=chosen['width'],epochs=chosen['epochs'],seed=seed)\n        history += [dict(phase='refit',mode='tabular',width=chosen['width'],seed=seed,**r) for r in hist]\n        torch.save(dict(config=m.config,state_dict=m.state_dict(),edges=EDGES.tolist(),causes=CAUSES,seed=seed),out/f'models/tabular_seed{seed}.pt')\n        neural.append(m)\n        for k,x in test_x.items():\n            y,w=targets[k]; p=rates_to_probabilities(predict_rates(m,x),[90])[:,0,1]\n            seed_metrics.append(dict(split=k,model='nn_tabular_raw',horizon=90,seed=seed,**scores(y,p,w)))\n        print(dict(stage='neural_refit',seed=seed,epochs=chosen['epochs']),flush=True)\n    pd.DataFrame(history).to_csv(out/'training_history.csv',index=False)\n    pd.DataFrame(tuning).to_csv(out/'selection_baselines.csv',index=False)\n    pd.DataFrame(seed_metrics).to_csv(out/'seed_metrics.csv',index=False)\n    write_json(out/'selection.json',selected)\n    def predict_all(x,baselines,members):\n        return dict(AJ=np.full(len(x),baselines['AJ']),logistic=baselines['logistic'].predict_proba(x)[:,1],\n            hist_boost=baselines['hist_boost'].predict_proba(x)[:,1],\n            nn_tabular_raw=np.mean([rates_to_probabilities(predict_rates(m,x),[90])[:,0,1] for m in members],axis=0))\n    original={k:predict_all(x,fitted,neural) for k,x in test_x.items()}\n    for k,pred in original.items(): np.savez_compressed(out/f'{k}_predictions.npz',**pred)\n    restored_features=TabularFeatures.from_state(json.loads((out/'features.json').read_text()))\n    restored=joblib.load(out/'models/baselines.joblib'); restored_neural=[]\n    for seed in range(3):\n        checkpoint=torch.load(out/f'models/tabular_seed{seed}.pt',map_location='cpu',weights_only=True)\n        m=PiecewiseRiskNet(**checkpoint['config']); m.load_state_dict(checkpoint['state_dict']); m.eval(); restored_neural.append(m)\n    predictors=dict(AJ=lambda x:np.full(len(x),restored['AJ']),\n        logistic=lambda x:restored['logistic'].predict_proba(x)[:,1],\n        hist_boost=lambda x:restored['hist_boost'].predict_proba(x)[:,1],\n        nn_tabular_raw=lambda x:np.mean([rates_to_probabilities(predict_rates(m,x),[90])[:,0,1] for m in restored_neural],axis=0))\n    groups=feature_groups(features.names); metrics=[]; importance=[]; verification=[]; calibration=[]; boots=[]\n    for split,oldx in test_x.items():\n        x=restored_features.transform(parts[split]); y,w=targets[split]\n        if not np.array_equal(x,oldx): raise ValueError('Preprocessor reload mismatch')\n        with np.load(out/f'{split}_predictions.npz',allow_pickle=False) as saved:\n            for model,predictor in predictors.items():\n                p=predictor(x); error=float(np.max(np.abs(saved[model]-p)))\n                original_score=scores(y,saved[model],w); measured=scores(y,p,w)\n                score_error=abs(original_score['brier']-measured['brier'])\n                if error>1e-7 or score_error>1e-9: raise ValueError('Checkpoint prediction or score mismatch')\n                verification.append(dict(split=split,model=model,max_prediction_difference=error,brier_difference=score_error,checked_rows=len(x),passed=True))\n                metrics.append(dict(split=split,model=model,horizon=90,**measured))\n                bins=np.minimum((p*10).astype(int),9)\n                for b in range(10):\n                    ix=(bins==b)&(w>0)\n                    if ix.any(): calibration.append(dict(split=split,model=model,horizon=90,bin=b,n=int(ix.sum()),\n                        predicted=float(np.average(p[ix],weights=w[ix])),observed=float(np.average(y[ix],weights=w[ix]))))\n                if model!='AJ':\n                    delta=w*((y-p)**2-(y-saved['AJ'])**2)\n                    boots.append(dict(split=split,model=model,reference='AJ',horizon=90,**bootstrap_delta(parts[split].care_id,delta)))\n                before=time.monotonic(); rows=grouped_importance(x,y,w,predictor,groups,repeats=args.repeats)\n                importance.extend(dict(split=split,model=model,horizon=90,**r) for r in rows)\n                print(dict(stage='importance_complete',split=split,model=model,seconds=round(time.monotonic()-before,2)),flush=True)\n    for name,rows in [('metrics',metrics),('calibration_bins',calibration),('paired_cluster_bootstrap',boots),('prediction_verification',verification)]:\n        pd.DataFrame(rows).to_csv(out/f'{name}.csv',index=False)\n    pd.DataFrame(importance).drop(columns='deltas').to_csv(out/'permutation_importance.csv',index=False)\n    if sha256(args.data)!=data_hash or sha256(args.manifest)!=manifest_hash: raise ValueError('Source data changed during run')\n    if any(sha256(ROOT/p)!=h for p,h in source_hashes.items()): raise ValueError('Source code changed during run')\n    import sklearn\n    execution=dict(started_at=started,completed_at=datetime.now(ZoneInfo('Asia/Seoul')).isoformat(),elapsed_seconds=time.monotonic()-start,\n        device='cpu',threads=args.threads,seeds=3,python=platform.python_version(),numpy=np.__version__,torch=torch.__version__,sklearn=sklearn.__version__,\n        source_sha256=source_hashes,checkpoint_roundtrip='all evaluation rows passed',source_files_unchanged=True)\n    write_json(out/'run.json',execution)\n    report=dict(schema_version='science-models-v1',meta=dict(experiment='notebook90-independent-v1',source_version='lifecycle-v1',run_path=str(out.relative_to(ROOT)),\n        generated_at=execution['completed_at'],horizon=90,repeats=args.repeats,seed=20261220,data_sha256=data_hash,manifest_sha256=manifest_hash,\n        split_counts=audit['split']['counts'],source_rows=audit['population']['master_rows'],eligible_rows=audit['population']['primary_eligible'],\n        final_train=len(final),feature_count=len(features.names),cutoffs=cutoffs,method='Grouped permutation; full heldout cohorts; IPCW Brier increase',\n        interval='Permutation SD/range, not a population confidence interval',elapsed_seconds=execution['elapsed_seconds'],\n        reproduce='OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv-research/bin/python -m research.notebook_model_export --results results/notebook90_new_run --output web/data/science_models.json',\n        model_comparison_scope='Independent 90-day structured-input experiment; not pooled with previous CPU or ongoing multimodal results'),\n        performance=metrics,importance=importance,verification=verification,feature_groups=[{k:v for k,v in g.items() if k!='indices'} for g in groups],\n        history=history,selection=selected,selection_baselines=tuning,protocol=protocol,run=execution,model_labels=LABELS,\n        calibration_bins=calibration,paired_cluster_bootstrap=boots,seed_metrics=seed_metrics,\n        limitations=['실제 사건일 대신 최종 수정일을 사용한 후향적 대리 목표입니다.',\n            '입소 당시 피처 버전은 검증되지 않았으며 이미 살펴본 과거 평가 기간을 재사용합니다.',\n            '별도 90일 정형 실험입니다. 기존 CPU·멀티모달 실험과 수치·분할·학습량을 혼합하지 않습니다.',\n            '중요도는 고정된 학습 모델의 예측 의존도이며 인과효과나 입양 촉진 효과가 아닙니다.',\n            '상관된 피처는 서로 정보를 대체할 수 있고, 섞은 조합은 현실에 드물 수 있습니다.',\n            '반복 표준편차·범위는 섞기 무작위성만 나타내며 표본·재학습 신뢰구간이 아닙니다.',\n            '중요도 확인 이후 테스트 자료에 맞춰 피처 선택·모델 재튜닝을 하지 않았습니다.',\n            '기준 모델은 각 1회, 신경망은 3개 seed 확률 평균입니다. 모델 계열별 계산 예산은 다릅니다.',\n            '이번 실험에는 확률 보정·텍스트·사진을 사용하지 않았습니다. 검열 독립성 가정도 필요합니다.'],\n        code=[dict(title='학습 전용 전처리',source=inspect.getsource(TabularFeatures)),\n              dict(title='실제 모델 학습·선택·재학습 과정',source=inspect.getsource(run_experiment)),\n              dict(title='피처 그룹 정의',source=inspect.getsource(feature_groups)),\n              dict(title='그룹 단위 섞기',source=inspect.getsource(permute_group)),\n              dict(title='IPCW Brier 기반 중요도',source=inspect.getsource(grouped_importance))])\n    report=plain(report); write_json(out/'science_models.json',report)\n    Path(args.output).parent.mkdir(parents=True,exist_ok=True); write_json(args.output,report)\n    print(dict(stage='complete',elapsed_seconds=execution['elapsed_seconds'],output=str(args.output)),flush=True)\n    return report\n"
+    },
+    {
+      "title": "피처 그룹 정의",
+      "source": "def feature_groups(names):\n    \"\"\"Partition each raw input's one-hot, missing-mask and derived columns.\"\"\"\n    result=[]; used=[]\n    for key,label,source,bases in GROUPS:\n        indices=[i for i,name in enumerate(names) if (name in bases or\n            name in [b+'_missing' for b in bases] or (not bases and name.startswith(key+'=')))]\n        if not indices: raise ValueError('Empty feature group: '+key)\n        result.append(dict(feature=key,label=label,source_columns=source,\n                           transformed_columns_count=len(indices),indices=indices)); used.extend(indices)\n    if sorted(used)!=list(range(len(names))): raise ValueError('Groups must partition all input columns exactly once')\n    return result\n"
+    },
+    {
+      "title": "그룹 단위 섞기",
+      "source": "def permute_group(x,indices,permutation):\n    \"\"\"Change only an entire input block; target, weights and row order stay fixed.\"\"\"\n    permutation=np.asarray(permutation)\n    if sorted(permutation.tolist())!=list(range(len(x))): raise ValueError('Expected a row permutation')\n    result=np.array(x,copy=True); result[:,indices]=x[permutation][:,indices]\n    return result\n"
+    },
+    {
+      "title": "IPCW Brier 기반 중요도",
+      "source": "def grouped_importance(x,y,w,predictor,groups,*,repeats=5,seed=20261220):\n    \"\"\"Positive delta means worse IPCW Brier after disrupting this input group.\n\n    SD/min/max measure permutation randomness, not population confidence or\n    fitting uncertainty. Whole transformed blocks preserve one-hot structure,\n    missing masks and related derivations; the preprocessor remains fixed.\n    \"\"\"\n    if repeats<2: raise ValueError('At least two repeats are needed')\n    y,w=np.asarray(y),np.asarray(w); base=scores(y,predictor(x),w)\n    permutations=[np.random.default_rng(seed+r).permutation(len(x)) for r in range(repeats)]\n    rows=[]\n    for group in groups:\n        losses=[]; auc_drops=[]\n        for perm in permutations:\n            measured=scores(y,predictor(permute_group(x,group['indices'],perm)),w)\n            losses.append(measured['brier'])\n            auc_drops.append(base['auc']-measured['auc'] if base['auc'] is not None and measured['auc'] is not None else np.nan)\n        delta=np.asarray(losses)-base['brier']\n        rows.append(dict(feature=group['feature'],label=group['label'],n=len(x),repeats=repeats,\n            baseline_brier=base['brier'],baseline_auc=base['auc'],permuted_brier_mean=float(np.mean(losses)),\n            delta_mean=float(delta.mean()),delta_std=float(delta.std(ddof=1)),delta_min=float(delta.min()),delta_max=float(delta.max()),\n            auc_drop_mean=float(np.mean(auc_drops)),auc_drop_std=float(np.std(auc_drops,ddof=1)),deltas=delta.tolist()))\n    return rows\n"
+    }
+  ]
+}

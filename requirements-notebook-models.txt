@@ -1,0 +1,8 @@
+# Offline notebook model reproduction; the Streamlit deployment uses requirements.txt.
+numpy==2.3.0
+pandas==2.3.0
+scipy==1.16.0
+scikit-learn==1.7.1
+torch==2.12.1
+joblib==1.5.1
+threadpoolctl==3.6.0

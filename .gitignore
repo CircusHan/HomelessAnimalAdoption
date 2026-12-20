@@ -15,3 +15,6 @@ web/dist/
 *.log
 # Duplicate source archive; the extracted research files are tracked instead.
 animal_adoption_survival.zip
+# Local notebook model runs contain checkpoints and per-record predictions.
+results/notebook_models_*/
+results/notebook90_*/
