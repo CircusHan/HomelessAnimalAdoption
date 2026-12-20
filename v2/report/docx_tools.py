@@ -92,3 +92,59 @@ def table(doc, rows, widths_in, header_rows=1, size=9, align=None, bold_rows=(),
 
 def page_break(doc):
     p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(0); p.add_run().add_break(WD_BREAK.PAGE); return p
+
+
+# ---------------------------------------------------------------- footnote (python-docx has no API for it)
+W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+
+
+def footnote_ref(paragraph, size=10):
+    """Put the reference mark for footnote 1 at the end of the paragraph."""
+    r = paragraph.add_run(); _style(r, size); rpr = r._r.get_or_add_rPr()
+    va = OxmlElement('w:vertAlign'); va.set(qn('w:val'), 'superscript'); rpr.append(va)
+    ref = OxmlElement('w:footnoteReference'); ref.set(qn('w:id'), '1'); r._r.append(ref)
+
+
+def write_footnote(path, text, size=8):
+    """Add word/footnotes.xml holding footnote 1 to a saved document."""
+    import shutil, zipfile
+    from xml.sax.saxutils import escape
+    rpr = (f'<w:rPr><w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}" w:eastAsia="{FONT}" w:cs="{FONT}"/>'
+           f'<w:sz w:val="{size * 2}"/><w:szCs w:val="{size * 2}"/>%s</w:rPr>')
+    SUP = '<w:vertAlign w:val="superscript"/>'
+    ppr = '<w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'
+    xml = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:footnotes xmlns:w="{W_NS}">'
+           f'<w:footnote w:type="separator" w:id="-1"><w:p>{ppr}<w:r><w:separator/></w:r></w:p></w:footnote>'
+           f'<w:footnote w:type="continuationSeparator" w:id="0"><w:p>{ppr}<w:r><w:continuationSeparator/></w:r></w:p></w:footnote>'
+           f'<w:footnote w:id="1"><w:p>{ppr}<w:r>{rpr % SUP}<w:footnoteRef/></w:r>'
+           f'<w:r>{rpr % ""}<w:t xml:space="preserve"> {escape(text)}</w:t></w:r></w:p></w:footnote></w:footnotes>')
+    tmp = str(path) + '.tmp'
+    with zipfile.ZipFile(path) as src, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            if item.is_dir() or item.filename == 'word/footnotes.xml': continue
+            data = src.read(item.filename)
+            if item.filename == '[Content_Types].xml' and b'footnotes+xml' not in data:
+                data = data.replace(b'</Types>', b'<Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/></Types>')
+            if item.filename == 'word/_rels/document.xml.rels' and b'relationships/footnotes' not in data:
+                data = data.replace(b'</Relationships>', b'<Relationship Id="rIdFootnotes1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" Target="footnotes.xml"/></Relationships>')
+            dst.writestr(item.filename, data)
+        dst.writestr('word/footnotes.xml', xml)
+    shutil.move(tmp, path)
+
+
+def background_picture(paragraph, path, width_in, x_in, y_in):
+    """Anchor a picture behind the text at a fixed position on the page (it takes no space in the layout)."""
+    from docx.oxml import parse_xml
+    run = paragraph.add_run(); run.add_picture(str(path), width=Inches(width_in))
+    inline = run._r.find('.//' + qn('wp:inline'))
+    cx, cy = inline.find(qn('wp:extent')).get('cx'), inline.find(qn('wp:extent')).get('cy')
+    wp = 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing'
+    anchor = parse_xml(
+        f'<wp:anchor xmlns:wp="{wp}" distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="0" '
+        f'behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>'
+        f'<wp:positionH relativeFrom="page"><wp:posOffset>{int(Inches(x_in))}</wp:posOffset></wp:positionH>'
+        f'<wp:positionV relativeFrom="page"><wp:posOffset>{int(Inches(y_in))}</wp:posOffset></wp:positionV>'
+        f'<wp:extent cx="{cx}" cy="{cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/></wp:anchor>')
+    for child in list(inline):
+        if child.tag != qn('wp:extent'): anchor.append(child)
+    inline.getparent().replace(inline, anchor)

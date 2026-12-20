@@ -8,7 +8,7 @@ from pathlib import Path
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 V2 = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from docx_tools import new_document, para, heading, subheading, caption, figure, table, page_break
+from docx_tools import new_document, para, heading, subheading, caption, figure, table, page_break, footnote_ref, write_footnote, background_picture
 
 R = lambda name: json.loads((V2 / 'results' / name).read_text())
 A, SEL, M, ST, AB, SY, SIM = (R(f) for f in ['data_audit.json', 'selection.json', 'metrics_main.json', 'exp_structure.json',
@@ -36,8 +36,8 @@ def build():
     share = lambda k: fs[k] / n_total
 
     # ------------------------------------------------------------------ title block
-    P('기계학습개론 2026 그룹 프로젝트 보고서', size=14, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT)
-    P('**제목:** 유기동물의 입양·안락사 확률은 입소 당일 공고만으로 예측할 수 있다', size=10, align=WD_ALIGN_PARAGRAPH.LEFT)
+    background_picture(P('기계학습개론 2026 그룹 프로젝트 보고서', size=14, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT), V2 / 'figures/gyeot_emblem.png', 1.2, 6.05, 0.12)
+    footnote_ref(P('**제목:** 유기동물의 입양·안락사 확률은 입소 당일 공고만으로 예측할 수 있다', size=10, align=WD_ALIGN_PARAGRAPH.LEFT))
     P('**팀원:** 한상민, 김재경, 최지한, 주이찬', size=10, align=WD_ALIGN_PARAGRAPH.LEFT)
     F = SY['fidelity']; U = SY['utility']; ntr = str(SY['n_generator_train'])
     ub = lambda key, n: sum(r['90']['brier'] for r in U[key][str(n)]) / len(U[key][str(n)])
@@ -53,18 +53,18 @@ def build():
 
     # ------------------------------------------------------------------ 1
     heading(doc, '1. 서론 (Introduction)')
-    P(f"2024년에 구조된 유실·유기동물 106,824마리 가운데 27.5%가 자연사하고 18.5%가 안락사되었다[1]. "
-      f"본 연구가 수집한 2023년 1월–2025년 9월 공고에서도 자연사 {pct(share('종료(자연사)'))}, 입양 {pct(share('종료(입양)'))}, 안락사 {pct(share('종료(안락사)'))}로 과반이 보호소에서 생을 마친다. "
-      f"공간과 인력이 한정된 보호소에서는 위험이 높은 개체를 일찍 식별하여 홍보·임시보호·치료를 먼저 배정하는 것이 현실적 수단이다.")
+    P(f"2024년에 구조된 유실·유기동물 106,824마리 중 27.5%가 자연사하고 18.5%가 안락사되었다[1]. "
+      f"본 연구의 2023년 1월–2025년 9월 공고에서도 자연사 {pct(share('종료(자연사)'))}, 입양 {pct(share('종료(입양)'))}, 안락사 {pct(share('종료(안락사)'))}로 과반이 보호소에서 생을 마친다. "
+      f"한정된 공간과 인력으로는 고위험 개체를 일찍 찾아 홍보·임시보호·치료를 먼저 배정해야 한다.")
     P(f"이 문제는 수백 건의 공고를 소수 인원이 관리하는 보호소 담당자와 지원 대상을 골라야 하는 봉사자·구조단체가 겪는다. "
       f"결과는 개체 특성·보호소·입소 시기의 비선형 상호작용으로 결정되어 고정 규칙으로 다루기 어렵다. "
       f"또한 최근 입소 개체는 결과가 아직 관측되지 않았고(검열) 입양은 반환·사망과 경쟁한다. 따라서 검열과 경쟁 사건을 우도에 반영하며 이질적인 정형 특징을 학습하는 모형이 필요하다.")
 
     # ------------------------------------------------------------------ 2
     heading(doc, '2. 관련 시스템 (Related Systems)')
-    P(f"**국가동물보호정보시스템·포인핸드.** 공공 API[2]와 포인핸드[4]는 공고의 조회·검색만 제공하지만, 본 시스템은 같은 공고에서 개체별 결과 확률과 우선 지원 목록을 산출한다. "
-      f"**PetFinder.my Adoption Prediction.** 이 Kaggle 대회[5]는 입양 속도를 다섯 등급으로 분류할 뿐 검열과 경쟁 사건(사망·반환)을 다루지 않으나, 본 연구는 생존 분석으로 임의 시점의 원인별 확률을 얻는다. "
-      f"**DeepHit**[6]은 신경망으로 이산시간 경쟁위험 분포를 추정한다. 본 연구는 같은 우도를 인-기간(person-period) 다항 분류로 환원하여[8] 부스팅 모형[9]을 쓰고 신경망과 직접 비교하였다.")
+    P(f"**국가동물보호정보시스템·포인핸드.** 공공 API[2]와 포인핸드[4]는 공고의 조회·검색만 제공하지만, 본 시스템은 개체별 결과 확률과 우선 지원 목록을 산출한다. "
+      f"**PetFinder.my Adoption Prediction.** 이 대회[5]는 입양 속도를 다섯 등급으로 분류할 뿐 검열과 경쟁 사건(사망·반환)을 다루지 않으나, 본 연구는 생존 분석으로 임의 시점의 원인별 확률을 얻는다. "
+      f"**DeepHit**[6]은 신경망으로 이산시간 경쟁위험 분포를 추정한다. 본 연구는 같은 우도를 인-기간(person-period) 다항 분류로 환원하여[8] 부스팅 모형[9]을 써서 신경망과 비교하였다.")
 
     # ------------------------------------------------------------------ 3
     heading(doc, '3. 시스템 개요 (System Overview)')
@@ -217,7 +217,9 @@ def build():
       f"원자료 SHA-256은 {A['source_sha256'][:16]}…이고, 집계 결과는 v2/results/*.json, 합성 공고 10만 건은 v2/data_synthetic/에 있다. "
       f"DT-GBM 초모수 탐색 격자는 잎 15/31/63, 잎당 최소 100/400건이며 검증 NLL은 {', '.join(f3(r['valid_nll']) for r in SEL['gbm']['grid'])}이었다.")
     out = V2 / 'report/GroupProjectReport_2026_Final.docx'
-    doc.save(out); print('saved', out)
+    doc.save(out)
+    write_footnote(out, '서비스 홈페이지: https://homeless.streamlit.app/')
+    print('saved', out)
 
 
 if __name__ == '__main__':
