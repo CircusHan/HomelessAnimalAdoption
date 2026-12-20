@@ -182,7 +182,7 @@ def main():
     parser.add_argument('--data', type=Path, default=ROOT / 'data/private_snapshots/lifecycle-2026-12-20/episodes.csv.gz')
     parser.add_argument('--manifest', type=Path, default=ROOT / 'data/private_snapshots/lifecycle-2026-12-20/split_manifest.csv.gz')
     parser.add_argument('--audit', type=Path, default=ROOT / 'results/lifecycle_20261220/data_audit.json')
-    parser.add_argument('--output', type=Path, default=ROOT / 'web/data/science_sensitivity.json')
+    parser.add_argument('--output', type=Path, default=ROOT / 'results/notebook_exploration_archive/science_sensitivity.json')
     parser.add_argument('--threads', type=int, default=2)
     args = parser.parse_args()
     if args.threads < 1:

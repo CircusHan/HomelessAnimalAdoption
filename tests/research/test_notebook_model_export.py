@@ -84,7 +84,7 @@ class ModelNotebookTests(unittest.TestCase):
         self.assertAlmostEqual(result['hi'],.1); self.assertEqual(result['clusters'],3)
 
     def test_saved_public_artifact_matches_frozen_dataset_and_parity(self):
-        path=ROOT/'web/data/science_models.json'
+        path=ROOT/'results/notebook_exploration_archive/science_models.json'
         if not path.exists(): self.skipTest('full experiment artifact not generated yet')
         report=json.loads(path.read_text())
         self.assertEqual(report['meta']['source_rows'],285777)

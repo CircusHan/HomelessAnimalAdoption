@@ -65,18 +65,20 @@ class ExplainedNotebookScreenTests(unittest.TestCase):
             self.assertIn(required, text)
 
     def test_model_filter_updates_the_explanation_values(self):
+        from web.notebook_v2 import performance_summary
+
         app = AppTest.from_file(str(ROOT / 'streamlit_app.py'), default_timeout=30)
         app.query_params['page'] = 'notebook'
         app.run()
-        for split in ['test_seen', 'test_heldout']:
-            app.selectbox(key='model_split').select(split).run()
-            self.assertEqual(len(app.exception), 0, [e.message for e in app.exception])
-            models = json.loads((ROOT / 'web/data/science_models.json').read_text())
-            best = min((r for r in models['performance'] if r['split'] == split), key=lambda r: r['brier'])
-            current = '\n'.join(item.value for item in app.markdown
-                                if '현재 선택한 집합의 가장 낮은' in item.value)
-            self.assertIn(models['model_labels'][best['model']], current)
-            self.assertIn(f"{best['brier']:.5f}", current)
+        v2 = json.loads((ROOT / 'web/data/v2_notebook.json').read_text())
+        for split in ['test_seen', 'test_unseen']:
+            for horizon in [30, 180]:
+                app.selectbox(key='v2_split').select(split).run()
+                app.select_slider(key='v2_horizon').set_value(horizon).run()
+                self.assertEqual(len(app.exception), 0, [e.message for e in app.exception])
+                text = '\n'.join(item.value for item in app.markdown)
+                self.assertIn(performance_summary(v2, split, horizon), text)
+                self.assertIn(f"{v2['metrics'][split]['adoption'][str(horizon)]['DT-GBM']['brier']:.4f}", text)
 
 
 class CleaningAndConclusionEvidenceTests(unittest.TestCase):
@@ -102,77 +104,60 @@ class CleaningAndConclusionEvidenceTests(unittest.TestCase):
         from web.notebook_findings import conclusion_markdown
 
         text = conclusion_markdown(self.report)
-        rows = self.report['models']['performance']
-        for model in ['nn_tabular_raw', 'hist_boost']:
-            for split in ['test_seen', 'test_heldout']:
-                value = next(r['brier'] for r in rows if r['model'] == model and r['split'] == split)
-                self.assertIn(f'{value:.4f}', text)
+        metrics = self.report['v2']['metrics']
+        for split in ['test_seen', 'test_unseen']:
+            for model in ['DT-GBM', 'DT-MLP']:
+                self.assertIn(f"{metrics[split]['adoption']['90'][model]['brier']:.4f}", text)
+        self.assertIn(f"{metrics['test_seen']['adoption']['90']['AJ']['brier']:.4f}", text)
         for required in ['수정일', '입소 당시', '실제 입양·종료일', '재검증',
-                         '입양이 늘어난다는 뜻은 아닙니다', '합성']:
+                         '입양이 늘어난다는 뜻이 아닙니다', '합성', '어떻게 만들었는가', '수량은 충분한가']:
             self.assertIn(required, text)
 
     def test_conclusion_uses_the_report_values(self):
         from web.notebook_findings import conclusion_markdown
 
         changed = json.loads(json.dumps(self.report))
-        for row in changed['models']['performance']:
-            if row['split'] == 'test_heldout' and row['model'] == 'hist_boost':
-                row['brier'] = .1
-        self.assertIn('부스팅 0.1000', conclusion_markdown(changed))
+        changed['v2']['metrics']['test_seen']['adoption']['90']['DT-GBM']['brier'] = .1
+        self.assertIn('채택 모형 0.1000', conclusion_markdown(changed))
 
 
 class ModelExplanationValueTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.models = json.loads((ROOT / 'web/data/science_models.json').read_text())
+        cls.v2 = json.loads((ROOT / 'web/data/v2_notebook.json').read_text())
 
     def test_metric_explanations_follow_each_selected_cohort(self):
-        from web.notebook_models import _metric_finding
+        from web.notebook_v2 import performance_frame, performance_summary, MODELS
 
-        performance = pd.DataFrame(self.models['performance'])
-        performance['model_label'] = performance['model'].map(self.models['model_labels'])
-        winners = []
-        for split in ['test_seen', 'test_heldout']:
-            frame = performance[performance['split'] == split]
-            best = frame.loc[frame['brier'].idxmin()]
-            winners.append(best['model'])
-            explanation = _metric_finding(frame, 'brier')
-            self.assertIn(best['model_label'], explanation)
-            self.assertIn(f"{best['brier']:.5f}", explanation)
-            baseline = frame.loc[frame['model'] == 'AJ', 'brier'].iloc[0]
-            self.assertIn(f"{(baseline - best['brier']) / baseline:.1%}", explanation)
-            best_auc = frame.loc[frame['auc'].idxmax()]
-            auc_explanation = _metric_finding(frame, 'auc')
-            self.assertIn(best_auc['model_label'], auc_explanation)
-            self.assertIn(f"{best_auc['auc']:.4f}", auc_explanation)
-        self.assertEqual(winners, ['nn_tabular_raw', 'hist_boost'])
+        seen = set()
+        for split in ['test_seen', 'test_unseen']:
+            for horizon in [30, 90, 180]:
+                frame = performance_frame(self.v2, split, horizon)
+                block = self.v2['metrics'][split]['adoption'][str(horizon)]
+                self.assertEqual(list(frame['Brier']), [block[m]['brier'] for m in MODELS])
+                summary = performance_summary(self.v2, split, horizon)
+                self.assertIn(f"{block['DT-GBM']['brier']:.4f}", summary)
+                self.assertIn(f"{block['AJ']['brier']:.4f}", summary)
+                self.assertIn(MODELS[min(MODELS, key=lambda m: block[m]['brier'])], summary)
+                seen.add(summary)
+        self.assertEqual(len(seen), 6)
 
     def test_metric_explanation_is_computed_not_frozen_in_prose(self):
-        from web.notebook_models import _metric_finding
+        from web.notebook_v2 import performance_summary
 
-        frame = pd.DataFrame([
-            {'model': 'AJ', 'model_label': '기준 모델', 'brier': .2, 'auc': .5},
-            {'model': 'logistic', 'model_label': '바뀐 최적 모델', 'brier': .15, 'auc': .81},
-        ])
-        result = _metric_finding(frame, 'brier')
-        self.assertIn('바뀐 최적 모델', result)
-        self.assertIn('0.15000', result)
-        self.assertIn('25.0%', result)
-        self.assertIn('0.8100', _metric_finding(frame, 'auc'))
+        changed = json.loads(json.dumps(self.v2))
+        changed['metrics']['test_seen']['adoption']['90']['DT-Logit']['brier'] = .05
+        self.assertIn('가법 로짓', performance_summary(changed, 'test_seen', 90).split('가장 낮은 모형은')[1])
 
-    def test_importance_explanation_matches_selected_model_and_cohort(self):
-        from web.notebook_models import _importance_finding
+    def test_ablation_explanation_matches_selected_cohort(self):
+        from web.notebook_v2 import ablation_frame, ABLATIONS
 
-        importance = pd.DataFrame(self.models['importance'])
-        for split in ['test_seen', 'test_heldout']:
-            for model in ['hist_boost', 'nn_tabular_raw']:
-                frame = importance[(importance['split'] == split) & (importance['model'] == model)]
-                top = frame.loc[frame['delta_mean'].idxmax()]
-                explanation = _importance_finding(frame, self.models['model_labels'][model])
-                self.assertIn(top['label'], explanation)
-                self.assertIn(f"{top['baseline_brier']:.5f}", explanation)
-                self.assertIn(f"{top['delta_mean']:+.5f}", explanation)
-                self.assertIn(f"{top['delta_std']:.5f}", explanation)
+        for split in ['test_seen', 'test_unseen']:
+            frame = ablation_frame(self.v2, split)
+            self.assertEqual(len(frame), len(ABLATIONS))
+            for row in frame.to_dict('records'):
+                self.assertLessEqual(row['lo'], row['hi'])
+                self.assertAlmostEqual(row['Brier'] - self.v2['ablation']['full'][split]['90']['brier'], row['Brier 변화'], delta=6e-4)
 
 
 class ExplainedDownloadTests(unittest.TestCase):
@@ -186,9 +171,10 @@ class ExplainedDownloadTests(unittest.TestCase):
                              if cell['cell_type'] == 'markdown')
         self.assertIn(conclusion_markdown(report), markdown)
         self.assertIn(project_context_markdown(report), markdown)
-        self.assertIn('정답률이나 오류율이 아닙니다', markdown)
-        self.assertIn('정확도가 아닙니다', markdown)
-        self.assertIn('셔플', markdown)
+        for required in ['Brier와 ECE는 낮을수록', '보호소 단위 재표집', '남는 한계']:
+            self.assertIn(required, markdown)
+        self.assertEqual(document['cells'][2]['cell_type'], 'code')
+        self.assertIn('DT-GBM', ''.join(document['cells'][2]['source']))
 
     def test_download_runs_all_public_aggregate_code_cells(self):
         from web.science_notebook import build_notebook, load_report

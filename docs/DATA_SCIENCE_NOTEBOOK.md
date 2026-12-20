@@ -13,16 +13,18 @@
 5. 결측·평균·표준편차·중앙값·분포의 변화와 지역별 제외 편중
 6. 그룹별 최종 입양 상태 비율과 Wilson 95% 구간, Spearman 상관
 7. bias-corrected Cramér V를 사용한 피처 연관도 순위
-8. 실제 전처리·모델 학습 흐름, 후보 설정 선택, 에포크별 학습·검증 곡선
-9. 동일 90일 목표의 AJ·로지스틱 회귀·부스팅·신경망 성능 비교
-10. 모델·기관 그룹별 순열 중요도와 저장 모델 재현 검증
-11. 교수·조교 관점의 설계 검토: 전체 분할 회계, 검열 진단, 직접 모델 비교 구간, 검증 전용 민감도 실험, 수학 검증
+8. 왜 이산시간 경쟁위험 구조인지, 후보 모형 6개의 역할, 기준 시점·분할, 검증 집합에서의 설정 선택
+9. 기존 보호소·제외 보호소 시험에서의 30·90·180일 성능(Brier·AUC·ECE, 보호소 단위 95% 구간), 다섯 원인의 동시 예측, 보정 곡선, 학습 구조 × 이력 길이 실험
+10. 입력 묶음을 빼거나 더해 다시 학습한 결과(보호소·지역, 개체 특성, 설명문, 사진)
+11. 단위 테스트·모의 자료 복원·수정일 민감도와 합성 공고의 생성 방법·유사성·수량
 12. 실행 가능한 Jupyter 노트북과 공개 집계 JSON 다운로드
-13. 핵심 발견, 설계·구현 검증, 데이터 한계와 개선 우선순위, 합성 데이터 검증 계획
+13. 핵심 발견, 설계·구현 검증, 데이터 한계와 개선 우선순위, 합성 데이터의 근거
+
+8–11장과 결론은 최종 보고서와 같은 실험(`v2/`, 주 모형 DT-GBM)의 결과이며 [결과 전망 페이지](https://homeless.streamlit.app/?page=prognosis)의 모형과 같습니다.
 
 전체 원자료와 정제 마스터는 285,777행입니다. 시간 분석 적격 250,225행과 제외 35,552행을 구분하며 원자료 행을 삭제하지 않습니다. 정제 전 수치 통계는 보존된 원문을 수치로 해석하되 범위 규칙을 적용하기 전의 값입니다. 원문 공란, 수치 해석 불가, 정제 후 결측을 각각 표시합니다.
 
-최종 입양 상태 비율은 미래 입양 확률이나 기간별 누적발생률이 아닙니다. 7장의 피처 순위는 단변량 연관 강도입니다. 10장의 순열 중요도는 학습된 모델의 예측 기여를 별도로 측정하며, 둘 다 인과효과가 아닙니다. 기간은 최종 수정일 기반의 대리값입니다.
+최종 입양 상태 비율은 미래 입양 확률이나 기간별 누적발생률이 아닙니다. 7장의 피처 순위는 단변량 연관 강도입니다. 10장은 입력 묶음을 빼고 다시 학습해 예측 기여를 별도로 측정하며, 둘 다 인과효과가 아닙니다. 기간은 최종 수정일 기반의 대리값입니다.
 
 ## 실행과 갱신
 
@@ -34,7 +36,7 @@ streamlit run streamlit_app.py
 python -m research.notebook_export
 ```
 
-집계 생성기는 마스터의 SHA-256·행 수·ID 유일성·적격 행 수를 감사 결과와 대조합니다. 웹 서버는 `web/data/science_notebook.json`과 `web/data/science_models.json`만 읽으며 원자료나 비공개 디렉터리에 접근하지 않습니다. 웹 실행에는 모델 학습이나 API 인증키가 필요하지 않습니다. 모델 집계와 EDA의 원자료 해시가 다르면 표시를 중단합니다.
+집계 생성기는 마스터의 SHA-256·행 수·ID 유일성·적격 행 수를 감사 결과와 대조합니다. 웹 서버는 `web/data/science_notebook.json`과 `web/data/v2_notebook.json`만 읽으며 원자료나 비공개 디렉터리에 접근하지 않습니다. 웹 실행에는 모델 학습이나 API 인증키가 필요하지 않습니다. 모델 집계와 EDA의 원자료 해시가 다르면 표시를 중단합니다.
 
 Jupyter 다운로드에는 같은 공개 집계가 내장되어 있습니다. pandas·matplotlib·IPython 환경에서 Run All을 실행하면 원자료나 네트워크 연결 없이 분석 표와 그래프를 다시 만들 수 있습니다. 원자료 정제 코드는 설명 셀에 보존하며, 원자료 정제 재실행에는 로컬 비공개 수집본이 필요합니다.
 
@@ -49,51 +51,18 @@ python -m unittest discover -s tests/research -p test_notebook_export.py -v
 
 ## 모델 실험과 해석
 
-`notebook90-independent-v1`은 동일 lifecycle 마스터와 기관 분할을 사용한 독립 정형 데이터 실험입니다. 기존 CPU 실험이나 텍스트·사진 실험의 결과를 섞지 않았습니다. 2023년 76,830건에서 전처리와 후보 모델을 학습하고 2024년 상반기 36,681건에서 설정을 선택합니다. 학습+검증 113,511건으로 다시 적합한 뒤, 2025년 7–9월의 기존 기관 16,694건과 학습 제외 기관 4,810건을 별도로 평가합니다. Calibration 집합은 보정 전 비교에 사용하지 않습니다.
+모델 장은 `v2/results/*.json`을 `python v2/src/export_web.py`로 묶은 `web/data/v2_notebook.json`을 읽습니다. 화면의 모든 수치는 이 파일에서 계산하며, 탐색 집계와 원자료 SHA-256·행 수·적격 행 수가 다르면 표시를 중단합니다.
 
-AJ 공통 기준선, IPCW 로지스틱 회귀, 히스토그램 부스팅, 6원인 경쟁위험 신경망을 비교합니다. 신경망은 검증 NLL로 조기 종료하고 검증 90일 Brier로 너비를 선택합니다. 최종 결과는 3개 시드의 확률 평균입니다. 성능표에는 Brier, ROC AUC, Log loss, Average precision과 분모를 표시합니다. 시험 결과는 튜닝이나 피처 선택에 사용하지 않습니다.
-
-순열 중요도는 동일 시험 집합에서 학습된 모델·정답·가중치를 고정하고, 원본 피처별 변환 열을 함께 섞는 5회 반복입니다. `ΔBrier = 셔플 후 Brier - 원래 Brier`; 오차선은 ±1 셔플 표준편차이며 모집단의 95% 신뢰구간이 아닙니다. 관련 피처는 서로를 대신할 수 있고 셔플이 드문 조합을 만들 수 있습니다. AJ는 개별 피처를 쓰지 않아 중요도가 0입니다. 저장 모델 재로딩의 전행 예측값과 성능 일치도 검증합니다.
-
-학습 재현에는 `requirements-notebook-models.txt` 환경과 비공개 수집본이 필요합니다. 새 결과 경로를 지정합니다. 실제 실행 명령과 전처리·학습·중요도 소스는 웹의 실험 코드와 다운로드 노트북에도 포함됩니다.
-
-```sh
-python -m pip install -r requirements-notebook-models.txt
-OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m research.notebook_model_export --results results/notebook90_new_run --output web/data/science_models.json
-python -m unittest discover -s tests -p test_notebook_models.py -v
-python -m unittest discover -s tests/research -p test_notebook_model_export.py -v
-```
-
-상단에는 실제 집계 기반 결과 요약과 5단계 바로가기를 두고, 13개 섹션 목차·모바일 지표 배치·일관된 그래프 색상·접이식 상세 증거를 제공합니다. 다운로드 노트북의 Run All은 공개 집계에서 학습 곡선·성능표·중요도 그래프까지 재현하며, 비공개 원자료로 모델을 다시 학습하는 작업과 구분합니다.
-
-
-## 읽는 법과 프로젝트 설계 근거
-
-모든 주요 그래프에 읽는 법·현재 선택값의 결과·해석 범위를 함께 표시합니다. 범주/수치 분포, 품질 진단, 그룹 비율, 상관, Cramér V, 학습 NLL, Brier/AUC/AP/log loss, 기관 bootstrap, seed 변동, 확률 일치, 순열 중요도를 구분합니다. 다운로드 노트북에도 설명과 결론이 포함됩니다.
-
-정제 비교 그래프는 원문 빈칸 → 수치 해석 후 → 범위 검사 후의 3단계를 같은 285,777행에서 비교합니다. 기존의 정제 전 막대가 안 보인 원인은 실제 값이 0이었기 때문입니다. 이제 중간 단계와 0건의 점·숫자를 모두 표시합니다. 연령 0→38→2,524, 체중 0→672→1,254, 관측기간 0→0→0을 보존합니다. 결측 증가와 기록 삭제는 다른 개념이며, 날짜 결측이 없다고 실제 사건일이 정확한 것은 아닙니다.
-
-프로젝트는 현실 기록의 노이즈를 처리하는 설계, 모델 선택 이유와 가정, 학습·검증 통제, 계산 재현 근거를 중심으로 설명합니다. 단순 모델도 타당한 선택이며 복잡한 모델의 일괄적 우위를 주장하지 않습니다. 합성 데이터는 이번 4모델 실험에 사용하지 않았고, 사용 시 필요한 생성 과정·결합 분포 유사성·수량별 학습 곡선 검증을 후속 계획으로 명시합니다.
-
-노트북 전용 스타일은 흰색 배경·차콜 텍스트·슬레이트/블루 강조색을 사용합니다. 기존 전역 설정이나 홈페이지 디자인은 변경하지 않습니다.
-
-## 방법론 리뷰와 추가 검증
-
-`web/data/science_review.json`은 기존 모델·원자료를 수정하지 않은 사후 감사 집계입니다. 전체 285,777행의 분할 합계, 실제 접수일 범위와 관측 마감일, 주 평가 포함률(21,504/22,366), 제외된 시험 862건과 미사용 자료를 설명합니다. 보정 집합은 **2024년 하반기 35,924건**이며, **2025년 상반기 공백 40,815건**과 구분합니다.
-
-후보 학습에서만 90일 이전 검열 6,417건이 발생하고 검증·최종 재학습·주 시험은 가중치가 모두 1입니다. 따라서 주 성능표가 검열 보정의 효용을 입증하지는 않습니다. 신경망−부스팅 직접 비교의 사후 기관 bootstrap 구간은 두 시험 집합 모두 0을 포함합니다. 구간은 고정 모델과 기관 표본에 조건부이며 재학습·측정 오류·다중비교를 포괄하지 않습니다.
-
-`web/data/science_sensitivity.json`은 원래 설정을 고정하고 학습 자료만 76,830건에서 90일 추적 가능한 58,894건으로 제한한 검증 전용 보조 실험입니다. 전처리와 모델을 다시 학습했으며 시험 집합은 평가하지 않았습니다. 부스팅이 두 조건 모두 가장 낮은 검증 Brier였지만, 표본 수·계절 구성 변화가 동반되어 검열 보정만의 효과로 해석할 수 없습니다. 같은 검증 자료를 다시 쓴 사후 진단입니다.
-
-웹과 Jupyter 모두 같은 리뷰·민감도 집계를 표시하며, 출처 해시가 맞지 않으면 표시를 중단합니다. 원자료가 있는 환경에서의 재현 명령:
+- 구조: 입소 후 180일을 12개 구간으로 나눈 이산시간 경쟁위험 모형(입양·반환·자연사·안락사·기증). 기준 시점 2025-01-01 이전 기록은 그 시점에 알 수 있던 범위로 다시 검열합니다.
+- 분할: 학습 112,027건(2024년 6월까지), 검증 36,158건(2024년 7–12월), 시험 48,039건(2025년 1–9월, 기존 보호소 222곳)과 15,142건(학습에서 제외한 보호소 88곳).
+- 비교: AJ 기준선, DT-Logit, DT-GBM(채택), DT-MLP, 검열을 반영하지 않는 이진 분류기 두 종류.
+- 재현 순서와 소스는 `v2/README.md`, `v2/src/`에 있습니다.
 
 ```sh
-python -m research.notebook_review_audit
-OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m research.notebook_censoring_sensitivity
-python -m unittest discover -s tests -p 'test_*notebook*.py' -v
-python -m unittest discover -s tests/research -p 'test_notebook*.py' -v
-python -m unittest discover -s tests/research -p test_competing.py -v
-python -m unittest discover -s tests/research -p test_cpu_survival.py -v
+python v2/src/export_web.py          # 결과 JSON -> web/data/v2_summary.json, v2_notebook.json
+python -m pytest tests/test_notebook_v2.py tests/test_notebook_explanations.py tests/test_science_notebook.py
 ```
 
-상세 지적·조치·미해결 사항은 [방법론 리뷰 기록](NOTEBOOK_METHOD_REVIEW.md)에 남깁니다.
+## 이전 탐색 실험
+
+최종 모형을 정하기 전의 90일 단일 시점 실험(`notebook90-independent-v1`)과 그 방법론 리뷰는 노트북에서 내렸습니다. 집계는 `results/notebook_exploration_archive/`에, 생성 코드는 `research/notebook_model_export.py`, `research/notebook_review_audit.py`, `research/notebook_censoring_sensitivity.py`에, 리뷰 기록은 [NOTEBOOK_METHOD_REVIEW.md](NOTEBOOK_METHOD_REVIEW.md)에 남아 있습니다. 분할과 평가 건수가 달라 최종 결과와 직접 비교할 수 없습니다.

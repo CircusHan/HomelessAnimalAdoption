@@ -60,7 +60,7 @@ class CensoringSensitivityTests(unittest.TestCase):
                 load_development(source, manifest, audit)
 
     def test_generated_artifact_has_matched_validation_and_no_tuning(self):
-        path = ROOT / 'web/data/science_sensitivity.json'
+        path = ROOT / 'results/notebook_exploration_archive/science_sensitivity.json'
         if not path.exists():
             self.skipTest('Sensitivity run has not completed')
         report = json.loads(path.read_text())

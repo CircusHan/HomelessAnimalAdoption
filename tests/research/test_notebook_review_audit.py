@@ -61,7 +61,7 @@ class ReviewAuditTests(unittest.TestCase):
         np.testing.assert_array_equal(y, [0., 1., 0., 1.])
 
     def test_frozen_public_supplement_accounts_for_all_rows_and_has_no_ids(self):
-        path = Path(__file__).resolve().parents[2] / 'web/data/science_review.json'
+        path = Path(__file__).resolve().parents[2] / 'results/notebook_exploration_archive/science_review.json'
         if not path.exists():
             self.skipTest('Supplement not yet generated')
         value = json.loads(path.read_text())

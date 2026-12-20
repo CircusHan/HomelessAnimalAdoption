@@ -121,9 +121,9 @@ def render_hero(report: dict):
     <nav class="nb-route" aria-label="분석 과정 바로가기">
       <a class="nb-jump" href="#source"><small>01 / UNDERSTAND</small><span>데이터 이해</span><em>출처와 분포 탐색</em></a>
       <a class="nb-jump" href="#cleaning"><small>02 / PREPARE</small><span>문제와 정제</span><em>처리 규칙과 변화</em></a>
-      <a class="nb-jump" href="#training"><small>03 / TRAIN</small><span>모델 학습</span><em>전처리와 학습 곡선</em></a>
+      <a class="nb-jump" href="#training"><small>03 / TRAIN</small><span>모델 학습</span><em>후보 모형과 분할</em></a>
       <a class="nb-jump" href="#model-comparison"><small>04 / EVALUATE</small><span>성능 비교</span><em>같은 기준의 시험</em></a>
-      <a class="nb-jump" href="#predictive-features"><small>05 / EXPLAIN</small><span>예측의 근거</span><em>실제 피처 기여</em></a>
+      <a class="nb-jump" href="#predictive-features"><small>05 / EXPLAIN</small><span>예측의 근거</span><em>입력 묶음의 기여</em></a>
     </nav>''')
     total = meta['source_rows']
     with st.container(key='notebook_metrics'):
@@ -151,28 +151,16 @@ def render_summary(report: dict):
     cards = [_finding('01 / DATA QUALITY', f'{fraction:.1%}에서 드러난 시간 정보 문제',
                       f'{excluded:,}건은 원본에 보존하고 시간 분석에서 제외했습니다. 이 선택이 분포와 대표성에 남긴 영향을 확인합니다.',
                       'comparison', '정제 전후 비교')]
-    models = report.get('models') or {}
-    performance = models.get('performance', [])
-    if performance:
-        names = {row['model'] for row in performance}
-        horizon = models.get('meta', {}).get('horizon', 90)
-        cards.append(_finding('02 / MODEL EVALUATION', f'{horizon}일 · {len(names)}가지 모델',
-                              '왜 이 모델을 골랐는지, 어떻게 학습을 통제했는지, 같은 시험에서 어떤 차이가 났는지 함께 확인합니다.',
-                              'model-comparison', '모델별 성능 확인'))
+    v2 = report.get('v2')
+    if v2:
+        from web.notebook_v2 import summary_cards
+        (value2, text2), (value3, text3) = summary_cards(v2)
+        cards.append(_finding('02 / MODEL EVALUATION', value2, text2, 'model-comparison', '모형별 성능 확인'))
+        cards.append(_finding('03 / SYNTHETIC DATA', value3, text3, 'validation', '합성 자료 검증 보기'))
     else:
         cards.append(_finding('02 / ASSOCIATION', '연관을 읽고, 해석을 구분',
                               '입양 상태와 함께 달라지는 피처를 탐색합니다. 단변량 연관은 예측 중요도나 인과효과와 다릅니다.',
                               'features', '피처 연관도 보기'))
-    importance = [r for r in models.get('importance', [])
-                  if r.get('split') == 'test_heldout' and r.get('model') == 'nn_tabular_raw'
-                  and isinstance(r.get('delta_mean'), (float, int)) and math.isfinite(r['delta_mean'])]
-    positive = [row for row in importance if row['delta_mean'] > 0]
-    if positive:
-        top = max(positive, key=lambda row: row['delta_mean'])
-        cards.append(_finding('03 / PREDICTIVE CONTRIBUTION', str(top.get('label', top['feature'])),
-                              f"신경망의 미관측 기관 시험에서 가장 큰 셔플 후 오차 증가: ΔBrier {top['delta_mean']:+.4f}. 다른 모델의 결과도 비교하세요.",
-                              'predictive-features', '예측 중요도 살펴보기'))
-    else:
         cards.append(_finding('03 / REPRODUCIBILITY', '결과와 코드, 함께 남기기',
                               '같은 공개 집계로 표와 그래프를 다시 실행하는 Jupyter 노트북을 내려받을 수 있습니다.',
                               'reproduce', '코드와 노트북 받기'))

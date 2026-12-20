@@ -1,4 +1,5 @@
-"""Export the aggregate v2 results shown on the website's research page -> web/data/v2_summary.json.
+"""Export the aggregate v2 results shown on the website's research page -> web/data/v2_summary.json,
+and the aggregates behind the notebook's model chapters -> web/data/v2_notebook.json.
 Only aggregates from v2/results/*.json are written; no row-level data."""
 import json
 from pathlib import Path
@@ -21,6 +22,9 @@ def main():
                                         'auc90': ad['90'][m]['auc'], 'ece90': ad['90'][m]['ece']} for m, lab in MODELS],
                               'gbm_vs_aj_90': {'delta': d['brier'], 'lo': d['brier_ci'][0], 'hi': d['brier_ci'][1]},
                               'euthanasia_top20': {'base_rate': G['triage']['base_rate'], **G['triage']['DT-GBM']['top20%']}})
+    notebook = {'meta': {'version': out['version'], 'model': out['model']}, 'audit': A, 'selection': S, 'metrics': M,
+                'structure': R('exp_structure.json'), 'ablation': R('exp_ablation.json'), 'synthetic': Y, 'simulation': R('simulation.json')}
+    (V2.parent / 'web/data/v2_notebook.json').write_text(json.dumps(notebook, ensure_ascii=False, allow_nan=False))
     path = V2.parent / 'web/data/v2_summary.json'; path.write_text(json.dumps(out, ensure_ascii=False, indent=1)); print('saved', path)
 
 

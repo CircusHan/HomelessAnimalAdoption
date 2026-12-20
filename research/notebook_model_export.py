@@ -289,7 +289,7 @@ def run_experiment(args):
         split_counts=audit['split']['counts'],source_rows=audit['population']['master_rows'],eligible_rows=audit['population']['primary_eligible'],
         final_train=len(final),feature_count=len(features.names),cutoffs=cutoffs,method='Grouped permutation; full heldout cohorts; IPCW Brier increase',
         interval='Permutation SD/range, not a population confidence interval',elapsed_seconds=execution['elapsed_seconds'],
-        reproduce='OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv-research/bin/python -m research.notebook_model_export --results results/notebook90_new_run --output web/data/science_models.json',
+        reproduce='OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 .venv-research/bin/python -m research.notebook_model_export --results results/notebook90_new_run --output results/notebook_exploration_archive/science_models.json',
         model_comparison_scope='Independent 90-day structured-input experiment; not pooled with previous CPU or ongoing multimodal results'),
         performance=metrics,importance=importance,verification=verification,feature_groups=[{k:v for k,v in g.items() if k!='indices'} for g in groups],
         history=history,selection=selected,selection_baselines=tuning,protocol=protocol,run=execution,model_labels=LABELS,
@@ -320,7 +320,7 @@ def main():
     parser.add_argument('--manifest',type=Path,default=ROOT/'data/private_snapshots/lifecycle-2026-12-20/split_manifest.csv.gz')
     parser.add_argument('--audit',type=Path,default=ROOT/'results/lifecycle_20261220/data_audit.json')
     parser.add_argument('--results',type=Path,default=ROOT/'results/notebook_models_20261220')
-    parser.add_argument('--output',type=Path,default=ROOT/'web/data/science_models.json')
+    parser.add_argument('--output',type=Path,default=ROOT/'results/notebook_exploration_archive/science_models.json')
     parser.add_argument('--repeats',type=int,default=5); parser.add_argument('--threads',type=int,default=2)
     parser.add_argument('--epochs',type=int,default=30)
     args=parser.parse_args()

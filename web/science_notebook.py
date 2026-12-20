@@ -1,7 +1,6 @@
 """Aggregate-only notebook UI; the web process never opens private source rows."""
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 
@@ -10,9 +9,8 @@ import pandas as pd
 import streamlit as st
 
 from web.notebook_design import inject_design, render_hero, render_summary, render_sidebar, section_heading, polish_chart, reading_guide, FOREST, PALETTE
-from web.notebook_models import render_model_sections, append_model_notebook_cells
+from web import notebook_v2
 from web.notebook_findings import render_project_context, render_conclusions, project_context_markdown, conclusion_markdown
-from web.notebook_review import render_review, review_markdown
 
 REPORT_PATH = Path(__file__).parent / 'data' / 'science_notebook.json'
 REPO = 'https://github.com/CircusHan/HomelessAnimalAdoption'
@@ -51,32 +49,28 @@ SECTIONS = [
     ('comparison', '05', '정제 전후 비교'), ('relationships', '06', '통계와 피처 관계'),
     ('features', '07', '피처 연관도 탐색'),
     ('training', '08', '모델 학습 과정'), ('model-comparison', '09', '같은 조건에서 모델 성능 비교'),
-    ('predictive-features', '10', '실제 예측에 중요한 피처'),
-    ('validation', '11', '설계 검토와 검증 근거'), ('reproduce', '12', '코드와 재현'),
+    ('predictive-features', '10', '예측에 기여한 입력'),
+    ('validation', '11', '구현 검증과 합성 자료'), ('reproduce', '12', '코드와 재현'),
     ('conclusions', '13', '핵심 발견과 다음 개선'),
 ]
 
 
 def load_report() -> dict:
     report = json.loads(REPORT_PATH.read_text(encoding='utf-8'))
-    models = json.loads(REPORT_PATH.with_name('science_models.json').read_text(encoding='utf-8'))
-    if models['meta']['data_sha256'] != report['meta']['master_sha256']:
+    v2 = json.loads(REPORT_PATH.with_name('v2_notebook.json').read_text(encoding='utf-8'))
+    audit = v2['audit']
+    if (audit['source_sha256'] != report['meta']['source_sha256'] or audit['source_rows'] != report['meta']['source_rows']
+            or audit['eligible'] != report['meta']['eligible_rows']):
         raise ValueError('EDA and model artifacts use different source snapshots')
-    report['models'] = models
-    review = json.loads(REPORT_PATH.with_name('science_review.json').read_text(encoding='utf-8'))
-    model_hash = hashlib.sha256(REPORT_PATH.with_name('science_models.json').read_bytes()).hexdigest()
-    if (review['meta']['data_sha256'] != models['meta']['data_sha256']
-            or review['meta']['manifest_sha256'] != models['meta']['manifest_sha256']
-            or review['meta']['models_sha256'] != model_hash):
-        raise ValueError('Methodological review and model evidence use different snapshots')
-    report['review'] = review
-    sensitivity = json.loads(REPORT_PATH.with_name('science_sensitivity.json').read_text(encoding='utf-8'))
-    if (sensitivity['meta']['data_sha256'] != models['meta']['data_sha256']
-            or sensitivity['meta']['manifest_sha256'] != models['meta']['manifest_sha256']
-            or any(sensitivity['meta']['source_sha256'].get(path) != digest
-                   for path, digest in models['run']['source_sha256'].items())):
-        raise ValueError('Sensitivity diagnostic and original experiment use different sources')
-    report['sensitivity'] = sensitivity
+    report['v2'] = v2
+    # The split shown everywhere is the final experiment's, not the exploratory one stored with the EDA aggregates.
+    report['splits'] = [{'split': key, 'count': audit['split_rows'][key], 'agencies': audit['split_agencies'][key]}
+                        for key in notebook_v2.SPLIT_ROWS]
+    source = (REPORT_PATH.parents[2] / 'v2/src/prepare.py').read_text(encoding='utf-8')
+    split_code = source[source.index('def holdout_agency'):source.index('def clean')] + source[source.index('def add_splits'):source.index('def main')]
+    for item in report.get('code', []):
+        if '분할' in item['title']:
+            item['source'] = split_code.strip()
     return report
 
 
@@ -140,23 +134,13 @@ def build_notebook(report: dict) -> bytes:
     code("display(pd.DataFrame(report['associations']))\n"
          "display(pd.DataFrame(report['correlations']))")
     markdown('## 5. 피처 연관도 탐색\nCramér V는 단변량 연관 강도입니다. 모델의 예측 중요도나 인과효과가 아닙니다. '
-             '아래 모델 실험은 예측 중요도를 별도로 제공합니다. 입소 시점 피처의 유효성 검증은 남은 과제입니다.')
+             '아래 모델 실험은 입력 묶음의 예측 기여를 별도로 제공합니다. 입소 시점 피처의 유효성 검증은 남은 과제입니다.')
     markdown('**읽는 법:** Cramér V는 0~1의 범주형 연관 강도입니다. 막대가 길면 상대적으로 연관이 크지만 증가·감소 방향이나 인과효과를 알려주지는 않습니다. 가장 높은 순위라고 강한 예측력이 입증된 것은 아닙니다.')
     code("ranking = pd.DataFrame(report['feature_ranking']).sort_values('effect_size', ascending=False)\n"
          "display(ranking)\n"
          "if not ranking.empty:\n"
          "    ranking.set_index('feature')['effect_size'].sort_values().plot.barh(title='Cramer V association')\n    plt.show()")
-    append_model_notebook_cells(report['models'], markdown, code)
-    markdown('## 7. 설계 검토와 검증 근거')
-    markdown(review_markdown(report))
-    code("review = report['review']\n"
-         "display(pd.DataFrame(review['split_accounting']))\n"
-         "display(pd.DataFrame(review['horizon_diagnostics']))\n"
-         "display(pd.DataFrame(review['pairwise_comparisons']))\n"
-         "display(pd.DataFrame(report['sensitivity']['performance']))")
-    code("display(pd.DataFrame(report['splits']))\n"
-         "display(pd.json_normalize(report['photos']))\n"
-         "for limitation in report['limitations']:\n    print('-', limitation)")
+    notebook_v2.notebook_cells(markdown, code)
     markdown('## 8. 원자료 처리 코드\n다음은 집계 생성기의 실제 처리 코드입니다. '
              '이 공개 노트북에서 원자료를 대신 생성하거나 가공하지 않습니다. 전체 코드는 저장소를 참고하세요.')
     for item in report.get('code', []):
@@ -264,8 +248,6 @@ def render_notebook():
     render_sidebar(SECTIONS, build_notebook(report))
     total, eligible, excluded = meta['source_rows'], meta['eligible_rows'], meta['excluded_rows']
     render_hero(report)
-    st.info('이 노트북은 최종 모형을 정하기 전의 탐색 분석입니다. 최종 모형(이산시간 경쟁위험 부스팅)과 검증 수치는 '
-            '[결과 전망 페이지](?page=prognosis)와 최종 보고서를 따르며, 분할과 평가 건수가 달라 아래 수치와 직접 비교할 수 없습니다.')
     render_summary(report)
 
     _section(*SECTIONS[0], '무엇을 받았고, 무엇을 알 수 있을까요?')
@@ -277,14 +259,15 @@ def render_notebook():
                     '- 결측·이상값·일괄 수정은 얼마나 있나요?\n'
                     '- 정제 규칙을 적용하면 값과 분석 대상이 어떻게 달라지나요?\n'
                     '- 최종 입양 상태와 관련이 큰 피처는 무엇인가요?\n'
-                    '- 모델별 예측 성능과 실제 예측에 기여한 피처는 무엇인가요?')
+                    '- 검열과 경쟁 사건을 반영한 모형은 기준선보다 얼마나 나은가요?\n'
+                    '- 공개 데모에 쓰는 합성 공고는 실제 자료와 얼마나 비슷한가요?')
     with right:
         st.markdown('**데이터 이력**')
         st.write(f"접수 기간: {meta['intake_start']} ~ {meta['intake_end']}")
         st.write(f"관측 시작: {meta.get('observed_start', '—')}")
         st.write(f"관측 종료: {meta.get('observed_end', '—')}")
         st.caption('관측 시각은 원본의 시간대 표기를 따릅니다. +00:00은 UTC이며 한국시각은 9시간을 더합니다.')
-        st.write(f"자료 버전: {meta.get('source_version', 'lifecycle-v1')}")
+        st.write(f"모형 실험: {report['v2']['meta']['version']}")
     with st.expander('전체 컬럼 사전 · 원본 필드와 분석 역할'):
         _table(report['dictionary'])
     with st.expander('수집·생성 메타데이터'):
@@ -432,30 +415,21 @@ def render_notebook():
     strongest = ranking.iloc[0]
     reading_guide('Cramér V는 범주와 입양 상태가 함께 달라지는 정도를 0~1로 요약합니다. 길이가 길수록 단변량 연관이 크지만, 증가·감소 방향을 알려주지는 않습니다.',
                   f"이 표에서는 ‘{strongest['label']}’이 {strongest['effect_size']:.3f}로 가장 큽니다. 순위는 후속 검증 대상을 찾는 출발점입니다.",
-                  '가장 크다는 것이 강한 예측력이나 원인임을 뜻하지 않습니다. 뒤의 순열 중요도는 다른 피처도 함께 사용하는 학습 모델에서 별도로 측정합니다.')
+                  '가장 크다는 것이 강한 예측력이나 원인임을 뜻하지 않습니다. 10장에서는 입력 묶음을 빼고 다시 학습해 예측 기여를 별도로 측정합니다.')
     _table(ranking)
     st.warning('Cramér V는 단변량 연관 강도입니다. 모델의 예측 중요도·인과효과·입양 촉진 효과가 아닙니다. '
                '중성화·연령·체중도 입소 당시 정보인지 검증되지 않았고, 다른 피처나 지역 차이의 영향을 받을 수 있습니다.')
-    st.markdown('아래에서는 같은 고정본의 정형 피처로 모델을 학습하고, 시험 집합의 순열 중요도를 확인합니다. '
-                '입소 시점 정보의 확정과 피처 제거 실험은 후속 검증 과제로 남습니다.')
+    st.markdown('아래에서는 같은 고정본의 정형 피처로 이산시간 경쟁위험 모형을 학습하고, 시험 집합에서 후보 모형과 입력 묶음의 기여를 비교합니다.')
 
-    render_model_sections(report['models'], _section)
-
-    _section(*SECTIONS[10], '분석의 신뢰도를 좌우하는 시점·기관·누락 조건도 결과와 함께 공개합니다.')
-    render_review(report)
-    st.caption('시간 구간과 기관 그룹을 분리한 고정 분할입니다. 이미 살펴본 과거 기간의 재사용이며 독립 전향 검증은 아닙니다.')
-    with st.expander('사진 확보 상태 · 고정본 기준'):
-        st.write('사진 manifest를 고정한 당시의 집계입니다. 실시간 다운로드 진행률이 아니며, 미처리 기록을 사진 없음으로 간주하지 않습니다.')
-        photo_counts = report['photos'].get('statuses', {})
-        p1, p2, p3 = st.columns(3)
-        p1.metric('다운로드 성공', f"{photo_counts.get('downloaded', 0):,}")
-        p2.metric('다운로드 실패', f"{photo_counts.get('failed', 0):,}")
-        p3.metric('URL 없음', f"{photo_counts.get('missing', 0):,}")
-        _table(report['photos'].get('coverage_by_split', []))
-        st.json(report['photos'])
-    st.markdown('**해석할 때 남는 한계**')
-    for limitation in report['limitations']:
-        st.markdown('- ' + limitation.replace('피처 순위는 단변량', '7장의 Cramér V 순위는 단변량'))
+    v2 = report['v2']
+    _section(*SECTIONS[7], '왜 이 모형과 학습 구조를 골랐는지, 무엇으로 학습하고 무엇으로 시험했는지 먼저 밝힙니다.')
+    notebook_v2.render_training(v2)
+    _section(*SECTIONS[8], '같은 시험 기록에서 후보 모형과 학습 구조를 비교합니다. 시험 집합과 예측 시점을 바꾸어 보세요.')
+    notebook_v2.render_comparison(v2)
+    _section(*SECTIONS[9], '입력 묶음을 빼거나 더해 다시 학습했을 때 예측이 얼마나 달라지는지로 기여를 측정합니다.')
+    notebook_v2.render_features(v2)
+    _section(*SECTIONS[10], '구현이 맞는지, 결론이 가정에 얼마나 민감한지, 합성 공고를 믿을 수 있는지 확인합니다.')
+    notebook_v2.render_validation(v2)
 
     _section(*SECTIONS[11], '표만 보는 데서 끝나지 않도록, 계산 코드와 같은 고정본을 함께 제공합니다.')
     if meta.get('raw_reproduce'):
@@ -468,9 +442,8 @@ def render_notebook():
     col1.download_button('Jupyter 노트북 (.ipynb)', build_notebook(report), 'gyeot_data_science.ipynb', 'application/x-ipynb+json')
     col2.download_button('공개 집계 (.json)', json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False),
                          'gyeot_science_aggregates.json', 'application/json')
-    col3.link_button('전체 분석 소스 ↗', f'{REPO}/blob/main/research/notebook_export.py')
-    st.markdown(f'[모델 학습·평가·중요도 소스]({REPO}/blob/main/research/notebook_model_export.py) · '
-                f'[학습 환경]({REPO}/blob/main/requirements-notebook-models.txt)')
+    col3.link_button('탐색 집계 소스 ↗', f'{REPO}/blob/main/research/notebook_export.py')
+    st.markdown(f'[모형·평가·합성 생성기 소스]({REPO}/tree/main/v2/src) · [재현 순서]({REPO}/blob/main/v2/README.md) · [결과 전망 페이지](?page=prognosis)')
     st.caption('Jupyter 파일은 공개 집계를 내장해 원자료 없이 표·그래프를 재현합니다. 원자료부터 정제·모델 학습을 다시 실행하려면 저장소의 분석 코드와 로컬 비공개 수집본이 필요합니다.')
     _section(*SECTIONS[12], '무엇을 발견했고, 무엇을 검증했으며, 다음에는 무엇부터 개선해야 할까요?')
     render_conclusions(report)
