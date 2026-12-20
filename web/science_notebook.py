@@ -155,7 +155,8 @@ def _bar(frame, category, value='count', horizontal=False):
 def render_notebook():
     st.html('''<style>
     [data-testid="stMainBlockContainer"]{max-width:1200px;padding-top:2.4rem;padding-bottom:5rem}
-    h1{letter-spacing:-.06em!important;line-height:1.2!important}
+    h1{letter-spacing:-.06em!important;line-height:1.2!important;word-break:keep-all!important}
+    @media(max-width:640px){h1{font-size:2rem!important}}
     h2{letter-spacing:-.035em!important} [data-testid="stMetric"]{background:#eaf0e7;padding:20px;border-radius:12px}
     [data-testid="stCaptionContainer"]{letter-spacing:.03em}
     [data-testid="stSidebar"]{border-right:1px solid #e0e7db}

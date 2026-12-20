@@ -9,7 +9,7 @@ st.set_page_config(
     page_title="데이터 사이언스 노트북 · 곁" if notebook else "곁 — 모든 기다림에, 가족을",
     page_icon="🐾",
     layout="wide",
-    initial_sidebar_state="expanded" if notebook else "collapsed",
+    initial_sidebar_state="auto" if notebook else "collapsed",
 )
 
 if notebook:
