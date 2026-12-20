@@ -114,7 +114,7 @@ def review_blocks(report):
 
 def sensitivity_markdown(report):
     experiment = report['sensitivity']
-    labels = report['models']['model_labels']
+    labels = dict(report['models']['model_labels'], nn_tabular_raw='정형 신경망 · seed 0')
     cohorts = {r['cohort']: r for r in experiment['training_cohorts']}
     full, mature = cohorts['all_2023'], cohorts['mature_90']
     values = {(r['cohort'], r['model']): r for r in experiment['performance']}

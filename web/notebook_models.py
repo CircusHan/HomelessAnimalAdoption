@@ -37,9 +37,10 @@ def _validation_assessment(models):
     ]
     candidates.append(('nn_tabular_raw', selected['neural']['chosen']['validation_brier_90']))
     ranked = sorted(candidates, key=lambda row: row[1])
-    values = ' · '.join(f"{models['model_labels'][model]} {value:.6f}" for model, value in ranked)
+    labels = dict(models['model_labels'], nn_tabular_raw='정형 신경망 · seed 0')
+    values = ' · '.join(f"{labels[model]} {value:.6f}" for model, value in ranked)
     return (f"**검증 결과로 정당화할 수 있는 선택:** 선택된 후보들의 90일 검증 Brier는 {values}입니다. "
-            f"이 제한된 비교에서는 **{models['model_labels'][ranked[0][0]]}** 후보의 값이 가장 낮아 90일 예측의 우선 검토 대상입니다. "
+            f"이 제한된 비교에서는 **{labels[ranked[0][0]]}** 후보의 값이 가장 낮아 90일 예측의 우선 검토 대상입니다. "
             '신경망은 시간과 경쟁 종료 원인을 함께 표현하는 비교 모델이며, 더 복잡하다는 이유로 채택하지 않습니다. '
             '여기서 신경망 검증값은 seed 0 후보의 값입니다. 최종 3-seed 앙상블의 검증값은 기록하지 않았으므로 '
             '최종 구성끼리의 검증 우열이나 최종 채택 모델을 확정한 결과로 읽지 않습니다.')
@@ -100,7 +101,7 @@ def _metric_finding(frame, metric):
                 f"AJ 기준 {baseline['brier']:.5f}보다 {change:.5f} 작아 상대 확률 오차가 {ratio:.1%} 감소했습니다. "
                 '이는 정확도가 그만큼 올랐다는 뜻이 아닙니다.')
     return (f"현재 가장 높은 점추정은 {best['model_label']} AUC {best['auc']:.4f}입니다. "
-            f"관측 보정을 적용한 사례 쌍의 순서를 약 {best['auc']:.1%} 수준으로 구분한 값이며, "
+            f"입양·비입양 사례 쌍의 순서를 약 {best['auc']:.1%} 수준으로 구분한 값이며, "
             '전체 동물 중 그 비율을 맞혔다는 뜻은 아닙니다. AJ는 같은 확률만 주어 0.5입니다.')
 
 

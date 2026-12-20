@@ -119,6 +119,8 @@ class PublicModelReportTests(unittest.TestCase):
             row['validation_brier'] = .01
         self.assertIn('**로지스틱** 후보의 값이 가장 낮아', _validation_assessment(changed))
         self.assertIn('최종 3-seed 앙상블의 검증값은 기록하지 않았으므로', text)
+        self.assertIn('정형 신경망 · seed 0 0.156943', text)
+        self.assertNotIn('정형 신경망 앙상블 0.156943', text)
 
     def test_censoring_explanation_distinguishes_complete_and_incomplete_cohorts(self):
         import pandas as pd

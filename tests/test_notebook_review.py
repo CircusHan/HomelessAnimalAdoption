@@ -53,6 +53,7 @@ class ReviewEvidenceTests(unittest.TestCase):
             self.assertIn(f"{row['brier']:.5f}", text)
         for required in ['계절 구성', '분리할 수 없습니다', '이미 설정 선택에 사용한', '3시드 앙상블이 아닙니다']:
             self.assertIn(required, text)
+        self.assertIn('정형 신경망 · seed 0', text)
         changed = copy.deepcopy(self.report)
         changed['sensitivity']['performance'][0]['brier'] = .12345
         self.assertIn('0.12345', review_markdown(changed))
