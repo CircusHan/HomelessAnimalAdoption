@@ -3,6 +3,15 @@ import streamlit as st
 
 from web.streamlit_bundle import build_html
 
+if st.query_params.get("page", "") == "prognosis":
+    # v2: intake-time outcome prognosis (discrete-time competing-risks model).
+    # The page lists synthetic animals only; see v2/README.md.
+    import runpy
+    from pathlib import Path
+
+    runpy.run_path(str(Path(__file__).resolve().parent / "v2" / "app" / "app.py"), run_name="__main__")
+    st.stop()
+
 notebook = st.query_params.get("page", "") == "notebook"
 
 st.set_page_config(
@@ -18,7 +27,9 @@ if notebook:
     render_notebook()
     st.stop()
 
-st.link_button("데이터 사이언스 노트북 ↗", "?page=notebook")
+_links = st.columns([1, 1, 4])
+_links[0].link_button("데이터 사이언스 노트북 ↗", "?page=notebook")
+_links[1].link_button("입소 시점 결과 전망 ↗", "?page=prognosis")
 
 # Keep the website's own viewport for its responsive layout and accessible dialogs.
 # Streamlit's toolbar remains available above the embedded application.

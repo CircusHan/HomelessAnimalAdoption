@@ -1,0 +1,98 @@
+{
+ "T0": "2025-01-01",
+ "n": {
+  "train": 112027,
+  "valid": 36158,
+  "dev": 148185,
+  "test": 63181
+ },
+ "person_period_rows_dev": 1011437,
+ "censored_share_dev": 0.12310287815905793,
+ "dev_follow_lt_180_share": 0.23625198231939806,
+ "seconds": {
+  "AJ": 0.8,
+  "DT-GBM": 605.9,
+  "aj": 0.3,
+  "gbm-predict": 18.2,
+  "binary": 56.9,
+  "logit": 551.8,
+  "mlp": 165.7
+ },
+ "gbm": {
+  "grid": [
+   {
+    "num_leaves": 15,
+    "min_data_in_leaf": 100,
+    "rounds": 220,
+    "valid_nll": 0.36766906387184944
+   },
+   {
+    "num_leaves": 31,
+    "min_data_in_leaf": 100,
+    "rounds": 160,
+    "valid_nll": 0.36711261163352105
+   },
+   {
+    "num_leaves": 31,
+    "min_data_in_leaf": 400,
+    "rounds": 167,
+    "valid_nll": 0.36704277158637133
+   },
+   {
+    "num_leaves": 63,
+    "min_data_in_leaf": 400,
+    "rounds": 106,
+    "valid_nll": 0.36738459279834096
+   }
+  ],
+  "chosen": {
+   "num_leaves": 31,
+   "min_data_in_leaf": 400,
+   "rounds": 167,
+   "valid_nll": 0.36704277158637133
+  }
+ },
+ "valid_nll": {
+  "AJ": 0.46997386028566374,
+  "DT-GBM": 0.36704277158637133,
+  "DT-Logit": 0.3937423983039902,
+  "DT-MLP": 0.3613826483488083
+ },
+ "binary": {
+  "complete@30": {
+   "n_train": 143405,
+   "rounds": 94
+  },
+  "complete@90": {
+   "n_train": 131526,
+   "rounds": 271
+  },
+  "complete@180": {
+   "n_train": 113176,
+   "rounds": 186
+  },
+  "naive@30": {
+   "n_train": 148185,
+   "rounds": 101
+  },
+  "naive@90": {
+   "n_train": 148185,
+   "rounds": 100
+  },
+  "naive@180": {
+   "n_train": 148185,
+   "rounds": 78
+  }
+ },
+ "logit": {
+  "valid_nll": {
+   "0.1": 0.3937423983039902,
+   "1.0": 0.3941273703382093
+  },
+  "C": 0.1
+ },
+ "mlp": {
+  "epochs": 10,
+  "valid_nll": 0.3613826483488083
+ }
+}
