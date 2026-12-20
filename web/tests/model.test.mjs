@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { features, predict, parseCSV, csvCell, REQUIRED, riskScore, rankForReview, filterSpecies } from '../model.js';
 const json = path => readFile(new URL(path, import.meta.url),'utf8').then(JSON.parse);
-const [model,animals,reference] = await Promise.all([json('../data/model.json'),json('../data/animals.json'),json('./model-reference.json')]);
-test('all 20 samples match Python feature vectors and 30/90/180-day predictions', () => {
+const [model,animals,reference] = await Promise.all([json('./fixtures/legacy-model.json'),json('../data/animals.json'),json('./model-reference.json')]);
+test('legacy fixture: 20 samples match Python features and single-cause transforms', () => {
  animals.forEach((row,i) => {
   features(row,model).forEach((value,j)=>assert.ok(Math.abs(value-reference.features[i][j])<1e-12,`feature ${i}/${j}`));
   predict(row,model).forEach((value,j)=>assert.ok(Math.abs(value-reference.probabilities[i][j])<1e-12,`probability ${i}/${j}`));
  });
 });
-test('adoption probabilities stay bounded and grow over time',()=>{
+test('legacy single-cause transforms stay bounded and grow over time',()=>{
  for(const row of animals) {const values=predict(row,model,[0,30,90,180,365]);assert.equal(values[0],0);for(let i=1;i<values.length;i++){assert.ok(values[i]>=0 && values[i]<=1);assert.ok(values[i]>=values[i-1]);}}
 });
 const encode = rows => '\uFEFF'+[REQUIRED,...rows.map(row=>REQUIRED.map(k=>row[k]??''))].map(r=>r.map(csvCell).join(',')).join('\r\n');
@@ -23,6 +23,9 @@ test('CSV rejects malformed records with useful row errors',()=>{
  assert.throws(()=>parseCSV(encode([animals[0],animals[0]])),/3행.*중복/);
  assert.throws(()=>parseCSV(encode([{...animals[0],intake_time:'2025-02-30'}])),/2행.*접수일/);
  assert.throws(()=>parseCSV(encode([{...animals[0],weight_kg:'abc'}])),/weight_kg/);
+ assert.throws(()=>parseCSV(encode([{...animals[0],weight_kg:'80.1'}])),/weight_kg/);
+ assert.throws(()=>parseCSV(encode([{...animals[0],weight_kg:'0'}])),/weight_kg/);
+ assert.throws(()=>parseCSV(encode([{...animals[0],age_years:'40.1'}])),/age_years/);
  assert.throws(()=>parseCSV(encode([{...animals[0],animal_type:'토끼'}])),/개 또는 고양이/);
  assert.throws(()=>parseCSV(encode([{...animals[0],sex:'unknown'}])),/성별/);
  assert.throws(()=>parseCSV('"never closed'),/따옴표/);
